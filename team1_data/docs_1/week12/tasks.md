@@ -76,5 +76,5 @@ python -m team1_data.retrieval dense-query "Thời hạn góp vốn khi thành l
 
 | Task | Trạng thái | Kết quả |
 | :--- | :--- | :--- |
-| VLRA-82 (phần 1) | Đang làm | |
+| VLRA-82 (phần 1) | Xong (chờ chủ repo chọn nơi đặt bản nén) | Snapshot `2026-11-27-01`: 2.576 chunk; BM25 1,1 MB, Dense 11 MB, Qdrant file 31 MB (11 file, 43.949.457 byte). Bản nén `index-snapshot-2026-11-27-01.tar.gz` 23,8 MB, sha256 `e457d0e9648f65fa9f97ed6beb5f6308e76b2fe4ba1914291218ff22d827f7c3`. Manifest `team1_data/retrieval/index_snapshots/2026-11-27-01.json`. Đã kiểm: `team2_rag.runtime.build_runtime` nạp Hybrid với 4 biến ở mục 4.1 (khởi động 26 s, một truy vấn 317 ms, CPU 4 nhân); checkout sạch + giải nén → `check` khớp, BM25 query chạy, `scripts/harness_verify.py` 4/4 cổng PASSED. Truy vấn không làm đổi file snapshot. Code: CLI `dense-build`/`dense-query` thêm `--qdrant-path`; `scripts/index_snapshot_manifest.py` (write/check); 4 test mới. |
 | VLRA-82 (phần 2) | Chưa làm | Thành viên B |
