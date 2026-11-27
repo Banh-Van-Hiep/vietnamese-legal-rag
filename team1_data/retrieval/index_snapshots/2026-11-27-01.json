@@ -1,0 +1,68 @@
+{
+ "index_version": "2026-11-27-01",
+ "corpus": {
+  "path": "data/doanh-nghiep/processed/chunks.jsonl",
+  "sha256": "042bd7f1696e4ef1acea90dbc6dc179c782515af04b5fdd4da5104b9158c5466"
+ },
+ "chunk_count": 2576,
+ "chunk_ids_sha256": "eaa413bdaefa72e4e30ddbef1456b9f7f25d4211846c4ac9ad0f1244fbdd53d7",
+ "embedding_model": "AITeamVN/Vietnamese_Embedding",
+ "embedding_revision": "dea33aa1ab339f38d66ae0a40e6c40e0a9249568",
+ "collection": "legal_chunks_2026-11-27-01",
+ "env": {
+  "RAG_BM25_INDEX": "data/index/bm25/2026-11-27-01",
+  "RAG_DENSE_INDEX": "data/index/dense/2026-11-27-01",
+  "RAG_QDRANT_PATH": "data/qdrant_storage/2026-11-27-01",
+  "RAG_CHUNKS": "data/doanh-nghiep/processed/chunks.jsonl"
+ },
+ "build": [
+  "python -m team1_data.retrieval build --out data/index/bm25/2026-11-27-01",
+  "python -m team1_data.retrieval dense-build --out data/index/dense/2026-11-27-01 --qdrant-path data/qdrant_storage/2026-11-27-01 --revision dea33aa1ab339f38d66ae0a40e6c40e0a9249568"
+ ],
+ "files": {
+  "data/index/bm25/2026-11-27-01/data.csc.index.npy": {
+   "bytes": 473300,
+   "sha256": "7f5ac03d9eae2d393d405c6697c4b6aa7918e186c210b706b07caf971eb68e8f"
+  },
+  "data/index/bm25/2026-11-27-01/index_manifest.json": {
+   "bytes": 109704,
+   "sha256": "5843aeb196172a0edb1d39c39f8c063f3d23e10f84c088052a700f74b69227d8"
+  },
+  "data/index/bm25/2026-11-27-01/indices.csc.index.npy": {
+   "bytes": 473300,
+   "sha256": "28f208d67bd3718d3757156d54e689c927f2e4e17fc33d1affed110bb13f9fb8"
+  },
+  "data/index/bm25/2026-11-27-01/indptr.csc.index.npy": {
+   "bytes": 15040,
+   "sha256": "492d52854134eb4fed9de8c29c00f2c8880f97cd62b0e53d62fb15ed501a71c8"
+  },
+  "data/index/bm25/2026-11-27-01/params.index.json": {
+   "bytes": 223,
+   "sha256": "11bb52286e6da3d16b2ef6e311f63742cd1ab47c77468f5bfc18d1f6a5194881"
+  },
+  "data/index/bm25/2026-11-27-01/vocab.index.json": {
+   "bytes": 31850,
+   "sha256": "cb03dfcf492b0a7a4efccc76a9b95a3ddc2d3850d9bc70cf7c3197382074a13e"
+  },
+  "data/index/dense/2026-11-27-01/chunk_ids.json": {
+   "bytes": 104190,
+   "sha256": "69fb444fe0f79de75ebe489d505128eb7c6d915eb4149d44a9d0291c423a8336"
+  },
+  "data/index/dense/2026-11-27-01/embeddings.npy": {
+   "bytes": 10551424,
+   "sha256": "3ae554cd9735ccdf29e75de1ec59d5e22ad42e4b0dcf72fd0739ea5113b9c492"
+  },
+  "data/index/dense/2026-11-27-01/index_manifest.json": {
+   "bytes": 109899,
+   "sha256": "3f4b768e92b81af2686756e6bff065ed968f092bc72a382f62a4a2292270fe0e"
+  },
+  "data/qdrant_storage/2026-11-27-01/collection/legal_chunks_2026-11-27-01/storage.sqlite": {
+   "bytes": 32079872,
+   "sha256": "7177f03e0436267444c7fd07e5beb249f7d457c9817e24931f823d73854fd2ec"
+  },
+  "data/qdrant_storage/2026-11-27-01/meta.json": {
+   "bytes": 655,
+   "sha256": "b7a74b1e4b3b030df767b9534e59cb86ea9aca2fc9335f2d0b4089d0758da77e"
+  }
+ }
+}
