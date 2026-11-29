@@ -56,6 +56,36 @@ Chưa kiểm: chế độ Hybrid + Rerank (chờ index snapshot của Team 1, VL
 
 Các thời gian trên đo một lượt thử cho mỗi bước. T2-52 chọn BM25-only để demo hỏi đáp và mở Điều.
 Phần minh họa reranker dùng [kết quả G5 đã lưu](demo_rerank_script.md).
-Kiểm Hybrid + BGE với snapshot tuần 12, thao tác trên giao diện và chạy Compose chung vẫn cần kết quả xác nhận.
 
-Ngày 30/11, kiểm tra phân giải gói cho Linux x86_64, Python 3.12 với `uv pip install --dry-run`. 109 gói phân giải được, gồm Torch 2.11.0. Mục này kiểm tra bộ khóa, chưa chạy mô hình trên GPU.
+## 4. Kiểm giao diện và bộ cài Hybrid (30/11/2026)
+
+Chạy React, Java, PostgreSQL và AI Service BM25-only từ source trên macOS. Kiểm bằng Chromium headless.
+
+| Điểm kiểm | Kết quả |
+| --- | --- |
+| Gửi câu thiếu dữ kiện trên web | “Công ty đó phải làm gì?” hiện yêu cầu nêu rõ đối tượng. Java lưu `insufficient_context`, 0 citation. |
+| Mở lại câu trả lời live | Hội thoại đã lưu hiển thị đủ 2 citation của câu trả lời Gemini từ mục 3. |
+| Bấm citation | Article Viewer mở đúng Điều 74, Luật 59/2020/QH14, có nguyên văn và tô sáng phần trích. Từ lúc bấm đến lúc nội dung hiện là 888 ms trong lượt thử. |
+| Gửi mới qua web với Gemini | Với DB demo mới, gửi “Luật Doanh nghiệp quy định về những vấn đề gì?”. Web hiển thị câu trả lời và 5 citation sau 7,411 giây. Bấm citation đầu mở đúng Điều 4, có nguyên văn và tô sáng, sau 61 ms. Ba lượt dùng câu mẫu ở mục 2 gặp 504 tại bước gọi Gemini. |
+| Bộ cài Hybrid | Cài `requirements-gpu.txt` trên macOS Apple Silicon, Python 3.12.15 trong venv riêng. `uv pip check` đạt. Torch 2.11.0, Transformers 4.57.6, Sentence Transformers 5.7.0. |
+| Phân giải bộ khóa CUDA | `uv pip install --dry-run` cho Linux x86_64, Python 3.12 phân giải được 109 gói. |
+
+## 5. Kiểm Hybrid + BGE với index dựng lại (30/11/2026)
+
+Từ manifest Team 1, dựng lại toàn bộ 2.576 đoạn trên macOS bằng embedding
+`AITeamVN/Vietnamese_Embedding@dea33aa` với MPS FP16. Hash corpus và hash danh sách chunk ID đều
+khớp manifest. Lưu index với tên riêng `2026-11-27-01-rebuilt-macos-fp16`.
+
+Khởi động FastAPI từ venv Hybrid. Dùng BGE `BAAI/bge-reranker-v2-m3@953dc6f` trên CPU với
+`RAG_RERANK=true`, `RAG_STRICT_RERANK=true`, `RAG_RERANK_TRUNCATE=true` và timeout rerank 12 giây.
+Truy xuất Hybrid dùng top 10, trọng số BM25/Dense 0,5/1. Dùng `python -m team2_rag.smoke_check`
+với câu mẫu ở mục 2.
+
+| Điểm kiểm | Kết quả |
+| --- | --- |
+| `/internal/v1/ready` | HTTP 200, embedding và BGE đã nạp. |
+| Hybrid → BGE → Gemini thật | `answered`, 2 citation sau 12,933 giây. Lượt Gemini đầu trả 503, lần thử lại trả 200 với model `gemini-3.1-flash-lite`. BGE chạy ở chế độ nghiêm ngặt, không lùi về thứ hạng Hybrid. |
+| Tra Điều từ citation đầu tiên | Khớp ID Điều, HTTP 200 sau 12 ms. |
+
+Kết quả trên kiểm một lượt chạy với index dựng lại trên macOS. Nghiệm thu trên snapshot gốc và CUDA
+cần bản nén do Team 1 phát hành. Compose chung chờ Team 3.

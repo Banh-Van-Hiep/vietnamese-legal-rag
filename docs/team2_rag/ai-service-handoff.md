@@ -79,6 +79,20 @@ Hybrid cần thêm model embedding/BGE và cache; chuẩn bị model/cache trư�
 Package API hiện đặt `HF_HOME`/`TORCH_HOME` mặc định theo đường dẫn Windows; container Hybrid nên đặt
 hai biến này đến cache Linux có quyền ghi (ví dụ `/app/model-cache`, `/app/model-cache/torch`).
 
+Kiểm Hybrid và BGE trên GPU sau khi kiểm hash snapshot. Cài `requirements-gpu.txt` trong venv Python 3.12 riêng
+theo README và đặt provider, model, khóa API trong `.env`. Mở AI Service từ gốc repo:
+
+```bash
+RAG_BM25_ONLY=false RAG_RERANK=true RAG_RERANK_DEVICE=cuda RAG_STRICT_RERANK=true \
+RAG_BM25_INDEX=data/index/bm25/2026-11-27-01 \
+RAG_DENSE_INDEX=data/index/dense/2026-11-27-01 \
+RAG_QDRANT_PATH=data/qdrant_storage/2026-11-27-01 \
+python -m uvicorn team2_rag.api:create_app --factory --host 127.0.0.1 --port 8001 --workers 1
+```
+
+Từ terminal thứ hai, chạy `python -m team2_rag.smoke_check --out .local/team2-hybrid-smoke.json`.
+Dùng `RAG_STRICT_RERANK=true` khi kiểm để lỗi BGE hiện ra thay vì tự lùi về Hybrid.
+
 ## Healthcheck và nối với Java
 
 Healthcheck dùng **`GET /internal/v1/ready`**. Có thể dùng thư viện chuẩn Python trong image slim:
@@ -103,6 +117,6 @@ Mã lỗi và mapping Java: [hướng dẫn tích hợp](ui-integration-guide.md
 ## Kiểm nhanh sau khi ghép
 
 Chạy `python -m team2_rag.smoke_check` để kiểm readiness, câu hỏi có citation và tra Điều từ citation đó.
-Đối với demo trên web, gửi câu hỏi qua giao diện rồi bấm citation mở đúng Điều. Bản chạy BM25-only
-đã qua Java và PostgreSQL trên macOS. CI kiểm image Linux bằng mock API. Hybrid + Rerank với
-snapshot bàn giao và demo trên Compose của Team 3 còn chờ chạy xác nhận.
+Demo BM25-only đã gửi câu qua web với Gemini thật, qua Java và PostgreSQL, rồi bấm citation mở đúng Điều.
+Hybrid + BGE đã chạy với index dựng lại, BGE chạy nghiêm ngặt trên CPU. CI kiểm image Linux bằng mock API.
+Nghiệm thu snapshot gốc trên CUDA và Compose chung xem [nhật ký kiểm thử](install-check.md).

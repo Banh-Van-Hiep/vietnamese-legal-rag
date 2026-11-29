@@ -5,7 +5,7 @@
 ## Thứ tự demo chung
 
 1. Khởi động AI Service ở chế độ BM25-only với Gemini theo [hướng dẫn bàn giao](ai-service-handoff.md). Chạy `python -m team2_rag.smoke_check` để xác nhận hỏi đáp và tra nguyên văn Điều.
-2. Trên web, hỏi “Công ty TNHH một thành viên có được phát hành cổ phần không?”. Khi đã có câu trả lời, bấm trích dẫn đầu tiên, đối chiếu mã Điều và nguyên văn hiển thị. [Nhật ký thử qua API Java](install-check.md#3-kiểm-lại-gói-bàn-giao-và-api-demo-29112026)
+2. Trên web, hỏi “Luật Doanh nghiệp quy định về những vấn đề gì?”. Khi đã có câu trả lời, bấm trích dẫn đầu tiên, đối chiếu mã Điều và nguyên văn hiển thị. [Nhật ký thử trên web](install-check.md#4-kiểm-giao-diện-và-bộ-cài-hybrid-30112026)
 3. Trình bày các ca B0/T0 bên dưới. Chọn `test_062` và `test_052` nếu thời gian ngắn để có cả ca T0 cải thiện và ca mất căn cứ. Nếu Gemini gián đoạn, dùng mock server cho thao tác mở Điều và báo rõ đây là lượt mock.
 
 ## Mở đầu và cách trình bày
