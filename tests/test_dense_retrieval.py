@@ -223,5 +223,32 @@ class DensePersistenceTest(unittest.TestCase):
             connected.retrieve("tạm ngừng kinh doanh", 5)
 
 
+@unittest.skipUnless(HAS_DEPS, "requires numpy and qdrant-client")
+class DenseCliLocalStorageTest(unittest.TestCase):
+    """dense-build / dense-query với --qdrant-path: index chạy được không cần Qdrant server (RAG_QDRANT_PATH)."""
+
+    def test_build_then_query_from_local_storage(self):
+        import contextlib
+        import io
+        from unittest import mock
+
+        from team1_data.retrieval import __main__ as cli
+
+        with tempfile.TemporaryDirectory() as tmp:
+            chunks = Path(tmp) / "chunks.jsonl"
+            chunks.write_text("\n".join(json.dumps(c, ensure_ascii=False) for c in CHUNKS), encoding="utf-8")
+            out, storage = Path(tmp) / "dense" / "cli-01", Path(tmp) / "qdrant"
+            with mock.patch.object(cli, "_embedder", lambda args: FakeEmbedder()):
+                cli._main(["dense-build", "--chunks", str(chunks), "--out", str(out), "--qdrant-path", str(storage)])
+                buf = io.TextIOWrapper(io.BytesIO(), encoding="utf-8")  # _main gọi stdout.reconfigure
+                with contextlib.redirect_stdout(buf):
+                    cli._main(["dense-query", "tạm ngừng kinh doanh", "--index", str(out),
+                               "--qdrant-path", str(storage), "--top-k", "1"])
+            manifest = json.loads((out / "index_manifest.json").read_text(encoding="utf-8"))
+            self.assertEqual((manifest["collection"], manifest["chunk_count"]), ("legal_chunks_cli-01", 4))
+            buf.seek(0)
+            self.assertIn("nd-168-2025-nd-cp-v1__dieu-60__k1__0", buf.read())
+
+
 if __name__ == "__main__":
     unittest.main()
