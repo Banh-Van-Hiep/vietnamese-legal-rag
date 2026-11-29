@@ -1,0 +1,12 @@
+.git
+.env
+**/.env
+.venv
+.local
+**/.local
+**/__pycache__
+**/node_modules
+**/target
+data/index
+data/qdrant_storage
+*.log

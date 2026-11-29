@@ -98,15 +98,15 @@ Mã nội bộ nối tiếp Tuần 11 (kết thúc ở `VLRA-T2-44`). Tất cả
 
 ---
 
-## 6. Trạng Thái Thực Thi (cập nhật ngày 25/11/2026)
+## 6. Trạng Thái Thực Thi (cập nhật ngày 30/11/2026)
 
 | Mã | Jira | Người phụ trách | Trạng thái | Ghi chú |
 | :--- | :--- | :--- | :---: | :--- |
-| `VLRA-T2-45` | VLRA-83 | Người 1 | TODO | |
-| `VLRA-T2-46` | VLRA-83 | Người 1 | TODO | Cần T2-45. |
-| `VLRA-T2-47` | VLRA-83 | Người 1 | TODO | |
-| `VLRA-T2-48` | VLRA-83 | Người 1 | TODO | Hybrid cần index của VLRA-82. |
-| `VLRA-T2-49` | VLRA-83 | Người 2 | TODO | |
-| `VLRA-T2-50` | VLRA-83 | Người 2 | TODO | Cần T2-49. |
-| `VLRA-T2-51` | VLRA-83 | Người 2 | TODO | |
-| `VLRA-T2-52` | VLRA-83, VLRA-84 | Chung | TODO | Cần T2-48. |
+| `VLRA-T2-45` | VLRA-83 | Người 1 | **DONE** | Đã cài cả hai file khóa bằng Python 3.12 trong venv riêng trên macOS. Bộ khóa Hybrid/BGE phân giải được trên Linux x86_64. |
+| `VLRA-T2-46` | VLRA-83 | Người 1 | **DONE** | Venv sạch Python 3.12 chạy mock CLI và BM25 live. CI kiểm cài bộ khóa và chạy mock query + tra Điều trong image Linux. Xem `docs/team2_rag/install-check.md`. |
+| `VLRA-T2-47` | VLRA-83 | Người 1 | **DONE** | `team2_rag/README.md` viết lại: cài đặt, API key, bảng biến môi trường, 4 chế độ chạy, endpoint, lỗi thường gặp. |
+| `VLRA-T2-48` | VLRA-83 | Người 1 | **ĐÃ KIỂM CẢ HAI CHẾ ĐỘ** | BM25-only và Hybrid + BGE đều trả câu mẫu với Gemini thật và mở đúng Điều. Lượt Hybrid dùng bản dựng lại đủ 2.576 chunk, BGE CPU ở chế độ nghiêm ngặt. Đã bàn giao Dockerfile và lệnh kiểm snapshot gốc trên CUDA. |
+| `VLRA-T2-49` | VLRA-83 | Người 2 | **DONE** | `docs/team2_rag/final_report_ai_rag.md`, số liệu trích từ báo cáo G5/NFR kèm đường dẫn nguồn. |
+| `VLRA-T2-50` | VLRA-83 | Người 2 | **DONE** | `docs/team2_rag/slides_ai_rag.md`, 6 slide dạng Marp. |
+| `VLRA-T2-51` | VLRA-83 | Người 2 | **DONE** | `docs/team2_rag/demo_rerank_script.md`: `test_062`, `test_020`, `test_049` (T0 tốt hơn), `test_052` (T0 kém hơn), câu trả lời đã lưu + điểm chấm mù. |
+| `VLRA-T2-52` | VLRA-83, VLRA-84 | Chung | **ĐÃ TẬP DEMO CỤC BỘ** | Demo chính dùng BM25-only với Gemini, đối chiếu B0/T0 bằng kết quả G5 đã lưu. Đã gửi câu trên web với DB demo mới, nhận 5 citation và bấm mở đúng Điều. Ca thiếu căn cứ cũng đã kiểm trên web. Compose chung chờ Team 3. |
