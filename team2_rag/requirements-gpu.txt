@@ -1,3 +1,5 @@
+# Python 3.12. Cài trong venv riêng để chạy Hybrid, Dense và BGE.
+# Torch 2.11.0 cần runtime NVIDIA tương thích khi chạy CUDA.
 annotated-doc==0.0.7
 annotated-types==0.8.0
 anyio==4.16.0

@@ -13,12 +13,13 @@ Ví dụ trên macOS/Linux, Python 3.12:
 ```bash
 python3.12 -m venv .venv
 source .venv/bin/activate
-pip install -r team2_rag/requirements.txt && pip install -e .
+pip install -r team2_rag/requirements.txt && pip install --no-deps -e .
+pip check
 ```
 
-Bản khóa dành cho BM25-only, API và test; không gồm torch/Dense/BGE. Hybrid + Rerank cài thêm
-`pip install -e '.[dense,reranker]'`; extras vẫn dùng khoảng phiên bản trong `pyproject.toml`, chưa khóa
-hoặc kiểm trên GPU. Phụ thuộc gián tiếp ngoài các gói đã liệt kê vẫn do trình cài giải quyết.
+Dùng `requirements.txt` cho BM25-only, API và test. Để chạy Hybrid + Rerank, tạo venv Python 3.12
+riêng và thay file cài bằng `team2_rag/requirements-gpu.txt`. Kiểm tra `torch.cuda.is_available()`
+trước khi chọn `RAG_RERANK_DEVICE=cuda`. Ma trận kiểm thực tế nằm trong [nhật ký cài đặt](../docs/team2_rag/install-check.md).
 
 ## Cấu hình
 
@@ -66,8 +67,8 @@ cần thêm gói tùy chọn `tiktoken` để đếm token; gói này chưa cài
 | --- | --- | --- |
 | `RAG_CHUNKS` | `data/doanh-nghiep/processed/chunks.jsonl` | Dữ liệu chunk; đường dẫn tương đối tính từ gốc repo. |
 | `RAG_BM25_ONLY` | `false` | `true`: dựng BM25 từ chunks khi khởi động, bỏ Dense và rerank. |
-| `RAG_BM25_INDEX` | Không có | Bắt buộc với Hybrid; mẫu: `data/index/bm25/week4-v1`. |
-| `RAG_DENSE_INDEX` | Không có | Bắt buộc với Hybrid; mẫu: `data/index/dense/week4-v1`. |
+| `RAG_BM25_INDEX` | Không có | Bắt buộc với Hybrid; mẫu: `data/index/bm25/2026-11-27-01`. |
+| `RAG_DENSE_INDEX` | Không có | Bắt buộc với Hybrid; mẫu: `data/index/dense/2026-11-27-01`. |
 | `RAG_QDRANT_URL` | `http://localhost:6333` | Qdrant server cho Hybrid. |
 | `RAG_QDRANT_PATH` | Không đặt | Qdrant lưu cục bộ; nếu đặt sẽ ưu tiên hơn URL. |
 | `RAG_TOP_K` | `10` | Số kết quả truy xuất chuyển vào pipeline. |
@@ -94,7 +95,7 @@ Theo [task tuần 12, mục 3.1](docs_2/week12/tasks.md#31-chế-độ-chạy-ai
 | Mock CLI | `python -m team2_rag --scenario answered` | Không key, không index; còn có `--scenario insufficient_context`. |
 | Mock server | `RAG_MOCK_SCENARIO=answered_markdown python -m uvicorn team2_rag.api.mock_app:create_mock_app --factory --port 8001` | Không key, không index. |
 | Live BM25-only | `RAG_BM25_ONLY=true python -m uvicorn team2_rag.api:create_app --factory --host 127.0.0.1 --port 8001` | `LLM_PROVIDER`, `LLM_MODEL`, key tương ứng và chunks. |
-| Live Hybrid + Rerank | `RAG_BM25_ONLY=false RAG_RERANK=true RAG_RERANK_DEVICE=cuda python -m uvicorn team2_rag.api:create_app --factory --host 127.0.0.1 --port 8001` | Extras Dense/Reranker, cấu hình LLM, chunks, hai index Team 1, Qdrant; nên có GPU, khoảng 2 GB RAM cho BGE. |
+| Live Hybrid + Rerank | `RAG_BM25_ONLY=false RAG_RERANK=true RAG_RERANK_DEVICE=cuda python -m uvicorn team2_rag.api:create_app --factory --host 127.0.0.1 --port 8001` | `requirements-gpu.txt`, cấu hình LLM, chunks, hai index Team 1, Qdrant; nên có GPU, khoảng 2 GB RAM cho BGE. |
 
 Với Hybrid, đặt `RAG_BM25_INDEX`, `RAG_DENSE_INDEX`, `RAG_QDRANT_PATH` trong `.env` (hoặc dùng
 `RAG_QDRANT_URL`). Hai manifest phải cùng `index_version` và tập `chunk_ids`. Lệnh Hybrid ghi rõ
@@ -110,18 +111,14 @@ Với Hybrid, đặt `RAG_BM25_INDEX`, `RAG_DENSE_INDEX`, `RAG_QDRANT_PATH` tron
 | `GET /internal/v1/health` | 200 `{"status":"up"}`; chỉ kiểm tra process đang phục vụ. |
 | `GET /internal/v1/documents/{document_id}/articles/{article_id}` | Toàn văn Điều luật; cần `data/doanh-nghiep/processed/articles.jsonl` cho dữ liệu thật. |
 
-Ví dụ dùng với server đang chạy (câu hỏi gửi đến live server có thể gọi LLM):
+Với server đang chạy, dùng một lệnh để kiểm readiness, hỏi một câu và mở Điều từ citation đầu tiên.
 
 ```bash
-curl --fail-with-body http://127.0.0.1:8001/internal/v1/ready
-curl --fail-with-body http://127.0.0.1:8001/internal/v1/health
-curl --fail-with-body --max-time 50 http://127.0.0.1:8001/internal/v1/query \
-  -H 'Content-Type: application/json' -H 'X-Request-ID: demo-01' \
-  -d '{"question":"Ai có quyền thành lập doanh nghiệp?","history":[]}'
-curl --fail-with-body http://127.0.0.1:8001/internal/v1/documents/mock_v1/articles/art1
+python -m team2_rag.smoke_check --base-url http://127.0.0.1:8001 --out .local/team2-smoke.json
 ```
 
-`mock_v1/art1` là fixture có sẵn; với dữ liệu thật, dùng `document_id` và `article_id` từ citation.
+Lệnh trả mã thoát khác 0 nếu bước nào lỗi. JSON lưu HTTP status, độ trễ, số citation và kết quả đối chiếu Điều.
+Có thể chọn câu khác bằng `--question`. Với live, câu hỏi này gọi LLM.
 `/ready` không kiểm tra key với provider, không thử sinh câu trả lời và không kiểm Article Store.
 
 Mỗi process chạy **1 lượt query + tối đa 4 lượt chờ** cho toàn pipeline. Hàng đầy trả ngay 503;

@@ -1,27 +1,23 @@
 # Bàn giao AI Service cho Team 3 — VLRA-T2-48 / VLRA-84
 
-Team 3 viết Dockerfile và ghép hệ thống. **Trạng thái: chưa kiểm trong container**; các lệnh dưới là
-hướng dẫn dựa trên code hiện tại, chưa phải nghiệm thu live hoặc Hybrid trên GPU.
-Chế độ triển khai mặc định của bàn giao là **BM25-only**, đặt rõ `RAG_BM25_ONLY=true` vì code mặc định `false`.
+Team 2 bàn giao image AI Service. Team 3 ghép image này với Java, PostgreSQL và web.
+Cấu hình demo dùng **BM25-only** và Gemini. Kết quả chạy từng môi trường nằm trong [nhật ký cài đặt](install-check.md).
 
 ## Image, cài đặt và khởi động
 
-Gợi ý base image `python:3.12-slim`, thư mục làm việc `/app`. Copy repo gồm `pyproject.toml`, README gốc,
-`team1_data/`, `team2_rag/` và `contracts/v0.1/`; API đọc JSON Schema trực tiếp từ repo.
-Cài và chạy từ `/app`, không đặt thư mục làm việc vào `/app/team2_rag` vì `types.py` che module chuẩn:
+Build từ gốc repo. Image dùng Python 3.12, cài phụ thuộc BM25 theo file khóa và chạy một worker.
 
 ```bash
-pip install -r team2_rag/requirements.txt && pip install -e .
-RAG_BM25_ONLY=true python -m uvicorn team2_rag.api:create_app --factory --host 0.0.0.0 --port 8001 --workers 1
+docker build -f team2_rag/Dockerfile -t legal-rag-ai .
+docker run --rm --env-file .env -e RAG_BM25_ONLY=true -p 127.0.0.1:8001:8001 legal-rag-ai
 ```
 
 **Giữ `--workers 1` và một replica**: slot khóa và hàng đợi nằm trong từng process, không chia sẻ giữa
 workers/replicas. Tăng số process sẽ tăng số query chạy đồng thời, phá giới hạn chung 1 lượt chạy + 4 lượt chờ.
 Không bật reload trong container triển khai.
 
-Bản khóa được lấy trên Python 3.12.15 ở môi trường hiện tại; chưa xác minh khả năng cài wheel trên Linux slim.
-Hybrid + Rerank cài thêm `pip install -e '.[dense,reranker]'`; đây là extras khoảng phiên bản của
-`pyproject.toml`, chưa khóa GPU. Nếu chạy CUDA, Team 3 cần chọn image/runtime và bản torch phù hợp GPU.
+Với Hybrid + Rerank, dùng `requirements-gpu.txt` và runtime CUDA phù hợp với Torch 2.11.
+Image ở trên dùng cho BM25-only. Cách chạy Hybrid trực tiếp và đặt thiết bị nằm trong [README Team 2](../../team2_rag/README.md).
 
 ## Biến môi trường
 
@@ -47,8 +43,8 @@ Với Hybrid + Rerank, bổ sung:
 | Biến | Giá trị / yêu cầu |
 | --- | --- |
 | `RAG_BM25_ONLY` | `false` |
-| `RAG_BM25_INDEX` | Bắt buộc; ví dụ `data/index/bm25/week4-v1`. |
-| `RAG_DENSE_INDEX` | Bắt buộc; ví dụ `data/index/dense/week4-v1`. |
+| `RAG_BM25_INDEX` | Bắt buộc; ví dụ `data/index/bm25/2026-11-27-01`. |
+| `RAG_DENSE_INDEX` | Bắt buộc; ví dụ `data/index/dense/2026-11-27-01`. |
 | `RAG_QDRANT_PATH` | Đường dẫn Qdrant local có volume ghi được; ưu tiên hơn URL nếu được đặt. |
 | `RAG_QDRANT_URL` | Dùng khi không đặt path; mặc định `http://localhost:6333`, đổi sang tên service Qdrant trong mạng container. |
 | `RAG_RERANK`, `RAG_RERANK_DEVICE` | `true`, `cuda` khi GPU sẵn sàng; mặc định code là `false`, `cpu`. |
@@ -66,12 +62,19 @@ factory `create_app`, không có biến môi trường để thay đổi chúng.
 | --- | --- | --- |
 | `/app/data/doanh-nghiep/processed/chunks.jsonl` | Mọi chế độ live | Chỉ đọc; có thể đổi bằng `RAG_CHUNKS`. |
 | `/app/data/doanh-nghiep/processed/articles.jsonl` | Article Viewer thật | Chỉ đọc; đường dẫn cố định trong `team2_rag/articles.py`, không có biến đổi đường dẫn. |
-| `/app/data/index/bm25/week4-v1/` | Hybrid | Chỉ đọc; mount toàn bộ index và `index_manifest.json`, đặt `RAG_BM25_INDEX`. |
-| `/app/data/index/dense/week4-v1/` | Hybrid | Chỉ đọc; mount toàn bộ snapshot và `index_manifest.json`, đặt `RAG_DENSE_INDEX`. |
-| `/app/data/index/qdrant/` | Hybrid dùng Qdrant local | Đọc/ghi, volume bền vững, đặt `RAG_QDRANT_PATH`; phải chứa collection khớp Dense manifest. |
+| `/app/data/index/bm25/2026-11-27-01/` | Hybrid | Chỉ đọc; mount toàn bộ index và `index_manifest.json`, đặt `RAG_BM25_INDEX`. |
+| `/app/data/index/dense/2026-11-27-01/` | Hybrid | Chỉ đọc; mount toàn bộ snapshot và `index_manifest.json`, đặt `RAG_DENSE_INDEX`. |
+| `/app/data/qdrant_storage/2026-11-27-01/` | Hybrid dùng Qdrant local | Đọc/ghi, volume bền vững, đặt `RAG_QDRANT_PATH`; phải chứa collection khớp Dense manifest. |
 
-Hai manifest Hybrid phải cùng `index_version` và tập `chunk_ids`, đồng bộ với chunks. BM25-only không đọc
-index BM25/Dense trên đĩa. Nếu dùng Qdrant server thì dữ liệu volume do service Qdrant quản lý.
+Team 1 đã merge [manifest snapshot 2026-11-27-01](../../team1_data/retrieval/index_snapshots/2026-11-27-01.json).
+Sau khi giải nén bản gốc vào repo, kiểm tra bằng lệnh sau. Vị trí bản nén do Team 1 hoặc chủ repo bàn giao.
+
+```bash
+python scripts/index_snapshot_manifest.py check team1_data/retrieval/index_snapshots/2026-11-27-01.json
+```
+
+Nếu cần tự dựng index để thử, dùng trường `build` trong manifest. Các file mới có thể khác hash của bản gốc.
+Hai manifest Hybrid phải cùng `index_version` và tập `chunk_ids`, đồng bộ với chunks. Nếu dùng Qdrant server thì dữ liệu volume do service Qdrant quản lý.
 Hybrid cần thêm model embedding/BGE và cache; chuẩn bị model/cache trước khi chạy nếu môi trường không có mạng.
 Package API hiện đặt `HF_HOME`/`TORCH_HOME` mặc định theo đường dẫn Windows; container Hybrid nên đặt
 hai biến này đến cache Linux có quyền ghi (ví dụ `/app/model-cache`, `/app/model-cache/torch`).
@@ -97,8 +100,9 @@ nằm trong 45 giây. Hàng đầy trả 503 `LLM_UNAVAILABLE`, quá hạn trả
 HTTP vẫn giữ slot đến khi kết thúc. Tra cứu Điều luật: Java → dịch vụ tối đa 10 giây, Frontend tối đa 15 giây.
 Mã lỗi và mapping Java: [hướng dẫn tích hợp](ui-integration-guide.md).
 
-## Phạm vi chưa nghiệm thu
+## Kiểm nhanh sau khi ghép
 
-**Chưa kiểm trong container**, chưa cài lại trong venv sạch, chưa gọi provider live trong lần bàn giao này.
-Hybrid + Rerank còn cần snapshot Team 1 và kiểm trên GPU. Kiểm thử cục bộ không thay cho nghiệm thu
-cài đặt Linux/container, kết nối Java hay luồng Retrieval → LLM thật.
+Chạy `python -m team2_rag.smoke_check` để kiểm readiness, câu hỏi có citation và tra Điều từ citation đó.
+Đối với demo trên web, gửi câu hỏi qua giao diện rồi bấm citation mở đúng Điều. Bản chạy BM25-only
+đã qua Java và PostgreSQL trên macOS. CI kiểm image Linux bằng mock API. Hybrid + Rerank với
+snapshot bàn giao và demo trên Compose của Team 3 còn chờ chạy xác nhận.

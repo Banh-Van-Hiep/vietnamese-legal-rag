@@ -1,3 +1,4 @@
+# Python 3.12. Dependency cho BM25-only, API và test.
 annotated-doc==0.0.7
 annotated-types==0.8.0
 anyio==4.16.0
