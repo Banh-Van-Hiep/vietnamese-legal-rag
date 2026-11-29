@@ -57,3 +57,5 @@ Chưa kiểm: chế độ Hybrid + Rerank (chờ index snapshot của Team 1, VL
 Các thời gian trên đo một lượt thử cho mỗi bước. T2-52 chọn BM25-only để demo hỏi đáp và mở Điều.
 Phần minh họa reranker dùng [kết quả G5 đã lưu](demo_rerank_script.md).
 Kiểm Hybrid + BGE với snapshot tuần 12, thao tác trên giao diện và chạy Compose chung vẫn cần kết quả xác nhận.
+
+Ngày 30/11, kiểm tra phân giải gói cho Linux x86_64, Python 3.12 với `uv pip install --dry-run`. 109 gói phân giải được, gồm Torch 2.11.0. Mục này kiểm tra bộ khóa, chưa chạy mô hình trên GPU.

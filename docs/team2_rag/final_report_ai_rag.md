@@ -137,4 +137,3 @@ Endpoint xem Điều luật đã kiểm `DOCUMENT_NOT_FOUND` và `ARTICLE_NOT_FO
 - Mỗi bên có **1 câu lỗi**; T0 có **3 câu BGE lỗi/quá hạn lùi về Hybrid**. Cần giữ các ca này trong báo cáo vận hành, kể cả khi bảng chất lượng loại câu lỗi khỏi mẫu số. Nguồn: `docs/team2_rag/g5_b0_vs_t0_report.md`, `docs/team2_rag/g5_error_analysis.md`.
 - NFR-07 mới có số đo BM25-only; NFR-09 mới có số đo endpoint AI. Cần đo bổ sung Hybrid + BGE, thời gian chờ hàng đợi và luồng Java/Frontend trước khi kết luận hiệu năng toàn hệ thống. Nguồn: `docs/team2_rag/ai_service_load_and_stability_report.md`.
 - B0/T0 thay đổi đồng thời cách truy xuất và xếp hạng. Hướng tiếp theo là giữ nguyên Retrieval để đo riêng tác động của BGE, kiểm cách chọn context cho câu nhiều ý và cải thiện nhận diện từ chối nhầm. Các ca cần theo dõi đã được nêu trong `docs/team2_rag/g5_error_analysis.md`.
-

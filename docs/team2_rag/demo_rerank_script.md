@@ -298,4 +298,3 @@ Lời thoại chuyển dự phòng: “Phần live đang dùng dữ liệu mẫu
 - `test_049` chưa có phân tích riêng trong `docs/team2_rag/g5_error_analysis.md`; diễn giải tại đây dựa trên context và phiếu điểm.
 - Test Set còn `draft_needs_legal_review` theo `team1_data/golden/test_set_v1.json`; điểm chấm mù không thay thế thẩm định pháp lý.
 - Các lệnh live/GPU là hướng dẫn chạy lại, chưa được kiểm thực thi trong lần soạn này. Khi trình bày kết quả cũ, luôn gọi đúng là “bản chạy đã lưu”.
-
