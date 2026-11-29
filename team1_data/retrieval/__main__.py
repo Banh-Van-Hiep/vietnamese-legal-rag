@@ -38,6 +38,8 @@ def _main(argv: list[str] | None = None) -> None:
 
     dense_args = argparse.ArgumentParser(add_help=False)
     dense_args.add_argument("--qdrant-url", default=DEFAULT_QDRANT_URL)
+    dense_args.add_argument("--qdrant-path", type=Path, default=None,
+                            help="local Qdrant storage folder (no server); same as RAG_QDRANT_PATH in team2_rag")
     dense_args.add_argument("--model", default=DEFAULT_MODEL)
     dense_args.add_argument("--revision", default=None, help="Hugging Face commit hash; pin it for a real index")
     dense_args.add_argument("--query-prefix", default="")
@@ -66,13 +68,14 @@ def _main(argv: list[str] | None = None) -> None:
 
     from .dense import DenseRetriever
 
+    client = QdrantClient(path=str(args.qdrant_path)) if args.qdrant_path else QdrantClient(url=args.qdrant_url)
     if args.cmd == "dense-build":
         retriever = DenseRetriever.from_jsonl(args.chunks, embedder=_embedder(args),
-                                              client=QdrantClient(url=args.qdrant_url), index_version=args.out.name)
+                                              client=client, index_version=args.out.name)
         retriever.save(args.out)
         print(f"[OK] {len(retriever.chunks)} chunks -> {retriever.collection} + {args.out}")
     else:
-        retriever = DenseRetriever.connect(args.index, _embedder(args), url=args.qdrant_url)
+        retriever = DenseRetriever.connect(args.index, _embedder(args), client=client)
         _print(retriever.retrieve(args.question, args.top_k))
 
 
