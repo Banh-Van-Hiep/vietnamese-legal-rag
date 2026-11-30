@@ -71,7 +71,7 @@ Cùng trường với Dev Set (`id`, `question`, `expected_status`, `ground_trut
 | Task | Trạng thái | Kết quả |
 | :--- | :--- | :--- |
 | T1-W11-1 | Xong (chờ soát pháp lý) | `test_set_v1.json` 77 câu: 47 `single_clause`, 15 `multi_clause`, 15 `refusal` (7 out_of_domain, 4 missing_information, 4 trap). sha256 chuẩn hóa `1edaf4f14426bb52cc58620b14eea71d6bdd8393dd0b7040e4e5da4d59882001` (manifest). 47 nhóm có thêm chunk Luật 59/2020 giống hệt. `tests/test_test_set_v1.py` 6 test. Bàn giao Thành viên B và Team 2 (VLRA-T2-37). |
-| VLRA-77 | Chưa làm | Thành viên B, dùng Test Set trên. |
+| VLRA-77 | Xong (chờ soát pháp lý) | Đã đánh giá Retrieval trên Test Set 77 câu (62 câu có gold). Recall@5/10/20 = 1.000, MRR@20 = 0.957, Strict Recall@5 = 0.9274, p95 = 148.58 ms. Đã xuất raw results, phân tích lỗi và đối chiếu pháp lý offline. Kết quả tại `evaluation/retrieval/runs/vlra77/`. |
 
 ### 6.1. VLRA-77 — Đánh giá Retrieval trên Test Set v1 (25/11/2026)
 Trạng thái: Đã chạy đánh giá, xuất raw results và phân tích offline; chờ soát pháp lý chuyên môn và bàn giao Team 3.
