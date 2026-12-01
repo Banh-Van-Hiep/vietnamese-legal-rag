@@ -5,6 +5,14 @@ Run from the repository root after `docker compose up -d --build`:
     python team3_fullstack/deploy/check_stack.py                 # live checks through the web port
     python team3_fullstack/deploy/check_stack.py --outage        # also stops/starts the ai service to check errors
 
+Without Python on the host, run it in the ai image on the Compose network (PowerShell):
+
+    docker run --rm --network legal-rag_default -v "${PWD}:/repo" -w /repo legal-rag-ai `
+        python team3_fullstack/deploy/check_stack.py --base http://web
+    docker compose stop ai
+    docker run ... same as above ... --ai-down-only     # expects SERVICE_UNAVAILABLE, not insufficient_context
+    docker compose start ai
+
 Every request goes through the web container (Nginx -> Java -> AI/DB), as the browser does.
 Evidence is written to .local/vlra84/check_stack-<time>.json (git-ignored). Exit code 1 if a check fails.
 """
@@ -89,15 +97,23 @@ class Checks:
 
 
 def compose(*args):
-    return subprocess.run(["docker", "compose", *args], cwd=ROOT, capture_output=True, text=True)
+    try:
+        return subprocess.run(["docker", "compose", *args], cwd=ROOT, capture_output=True, text=True)
+    except OSError:
+        sys.exit("--outage needs the docker CLI on this machine; use --ai-down-only instead (see the module docstring).")
 
 
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--base", default="http://localhost:8088")
     parser.add_argument("--outage", action="store_true", help="stop and restart the ai service to check errors")
+    parser.add_argument("--ai-down-only", action="store_true",
+                        help="only check the error path; stop the ai service yourself first")
     args = parser.parse_args()
     base, c, evidence = args.base.rstrip("/"), Checks(), {}
+    if args.ai_down_only:
+        check_ai_down(base, c, evidence)
+        return finish(base, c, evidence)
 
     status, headers, raw = http("GET", f"{base}/")
     c.add("AC-02", "web serves the SPA", status == 200 and b'id="root"' in raw, f"HTTP {status}")
@@ -147,19 +163,31 @@ def main() -> int:
     if args.outage:
         print("Stopping ai service to check the error path...")
         compose("stop", "ai")
-        down = stream(base, IN_SCOPE)
-        evidence["ai_down"] = down
-        end = terminal(down)
-        code = end and end["data"].get("error", {}).get("code")
-        c.add("AC-04", "AI down -> SSE error SERVICE_UNAVAILABLE (not insufficient_context)",
-              bool(end) and end["event"] == "error" and code == "SERVICE_UNAVAILABLE", f"terminal={end and end['event']} code={code}")
+        check_ai_down(base, c, evidence)
         compose("start", "ai")
         print("ai service restarted; wait until `docker compose ps` shows it healthy before using the UI.")
+    return finish(base, c, evidence)
 
+
+def check_ai_down(base, c, evidence):
+    down = stream(base, IN_SCOPE)
+    evidence["ai_down"] = down
+    end = terminal(down)
+    code = end and end["data"].get("error", {}).get("code")
+    c.add("AC-04", "AI down -> SSE error SERVICE_UNAVAILABLE (not insufficient_context)",
+          bool(end) and end["event"] == "error" and code == "SERVICE_UNAVAILABLE",
+          f"terminal={end and end['event']} code={code}")
+
+
+def finish(base, c, evidence) -> int:
     passed = all(i["result"] == "PASS" for i in c.items)
     out = ROOT / ".local" / "vlra84" / f"check_stack-{datetime.now():%Y%m%d-%H%M%S}.json"
     out.parent.mkdir(parents=True, exist_ok=True)
-    git = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    try:  # git is not installed in the ai image
+        git = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True,
+                             text=True).stdout.strip()
+    except OSError:
+        git = None
     out.write_text(json.dumps({"base": base, "git": git, "at": datetime.now(timezone.utc).isoformat(),
                                "passed": passed, "checks": c.items, "evidence": evidence},
                               ensure_ascii=False, indent=2), encoding="utf-8")

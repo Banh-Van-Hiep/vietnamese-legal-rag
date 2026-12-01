@@ -52,6 +52,14 @@ python team3_fullstack/deploy/check_stack.py --outage   # thêm: tắt ai để 
 ```
 
 Script chỉ dùng thư viện chuẩn Python, ghi bằng chứng vào `.local/vlra84/` (Git bỏ qua).
+Máy không cài Python thì chạy script trong image `ai` (PowerShell, từ gốc repo):
+
+```powershell
+docker run --rm --network legal-rag_default -v "${PWD}:/repo" -w /repo legal-rag-ai python team3_fullstack/deploy/check_stack.py --base http://web
+docker compose stop ai
+docker run --rm --network legal-rag_default -v "${PWD}:/repo" -w /repo legal-rag-ai python team3_fullstack/deploy/check_stack.py --base http://web --ai-down-only
+docker compose start ai
+```
 
 `.env` ở gốc repo được truyền **chỉ cho service `ai`**; Java, PostgreSQL và image web không nhận key.
 Biến cho Compose (`WEB_PORT`, `POSTGRES_PASSWORD`, `CORPUS_SNAPSHOT`) xem trong
