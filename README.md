@@ -48,7 +48,7 @@ Phụ trách backend Spring Boot, public API/SSE, frontend React, Document Viewe
 .
 ├── AGENTS.md              # Điểm vào cho người mới và AI agent: bản đồ repo, bất biến, lệnh kiểm chứng
 ├── .github/               # CODEOWNERS, Pull Request template, workflow CI
-├── configs/               # File env mẫu (team2-api.env.example)
+├── configs/               # File env mẫu (team2-api.env.example, compose.env.example)
 ├── contracts/v0.1/        # Contract JSON Schema giữa các team (xem CONTRACT.md)
 ├── data/
 │   ├── doanh-nghiep/      # Corpus P0: raw, interim, processed (chunks.jsonl, articles.jsonl), registry
@@ -64,7 +64,8 @@ Phụ trách backend Spring Boot, public API/SSE, frontend React, Document Viewe
 ├── scripts/               # Script dùng chung, gồm harness_verify.py (4 cổng kiểm chứng)
 ├── team1_data/            # Code retrieval, Golden Dev Set, evaluation; docs_1/ là task theo tuần
 ├── team2_rag/             # Code RAG/LLM và AI service; docs_2/ là task theo tuần
-├── team3_fullstack/       # backend/ (Spring Boot), frontend/ (React), tools/; docs_3/ là task theo tuần
+├── team3_fullstack/       # backend/ (Spring Boot), frontend/ (React), deploy/ (Nginx, OpenAPI, kiểm tra stack), tools/; docs_3/ là task theo tuần
+├── docker-compose.yml     # Toàn hệ thống: web, backend, ai, db (docker-compose.mock.yml: chế độ mock)
 └── tests/                 # Test Python dùng chung, kiểm chỗ các team gặp nhau
 ```
 
@@ -81,6 +82,21 @@ Team 1 --retrieval_output / internal_article--> Team 2
 ```
 
 Schema trong `docs/team2_rag/schemas/` là bản nháp cũ của Team 2, không dùng để validate giao tiếp giữa các team.
+
+## Chạy toàn hệ thống bằng Docker
+
+Cần Docker Desktop (hoặc Docker Engine + Compose v2.24+) và API key LLM. Chế độ live là BM25-only + Gemini.
+
+```powershell
+copy configs\compose.env.example .env     # điền GEMINI_API_KEY; không commit .env
+docker compose up -d --build
+docker compose ps                         # chờ 4 service healthy, rồi mở http://localhost:8088
+python team3_fullstack/deploy/check_stack.py
+```
+
+Chế độ mock không cần key, vận hành, timeout và xử lý sự cố: [docs/team3_fullstack/deployment-guide.md](docs/team3_fullstack/deployment-guide.md).
+OpenAPI của public API: [docs/team3_fullstack/openapi.json](docs/team3_fullstack/openapi.json).
+Báo cáo cuối kỳ: [docs/team3_fullstack/final-project-report.md](docs/team3_fullstack/final-project-report.md).
 
 ## Development Workflow
 

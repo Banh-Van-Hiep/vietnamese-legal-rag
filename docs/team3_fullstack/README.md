@@ -22,6 +22,10 @@ React 18/TypeScript/Vite/Tailwind 4. Không đổi stack hoặc implementation c
 | [rag-integration-specification.md](rag-integration-specification.md) |AI boundary, validation, snake/camel mapping, timeout và lỗi upstream |
 | [frontend-design.md](frontend-design.md) |Component/routes, wireframe desktop/mobile, states, Viewer và render an toàn |
 | [performance-measurement.md](performance-measurement.md) |Runner độ trễ, timing/trace Backend, phân vị, chế độ và giới hạn báo cáo |
+| [deployment-guide.md](deployment-guide.md) |Docker Compose 4 service, live/mock, vận hành, timeout, sự cố |
+| [openapi.json](openapi.json) |OpenAPI 3.1 của public API, sinh từ `contracts/v0.1` bằng `team3_fullstack/deploy/build_openapi.py` |
+| [final-project-report.md](final-project-report.md) |Báo cáo cuối kỳ chung và đánh giá G5 (VLRA-81, VLRA-84) |
+| [demo-script.md](demo-script.md) |Kịch bản demo end-to-end trên Docker |
 
 [team3.md](team3.md) là điểm đọc ngắn tới các phần trên, không duy trì một bản đặc tả
 thứ hai. Khi thay API/schema/state/citation phải đọc đúng phần chi tiết và cập nhật
