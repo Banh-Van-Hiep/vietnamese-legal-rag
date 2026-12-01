@@ -24,6 +24,12 @@ describe("MessageBubble", () => {
     expect(html).not.toContain('data-testid="notice-error"');
     expect(html).not.toContain('data-testid="notice-info"');
   });
+  it("link nguồn chính thức là khối định vị cho nhãn sr-only, để nhãn không kéo dài trang ra ngoài vùng cuộn", () => {
+    const html = render(base);
+    const link = html.match(/<a [^>]*data-testid="citation-source"[^>]*>/)?.[0] ?? "";
+    expect(link).toMatch(/class="[^"]*\brelative\b/);
+    expect(html).toContain('<span class="sr-only">(mở trong tab mới)</span>');
+  });
   it("insufficient_context: thông báo thiếu căn cứ, không có citation và không hiển thị như lỗi", () => {
     const html = render({ ...base, answerStatus: "insufficient_context", content: "Chưa đủ căn cứ trong dữ liệu.", citations: [] });
     expect(html).toContain('data-testid="notice-info"');
