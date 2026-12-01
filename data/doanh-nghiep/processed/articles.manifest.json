@@ -3,6 +3,6 @@
   "schema": "contracts/v0.1/internal_article.schema.json",
   "article_count": 635,
   "document_count": 8,
-  "sha256": "2dc363048aba80b6042fc15228e24eef0a98bb2d604a1da257ea567a96821ab9",
-  "snapshot_date": "2026-11-16"
+  "sha256": "908b0223ac94ba9d2818017b962d37f8f8cb9ef9e72c0407d819c350793c7285",
+  "snapshot_date": "2026-12-01"
 }
