@@ -55,18 +55,18 @@ live BM25-only + Gemini `gemini-3.5-flash-lite`, source `9126167`. Bằng chứn
 | AC-01 | **Đạt** | `docker compose up -d --build` build 3 image từ source (175 s) và kéo `postgres:16-alpine`; `db`, `ai`, `backend` healthy theo thứ tự `depends_on`, `web` chạy sau `backend` healthy |
 | AC-02 | **Đạt** | Qua cổng web: SPA 200, tải lại `/c/:id` trả `index.html`, `/api/v1/health` 200 qua Nginx |
 | AC-03 | **Đạt** | Câu trong phạm vi: `meta` → `delta` → `complete`, `answered`, 2 citation (Điều 47 Khoản 2 Luật 59/2020 và VBHN 67), 2,8 s; `meta` tới sau 0,1 s nên SSE không bị buffer |
-| AC-04 | **Đạt một phần** | Đạt: hội thoại lưu PostgreSQL (2 message), Viewer mở Điều 47 (3.020 ký tự), tài liệu không tồn tại → 404 `DOCUMENT_NOT_FOUND`, câu ngoài phạm vi → `insufficient_context`, AI dừng → SSE `error` `SERVICE_UNAVAILABLE` `retryable=true`. Chưa ghi nhận: giữ dữ liệu qua `docker compose down`/`up` và thao tác F5 trên giao diện |
+| AC-04 | **Đạt một phần** | Đạt: hội thoại lưu PostgreSQL (2 message), Viewer mở Điều 47 (3.020 ký tự), tài liệu không tồn tại → 404 `DOCUMENT_NOT_FOUND`, câu ngoài phạm vi → `insufficient_context`, AI dừng → SSE `error` `SERVICE_UNAVAILABLE` `retryable=true`; tải lại `/c/4` trên trình duyệt hiện lại hội thoại từ PostgreSQL. Chưa ghi nhận: giữ dữ liệu qua `docker compose down`/`up` |
 | AC-05 | **Đã viết** | Mục Docker trong `README.md`; `docs/team3_fullstack/deployment-guide.md`; `docs/team3_fullstack/openapi.json` sinh từ `contracts/v0.1`, test `team3_fullstack/tests/test_deploy_config.py` kiểm khớp contract và controller (10 test pass) |
 | AC-06 | **Một phần** | Có `final-project-report.md` (gồm G5/VLRA-81) và `demo-script.md`; **chưa có slide** |
 
 Lỗi phát hiện khi chạy:
 
 - **Giao diện (đã sửa, `2f40f45`):** nhãn ẩn `sr-only` của link "Nguồn chính thức" được định vị theo `<body>`, làm trang
-  dài 1.654 px trên viewport 682 px và cả ứng dụng cuộn lên. Đã thêm `relative` cho link và một test; đã kiểm trên trang
-  đang chạy, chưa chạy lại `npm test` sau sửa (CI chạy khi mở PR).
+  dài 1.654 px trên viewport 682 px và cả ứng dụng cuộn lên. Đã thêm `relative` cho link và một test. Sau `docker compose up -d --build web`, trang
+  `/c/4` (20 link nguồn) cao đúng 682 px bằng viewport; chưa chạy lại `npm test` sau sửa (CI chạy khi mở PR).
 - **Dữ liệu (chờ Team 1):** `source_url` của Luật 59/2020 (`luat-59-2020-qh14-v1`, 218/635 Điều) dùng link vbpl.vn kiểu cũ
   `vbpq-toanvan.aspx?ItemID=142881`, nay chỉ mở trang chủ. Link mới của cùng văn bản:
   `https://vbpl.vn/van-ban/chi-tiet/luat-doanh-nghiep-so-59-2020-qh14--142881`. Sửa cần sinh lại `chunks.jsonl`,
   `articles.jsonl`, manifest và kiểm lại snapshot `2026-11-27-01`; Team 3 không tự đổi nguồn.
 
-Còn mở: AC-04 (hai thao tác trên), slide (AC-06), xác nhận của người phụ trách VLRA-84 trước khi đóng ticket.
+Còn mở: AC-04 (giữ dữ liệu qua `down`/`up`), slide (AC-06), xác nhận của người phụ trách VLRA-84 trước khi đóng ticket.
