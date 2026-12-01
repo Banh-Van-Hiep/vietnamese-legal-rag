@@ -52,19 +52,19 @@ BM25-only bỏ Dense và reranker. Việc sinh câu trả lời và từ chối 
 
 ## 4. Cách 2 — Hybrid từ index snapshot
 
-Snapshot `2026-11-27-01` chứa BM25, Dense và Qdrant local (11 file, 43.949.457 byte). Manifest: [`2026-11-27-01.json`](../../team1_data/retrieval/index_snapshots/2026-11-27-01.json). Các index nằm ngoài Git. Tải bản nén `index-snapshot-2026-11-27-01.tar.gz` từ GitHub Release do thành viên A/Team 1 bàn giao. Không commit bản nén hoặc dữ liệu index vào Git.
+Snapshot `2026-12-01-01` chứa BM25, Dense và Qdrant local (11 file, 43.949.457 byte). Manifest: [`2026-12-01-01.json`](../../team1_data/retrieval/index_snapshots/2026-12-01-01.json). Các index nằm ngoài Git. Tải bản nén `index-snapshot-2026-12-01-01.tar.gz` từ GitHub Release tag `index-2026-12-01-01`: https://github.com/velvetforest/vietnamese-legal-rag/releases/download/index-2026-12-01-01/index-snapshot-2026-12-01-01.tar.gz. Snapshot này thay `2026-11-27-01` vì Qdrant lưu `source_url` trong payload; bản cũ còn link vbpl.vn kiểu cũ của Luật 59/2020 (mở ra trang chủ). Không commit bản nén hoặc dữ liệu index vào Git.
 
 Đặt bản nén ở gốc repo, kiểm tra SHA-256:
 
 ```powershell
-Get-FileHash index-snapshot-2026-11-27-01.tar.gz -Algorithm SHA256
+Get-FileHash index-snapshot-2026-12-01-01.tar.gz -Algorithm SHA256
 ```
 
-Hash bản nén theo báo cáo của A: `e457d0e9648f65fa9f97ed6beb5f6308e76b2fe4ba1914291218ff22d827f7c3`. Chỉ giải nén khi hash khớp, tránh ghi đè index đang sử dụng.
+Hash bản nén: `7d5d3d18cecee378945a8a816f15558c527baf3033bbdef1cbf268aa081e2a4e`. Chỉ giải nén khi hash khớp, tránh ghi đè index đang sử dụng.
 
 ```powershell
-tar -xzf index-snapshot-2026-11-27-01.tar.gz
-.venv\Scripts\python.exe scripts/index_snapshot_manifest.py check team1_data/retrieval/index_snapshots/2026-11-27-01.json
+tar -xzf index-snapshot-2026-12-01-01.tar.gz
+.venv\Scripts\python.exe scripts/index_snapshot_manifest.py check team1_data/retrieval/index_snapshots/2026-12-01-01.json
 ```
 
 Mong đợi `[OK] snapshot matches manifest`. Nếu báo `corpus changed`, kiểm tra phiên bản corpus và LF/CRLF trên Windows; không tự sửa hash trong manifest để bỏ qua lỗi. Trường hợp thành viên B gặp trên Windows: corpus có 2.576 CRLF, hash của bản LF khớp manifest. Có thể chuẩn hóa bản làm việc sau khi xác nhận hash LF khớp:
@@ -73,13 +73,13 @@ Mong đợi `[OK] snapshot matches manifest`. Nếu báo `corpus changed`, kiể
 @'
 import hashlib, json
 from pathlib import Path
-m = json.loads(Path("team1_data/retrieval/index_snapshots/2026-11-27-01.json").read_text(encoding="utf-8"))
+m = json.loads(Path("team1_data/retrieval/index_snapshots/2026-12-01-01.json").read_text(encoding="utf-8"))
 p = Path(m["corpus"]["path"])
 lf = p.read_bytes().replace(b"\r\n", b"\n")
 assert hashlib.sha256(lf).hexdigest() == m["corpus"]["sha256"]
 p.write_bytes(lf)
 '@ | .venv\Scripts\python.exe -
-.venv\Scripts\python.exe scripts/index_snapshot_manifest.py check team1_data/retrieval/index_snapshots/2026-11-27-01.json
+.venv\Scripts\python.exe scripts/index_snapshot_manifest.py check team1_data/retrieval/index_snapshots/2026-12-01-01.json
 ```
 
 Không commit thay đổi corpus chỉ do xuống dòng. Nếu hash sau chuẩn hóa vẫn không khớp, kiểm tra phiên bản dữ liệu với A.
@@ -87,17 +87,17 @@ Không commit thay đổi corpus chỉ do xuống dòng. Nếu hash sau chuẩn 
 Kiểm nhanh từng nhánh (BM25/Dense), dùng đúng model revision:
 
 ```powershell
-.venv\Scripts\python.exe -m team1_data.retrieval query "Thời hạn góp vốn khi thành lập công ty là bao lâu?" --index data/index/bm25/2026-11-27-01 --top-k 5
-.venv\Scripts\python.exe -m team1_data.retrieval dense-query "Thời hạn góp vốn khi thành lập công ty là bao lâu?" --index data/index/dense/2026-11-27-01 --qdrant-path data/qdrant_storage/2026-11-27-01 --revision dea33aa1ab339f38d66ae0a40e6c40e0a9249568 --top-k 5
+.venv\Scripts\python.exe -m team1_data.retrieval query "Thời hạn góp vốn khi thành lập công ty là bao lâu?" --index data/index/bm25/2026-12-01-01 --top-k 5
+.venv\Scripts\python.exe -m team1_data.retrieval dense-query "Thời hạn góp vốn khi thành lập công ty là bao lâu?" --index data/index/dense/2026-12-01-01 --qdrant-path data/qdrant_storage/2026-12-01-01 --revision dea33aa1ab339f38d66ae0a40e6c40e0a9249568 --top-k 5
 ```
 
 Chạy Hybrid trong AI Service (đã cài phụ thuộc và cấu hình LLM của Team 2):
 
 ```powershell
 $env:RAG_BM25_ONLY = 'false'
-$env:RAG_BM25_INDEX = 'data/index/bm25/2026-11-27-01'
-$env:RAG_DENSE_INDEX = 'data/index/dense/2026-11-27-01'
-$env:RAG_QDRANT_PATH = 'data/qdrant_storage/2026-11-27-01'
+$env:RAG_BM25_INDEX = 'data/index/bm25/2026-12-01-01'
+$env:RAG_DENSE_INDEX = 'data/index/dense/2026-12-01-01'
+$env:RAG_QDRANT_PATH = 'data/qdrant_storage/2026-12-01-01'
 $env:RAG_CHUNKS = 'data/doanh-nghiep/processed/chunks.jsonl'
 $env:RAG_BM25_WEIGHT = '0.5'
 $env:RAG_DENSE_WEIGHT = '1.0'
