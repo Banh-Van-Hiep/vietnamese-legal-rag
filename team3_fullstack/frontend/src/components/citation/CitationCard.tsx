@@ -47,10 +47,12 @@ export default function CitationCard({ citation, active = false, onOpen }: Props
           target="_blank"
           rel="noopener noreferrer"
           data-testid="citation-source"
-          className={`${openLinkClass} inline-flex items-center gap-1 !text-muted hover:!text-seal-strong`}
+          className={`${openLinkClass} relative inline-flex items-center gap-1 !text-muted hover:!text-seal-strong`}
         >
           Nguồn chính thức
           <Icon name="externalLink" size={13} />
+          {/* `relative` on the link keeps this absolute label inside the chat scroll area; otherwise it is
+              placed against <body> and stretches the page (page-level scrollbar under the app). */}
           <span className="sr-only">(mở trong tab mới)</span>
         </a>
       </div>

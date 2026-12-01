@@ -1,0 +1,11 @@
+# Build context of the web image is team3_fullstack/ (frontend/ + deploy/).
+**/node_modules
+frontend/dist
+backend
+benchmark
+tests
+docs_3
+**/.env
+**/.env.*
+!frontend/.env.example
+*.log

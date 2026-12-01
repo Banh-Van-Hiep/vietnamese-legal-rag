@@ -139,7 +139,7 @@ export default function DocumentViewer({ documentId, articleId, focus = null }: 
       </div>
 
       <footer className="mt-[22px] border-t border-line pt-3 text-[13.5px]">
-        <a href={article.source_url} target="_blank" rel="noopener noreferrer" data-testid="source-link" className={externalLinkClass}>
+        <a href={article.source_url} target="_blank" rel="noopener noreferrer" data-testid="source-link" className={`${externalLinkClass} relative`}>
           Nguồn văn bản chính thức
           <Icon name="externalLink" size={14} />
           <span className="sr-only">(mở trong tab mới)</span>

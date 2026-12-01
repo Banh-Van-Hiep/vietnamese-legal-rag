@@ -9,6 +9,9 @@ Mỗi thư mục tuần chỉ giữ `tasks.md`: mã công việc, mục tiêu, n
 | 6 | [tasks.md](week6/tasks.md) |
 | 7 | [tasks.md](week7/tasks.md) |
 | 8 | [tasks.md](week8/tasks.md) |
+| 9 | [tasks.md](week9/tasks.md) |
+| 10 | [tasks.md](week10/tasks.md) |
+| 12 | [tasks.md](week12/tasks.md) |
 
 Đặc tả dùng chung nằm trong [docs/team3_fullstack](../../docs/team3_fullstack/README.md).
 [ARCHITECTURE](../../docs/ARCHITECTURE.md) là baseline hiện hành;

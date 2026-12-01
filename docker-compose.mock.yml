@@ -1,0 +1,16 @@
+# Mock overlay (VLRA-84): Team 2's HTTP mock instead of the live pipeline, no LLM key needed.
+# Checks packaging and the FE -> Java -> AI -> DB wiring only; never use it as evidence of RAG quality.
+#   docker compose -f docker-compose.yml -f docker-compose.mock.yml up -d --build
+# The web image is rebuilt with the "Dữ liệu thử nghiệm" badge on; rebuild without this file to go live again.
+
+services:
+  ai:
+    command: ["python", "-m", "uvicorn", "team2_rag.api.mock_app:create_mock_app", "--factory",
+              "--host", "0.0.0.0", "--port", "8001", "--workers", "1"]
+    environment:
+      RAG_MOCK_SCENARIO: ${RAG_MOCK_SCENARIO:-answered}
+
+  web:
+    build:
+      args:
+        VITE_MOCK_MODE: "true"

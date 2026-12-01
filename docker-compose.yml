@@ -1,2 +1,78 @@
-# Placeholder for services agreed by the teams in the future.
-# No application or database services are defined in this project skeleton.
+# Vietnamese Legal RAG — full system (VLRA-84).
+#   copy configs/compose.env.example .env   # then fill in LLM_* and GEMINI_API_KEY
+#   docker compose up -d --build            # open http://localhost:8088
+# Live mode is BM25-only + LLM (Team 2 handoff, docs/team2_rag/ai-service-handoff.md); not Hybrid/Rerank.
+# Only the web port is published, on localhost. Java, AI and PostgreSQL stay on the internal network.
+
+name: legal-rag
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: legal_rag
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d legal_rag"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    restart: unless-stopped
+
+  ai:
+    build:
+      context: .
+      dockerfile: team2_rag/Dockerfile
+    # LLM provider, model and key are read from .env and given only to this service.
+    # required: false lets the mock override start without a key; live mode then reports not ready.
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      RAG_BM25_ONLY: "true"
+    healthcheck:
+      # Overrides the image healthcheck only to allow more time for the in-memory BM25 build.
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/internal/v1/ready', timeout=4).close()"]
+      interval: 10s
+      timeout: 5s
+      start_period: 120s
+      retries: 6
+    restart: unless-stopped
+    # Keep one replica and the image's --workers 1: the query slot and wait queue live in one process (ADR 0004).
+
+  backend:
+    build:
+      context: team3_fullstack/backend
+    environment:
+      SPRING_PROFILES_ACTIVE: rag
+      RAG_BASE_URL: http://ai:8001
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/legal_rag
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      CORS_ALLOWED_ORIGINS: http://localhost:${WEB_PORT:-8088},http://127.0.0.1:${WEB_PORT:-8088}
+    depends_on:
+      db:
+        condition: service_healthy
+      ai:
+        condition: service_healthy
+    restart: unless-stopped
+
+  web:
+    build:
+      context: team3_fullstack
+      dockerfile: frontend/Dockerfile
+      args:
+        VITE_MOCK_MODE: "false"
+        VITE_CORPUS_SNAPSHOT: ${CORPUS_SNAPSHOT:-}
+    ports:
+      - "127.0.0.1:${WEB_PORT:-8088}:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  pgdata:
