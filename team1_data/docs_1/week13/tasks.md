@@ -1,0 +1,68 @@
+# Kế Hoạch Triển Khai Kỹ Thuật — Tuần 13
+## Phân Hệ: Data & Retrieval (Team 1)
+
+---
+
+## 1. Thông Tin Chung & Mục Tiêu Trọng Tâm
+- **Giai đoạn:** Tuần 13 (sau Sprint 9, chưa có sprint mới; hạn nội bộ 07/12/2026). Việc nối tiếp VLRA-82 (còn To Do).
+- **Mục tiêu trọng tâm:**
+  - Mọi `source_url` trong corpus chính mở đúng trang văn bản, không về trang chủ; có công cụ kiểm lại định kỳ.
+  - Snapshot index mới mang link đã sửa để Team 2/3 thay bản `2026-11-27-01`.
+
+---
+
+## 2. Bảng Phân Rã Công Việc (Task Breakdown)
+
+| Mã Task | Người phụ trách | Tên công việc & Nội dung | Tiêu chí hoàn thành (DoD) |
+| :--- | :--- | :--- | :--- |
+| **VLRA-82 (nối tiếp, A)** | Thành viên A | **Chốt link nguồn + snapshot mới**: script kiểm link, sửa link hỏng có nguồn chính thức đã mở được, sinh lại corpus, dựng snapshot mới. | Script + test; registry không còn link về trang chủ; snapshot mới `check` khớp; nhánh trên fork sẵn PR. |
+| **VLRA-82 (nối tiếp, B)** | Thành viên B | **Đồng bộ team khác + đóng VLRA-82**: báo Team 2/3 đổi đường dẫn index, chạy lại 10 câu demo trên snapshot mới, bổ sung hướng phát triển cho báo cáo cuối. | Team 2/3 xác nhận chạy được; Top-5 demo không đổi; chủ repo xác nhận rồi chuyển VLRA-82 Done. |
+
+A đi trước vì B cần link đã chốt và snapshot mới để chạy lại demo và hướng dẫn Team 2/3.
+
+---
+
+## 3. Ý Tưởng Giải Thuật & Thiết Kế Kỹ Thuật Chi Tiết
+
+`scripts/check_source_urls.py` mở từng `source_url` trong `data/doanh-nghiep/registry/documents.json` và xếp ba loại:
+
+| Kết quả | Điều kiện |
+| :--- | :--- |
+| `ok` | HTTP 200 và trang chứa số hiệu văn bản (so sau chuẩn hóa NFC, bỏ hoa/thường, khoảng trắng) |
+| `broken` | HTTP lỗi khác 403/429, chuyển hướng về trang chủ, hoặc trang không có số hiệu |
+| `unverified` | 403/429 (trang chặn truy cập tự động), timeout, lỗi mạng: phải mở tay, không coi là `ok` |
+
+Exit code 1 khi có `broken`, nên chạy được trong CI hoặc lịch định kỳ. Kiểm số hiệu bắt được trường hợp link mở một văn bản khác (VBHN 7566 đang trỏ trang NĐ 47/2021).
+
+Khi link đổi: sửa registry → `python data/doanh-nghiep/chunk_documents.py` → `python scripts/package_article_store.py --write` → dựng snapshot mới (Qdrant lưu `source_url` trong payload) → `scripts/index_snapshot_manifest.py write/check`.
+
+---
+
+## 4. Đặc Tả Hợp Đồng & Mock Data
+
+Không đổi contract. Chỉ đổi giá trị `source_url` của văn bản (trường đã có trong `retrieval_output` và `internal_article`). Test dùng hàm fetch giả, không gọi mạng (`tests/test_check_source_urls.py`).
+
+---
+
+## 5. Blockers & Risks
+
+| Rủi ro | Ảnh hưởng | Cách xử lý |
+| :--- | :--- | :--- |
+| vbpl.vn chặn IP máy cloud (403); vanban.chinhphu.vn bị proxy chặn | Không tự kiểm được Luật 59/2020, TT 68/2025; chưa mở được nguồn chính thức của VBHN 7566 | Script báo `unverified`; mở tay trên máy người |
+| Mỗi lần đổi link phải dựng lại Dense (~18 phút CPU) | Sửa link chậm | Hướng phát triển: lưu mã văn bản ổn định, ghép link khi hiển thị (cần thống nhất contract v0.2) |
+| Tạo GitHub Release cần chủ fork thao tác trên web | Team 2/3 chưa tải được snapshot mới | Chủ fork tạo release theo tag ghi ở mục 6 |
+
+---
+
+## 6. Kết Quả Thực Hiện
+
+Ngày 04/12/2026, phần Thành viên A. Nhánh `feature/team1-data/fix-luat59-source-url` trên fork (gồm cả sửa Luật 59/2020 ngày 01/12, xem `week12/tasks.md` mục 6.2).
+
+| Task | Trạng thái | Kết quả |
+| :--- | :--- | :--- |
+| Script kiểm link | Xong | `scripts/check_source_urls.py` + `tests/test_check_source_urls.py` (6 test, fetch giả). Chạy thật 04/12: `ok` 5 (Luật 76/2025, VBHN 67, NĐ 168/2025, NĐ 122/2021, NĐ 288/2026 sau sửa); `unverified` 2 (Luật 59/2020, TT 68/2025: vbpl.vn trả 403 cho máy cloud); `broken` 1 (VBHN 7566). |
+| NĐ 288/2026 | Xong | `source_url` từ thuvienphapluat.vn (không chính thức, chặn truy cập tự động) sang Công báo `https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-288-2026-nd-cp-470148/67318.htm`; đã mở, tiêu đề và số hiệu khớp. 22 chunk, 8 Điều đổi `source_url`, không trường nào khác đổi. `articles.manifest.json` ghi lại. |
+| VBHN 7566/VBHN-BKHĐT | Chưa xong | Link Công báo hiện tại mở NĐ 47/2021 gốc, không có số hiệu 7566. Ứng viên chính thức `https://vanban.chinhphu.vn/?pageid=27160&docid=211224` (theo kết quả tìm kiếm) nhưng proxy chặn vanban.chinhphu.vn nên chưa mở được; giữ link cũ đến khi có người mở tay xác nhận. |
+| Snapshot `2026-12-04-01` | Xong | Thay `2026-12-01-01` (chưa phát hành). Lệnh như `week12/tasks.md` mục 3.1. Embedding giống hệt bản trước (sai khác 0,0). Qdrant: 906 điểm Luật 59/2020 và 22 điểm NĐ 288/2026 mang link mới. Manifest `team1_data/retrieval/index_snapshots/2026-12-04-01.json`, `check` khớp. Bản nén `index-snapshot-2026-12-04-01.tar.gz` 23,8 MB, sha256 `f3a081a49fd8a3f9829837ffd4f799901fbab62c9cf5828a7a1058b337cbbb0f`, chờ chủ fork tạo GitHub Release tag `index-2026-12-04-01`. README trỏ sang bản mới. |
+
+**Bàn giao cho Thành viên B:** snapshot `2026-12-04-01` (sau khi có release), biến môi trường ở `docs/team1_data/README.md` mục 4; Team 2/3 cần đổi `RAG_BM25_INDEX`, `RAG_DENSE_INDEX`, `RAG_QDRANT_PATH` (tài liệu của Team 2/3 còn ghi `2026-11-27-01`). VLRA-82 giữ To Do đến khi B xong và chủ repo xác nhận.
