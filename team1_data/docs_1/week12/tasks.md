@@ -356,3 +356,14 @@ Kết quả cho thấy khả năng tái lập thứ hạng Retrieval trên nhóm
 - Kết quả Recall@5 thô = 0.7857 không mâu thuẫn với Recall@5 chuẩn hóa = 1.000 của VLRA-77 do khác tập câu hỏi và phương pháp xử lý Top-K.
 - Việc loại bỏ các căn cứ trùng lặp hoặc tăng số lượng candidate có thể được xem xét trong các hướng cải tiến tiếp theo.
 - Snapshot hỗ trợ bàn giao và tái sử dụng index mà không cần xây dựng lại toàn bộ dữ liệu embedding.
+### 6.2. Sửa sau bàn giao (01/12): link nguồn Luật Doanh nghiệp 59/2020
+
+Team khác báo nút "Nguồn chính thức" của Luật 59/2020 mở ra trang chủ vbpl.vn. Nguyên nhân: `source_url` dùng link kiểu cũ `https://vbpl.vn/boyte/Pages/vbpq-toanvan.aspx?ItemID=142881`; vbpl.vn đã đổi cấu trúc link. Link mới: `https://vbpl.vn/van-ban/chi-tiet/luat-doanh-nghiep-so-59-2020-qh14--142881`.
+
+| Việc | Kết quả |
+| :--- | :--- |
+| Sửa dữ liệu | Registry + sinh lại bằng `data/doanh-nghiep/chunk_documents.py`: 906/2.576 chunk và 218/635 Điều đổi `source_url`; đối chiếu từng dòng, không trường nào khác đổi. `articles.manifest.json` ghi lại bằng `scripts/package_article_store.py --write` (sha256 `908b0223…7285`). |
+| Test | `tests/test_source_urls.py`: registry không còn link vbpl.vn kiểu cũ; `chunks.jsonl`/`articles.jsonl` khớp registry. Fail trên dữ liệu cũ, pass trên dữ liệu mới. |
+| Snapshot mới `2026-12-01-01` | Phải dựng lại vì Qdrant lưu `source_url` trong payload. Lệnh như mục 3.1 với phiên bản mới (BM25 13 s, Dense 17 phút 51 s, CPU 4 nhân). Embedding giống hệt bản cũ (sai khác tối đa 0,0). 906 điểm Luật 59/2020 trong Qdrant mang link mới. Manifest `team1_data/retrieval/index_snapshots/2026-12-01-01.json`, `check` khớp. Bản nén `index-snapshot-2026-12-01-01.tar.gz` 23,8 MB, sha256 `7d5d3d18cecee378945a8a816f15558c527baf3033bbdef1cbf268aa081e2a4e`, chưa phát hành: ngày 04/12 được thay bằng snapshot `2026-12-04-01` (thêm sửa link NĐ 288/2026), xem `team1_data/docs_1/week13/tasks.md` mục 6. |
+| Kiểm 7 link còn lại | Mở đúng văn bản: Luật 76/2025, VBHN 67, NĐ 168/2025, NĐ 122/2021. VBHN 7566: trang mở ra là NĐ 47/2021 gốc, không phải bản hợp nhất (đã ghi nghi E4 ở tuần 9), chưa tìm được link chính thức. NĐ 288/2026 (thuvienphapluat.vn) chặn truy cập tự động, chưa kiểm được. TT 68/2025 đã dùng link vbpl.vn kiểu mới; vbpl.vn chặn IP máy kiểm nên chưa mở được. |
+| Việc cho Team 2/3 | Đổi biến `RAG_BM25_INDEX`, `RAG_DENSE_INDEX`, `RAG_QDRANT_PATH` sang `2026-12-04-01` (các mẫu trong `team2_rag/README.md`, `docs/team2_rag/ai-service-handoff.md` vẫn ghi `2026-11-27-01`; Team 1 không sửa file của Team 2). File test của Team 2/3 chứa link cũ là dữ liệu mẫu, không ảnh hưởng chạy thật. |

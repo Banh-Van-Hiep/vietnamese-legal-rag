@@ -216,7 +216,7 @@ tương thích với `additionalProperties: false`.
   "effective_date": "2021-01-01",
   "expiry_date": null,
   "legal_status": "het_hieu_luc_mot_phan",
-  "source_url": "https://vbpl.vn/boyte/Pages/vbpq-toanvan.aspx?ItemID=142881",
+  "source_url": "https://vbpl.vn/van-ban/chi-tiet/luat-doanh-nghiep-so-59-2020-qh14--142881",
 
   "part": null,
   "chapter": "Chương III",

@@ -215,7 +215,7 @@ văn bản; metadata cấp chunk được sao chép từ đây
   "replaces": ["luat-68-2014-qh13"],
   "replaced_by": [],
   "guided_by": ["vbhn-7566-vbhn-bkhdt", "nd-168-2025-nd-cp"],
-  "source_url": "https://vbpl.vn/boyte/Pages/vbpq-toanvan.aspx?ItemID=142881",
+  "source_url": "https://vbpl.vn/van-ban/chi-tiet/luat-doanh-nghiep-so-59-2020-qh14--142881",
   "source_format": "html",
   "version": "v1",
   "fetched_at": "2026-10-09T01:40:00Z"
