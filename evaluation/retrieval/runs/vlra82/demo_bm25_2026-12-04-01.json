@@ -1,0 +1,894 @@
+[
+  {
+    "id": "test_001",
+    "question": "Báo cáo tài chính hợp nhất và tài liệu quyết toán tài chính hằng năm của công ty mẹ, công ty con phải được lưu giữ ở đâu?",
+    "complexity": "single_clause",
+    "expected_status": "answered",
+    "gold_chunk_ids": [
+      "vbhn-67-vbhn-vpqh-v1__dieu-197__k5__0"
+    ],
+    "relevant_unit_groups": [
+      [
+        "vbhn-67-vbhn-vpqh-v1__dieu-197__k5__0",
+        "luat-59-2020-qh14-v1__dieu-197__k5__0"
+      ]
+    ],
+    "elapsed_ms": 238.04,
+    "raw_results": [
+      {
+        "chunk_id": "vbhn-67-vbhn-vpqh-v1__dieu-197__k5__0",
+        "document_id": "vbhn-67-vbhn-vpqh-v1",
+        "article_id": "dieu-197",
+        "content": "5. Báo cáo, tài liệu quyết toán tài chính hằng năm, báo cáo tài chính hợp nhất, báo cáo tổng hợp của công ty mẹ, công ty con phải được lưu giữ tại trụ sở chính của công ty mẹ. Bản sao của báo cáo, tài liệu quy định tại khoản này phải được lưu giữ tại chi nhánh của công ty mẹ tại Việt Nam.",
+        "document_title": "Hợp nhất Luật Doanh nghiệp",
+        "article": "Điều 197",
+        "clause": "Khoản 5",
+        "point": null,
+        "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-67-vbhn-vpqh-45865.htm",
+        "score": 25.230449676513672,
+        "rank": 1,
+        "retrieval_method": "bm25"
+      },
+      {
+        "chunk_id": "luat-59-2020-qh14-v1__dieu-197__k5__0",
+        "document_id": "luat-59-2020-qh14-v1",
+        "article_id": "dieu-197",
+        "content": "5. Báo cáo, tài liệu quyết toán tài chính hằng năm, báo cáo tài chính hợp nhất, báo cáo tổng hợp của công ty mẹ, công ty con phải được lưu giữ tại trụ sở chính của công ty mẹ. Bản sao của báo cáo, tài liệu quy định tại khoản này phải được lưu giữ tại chi nhánh của công ty mẹ tại Việt Nam.",
+        "document_title": "Luật Doanh nghiệp",
+        "article": "Điều 197",
+        "clause": "Khoản 5",
+        "point": null,
+        "source_url": "https://vbpl.vn/van-ban/chi-tiet/luat-doanh-nghiep-so-59-2020-qh14--142881",
+        "score": 25.225486755371094,
+        "rank": 2,
+        "retrieval_method": "bm25"
+      },
+      {
+        "chunk_id": "vbhn-67-vbhn-vpqh-v1__dieu-197__k1__0",
+        "document_id": "vbhn-67-vbhn-vpqh-v1",
+        "article_id": "dieu-197",
+        "content": "1. Vào thời điểm kết thúc năm tài chính, ngoài báo cáo và tài liệu theo quy định của pháp luật, công ty mẹ còn phải lập các báo cáo sau đây:\na) Báo cáo tài chính hợp nhất của công ty mẹ theo quy định của pháp luật về kế toán;\n\nb) Báo cáo tổng hợp kết quả kinh doanh hằng năm của công ty mẹ và công ty con;\n\nc) Báo cáo tổng hợp công tác quản lý, điều hành của công ty mẹ và công ty con.",
+        "document_title": "Hợp nhất Luật Doanh nghiệp",
+        "article": "Điều 197",
+        "clause": "Khoản 1",
+        "point": null,
+        "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-67-vbhn-vpqh-45865.htm",
+        "score": 18.871091842651367,
+        "rank": 3,
+        "retrieval_method": "bm25"
+      },
+      {
+        "chunk_id": "luat-59-2020-qh14-v1__dieu-197__k1__0",
+        "document_id": "luat-59-2020-qh14-v1",
+        "article_id": "dieu-197",
+        "content": "1. Vào thời điểm kết thúc năm tài chính, ngoài báo cáo và tài liệu theo quy định của pháp luật, công ty mẹ còn phải lập các báo cáo sau đây:\na) Báo cáo tài chính hợp nhất của công ty mẹ theo quy định của pháp luật về kế toán;\n\nb) Báo cáo tổng hợp kết quả kinh doanh hằng năm của công ty mẹ và công ty con;\n\nc) Báo cáo tổng hợp công tác quản lý, điều hành của công ty mẹ và công ty con.",
+        "document_title": "Luật Doanh nghiệp",
+        "article": "Điều 197",
+        "clause": "Khoản 1",
+        "point": null,
+        "source_url": "https://vbpl.vn/van-ban/chi-tiet/luat-doanh-nghiep-so-59-2020-qh14--142881",
+        "score": 18.744054794311523,
+        "rank": 4,
+        "retrieval_method": "bm25"
+      },
+      {
+        "chunk_id": "vbhn-67-vbhn-vpqh-v1__dieu-197__k2__0",
+        "document_id": "vbhn-67-vbhn-vpqh-v1",
+        "article_id": "dieu-197",
+        "content": "2. Khi có yêu cầu của người đại diện theo pháp luật của công ty mẹ, người đại diện theo pháp luật của công ty con phải cung cấp báo cáo, tài liệu và thông tin cần thiết theo quy định để lập báo cáo tài chính hợp nhất và báo cáo tổng hợp của công ty mẹ và công ty con.",
+        "document_title": "Hợp nhất Luật Doanh nghiệp",
+        "article": "Điều 197",
+        "clause": "Khoản 2",
+        "point": null,
+        "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-67-vbhn-vpqh-45865.htm",
+        "score": 15.763009071350098,
+        "rank": 5,
+        "retrieval_method": "bm25"
+      }
+    ],
+    "snapshot_version": "2026-12-04-01",
+    "recall_at_5": 1
+  },
+  {
+    "id": "test_020",
+    "question": "Cuộc họp Hội đồng thành viên của công ty trách nhiệm hữu hạn một thành viên do tổ chức làm chủ sở hữu được tiến hành khi có bao nhiêu thành viên dự họp?",
+    "complexity": "single_clause",
+    "expected_status": "answered",
+    "gold_chunk_ids": [
+      "vbhn-67-vbhn-vpqh-v1__dieu-80__k5__0"
+    ],
+    "relevant_unit_groups": [
+      [
+        "vbhn-67-vbhn-vpqh-v1__dieu-80__k5__0",
+        "luat-59-2020-qh14-v1__dieu-80__k5__0"
+      ]
+    ],
+    "elapsed_ms": 1.58,
+    "raw_results": [
+      {
+        "chunk_id": "luat-59-2020-qh14-v1__dieu-58__k1__0",
+        "document_id": "luat-59-2020-qh14-v1",
+        "article_id": "dieu-58",
+        "content": "1. Cuộc họp Hội đồng thành viên được tiến hành khi có số thành viên dự họp sở hữu từ 65% vốn điều lệ trở lên; tỷ lệ cụ thể do Điều lệ công ty quy định.",
+        "document_title": "Luật Doanh nghiệp",
+        "article": "Điều 58",
+        "clause": "Khoản 1",
+        "point": null,
+        "source_url": "https://vbpl.vn/van-ban/chi-tiet/luat-doanh-nghiep-so-59-2020-qh14--142881",
+        "score": 17.766536712646484,
+        "rank": 1,
+        "retrieval_method": "bm25"
+      },
+      {
+        "chunk_id": "vbhn-67-vbhn-vpqh-v1__dieu-58__k1__0",
+        "document_id": "vbhn-67-vbhn-vpqh-v1",
+        "article_id": "dieu-58",
+        "content": "1. Cuộc họp Hội đồng thành viên được tiến hành khi có số thành viên dự họp sở hữu từ 65% vốn điều lệ trở lên; tỷ lệ cụ thể do Điều lệ công ty quy định.",
+        "document_title": "Hợp nhất Luật Doanh nghiệp",
+        "article": "Điều 58",
+        "clause": "Khoản 1",
+        "point": null,
+        "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-67-vbhn-vpqh-45865.htm",
+        "score": 17.53505516052246,
+        "rank": 2,
+        "retrieval_method": "bm25"
+      },
+      {
+        "chunk_id": "luat-59-2020-qh14-v1__dieu-80__k5__0",
+        "document_id": "luat-59-2020-qh14-v1",
+        "article_id": "dieu-80",
+        "content": "5. Cuộc họp Hội đồng thành viên được tiến hành khi có ít nhất hai phần ba tổng số thành viên Hội đồng thành viên dự họp. Trường hợp Điều lệ công ty không có quy định khác thì mỗi thành viên Hội đồng thành viên có một phiếu biểu quyết có giá trị như nhau. Hội đồng thành viên có thể thông qua nghị quyết, quyết định theo hình thức lấy ý kiến bằng văn bản.",
+        "document_title": "Luật Doanh nghiệp",
+        "article": "Điều 80",
+        "clause": "Khoản 5",
+        "point": null,
+        "source_url": "https://vbpl.vn/van-ban/chi-tiet/luat-doanh-nghiep-so-59-2020-qh14--142881",
+        "score": 16.574447631835938,
+        "rank": 3,
+        "retrieval_method": "bm25"
+      },
+      {
+        "chunk_id": "vbhn-67-vbhn-vpqh-v1__dieu-80__k5__0",
+        "document_id": "vbhn-67-vbhn-vpqh-v1",
+        "article_id": "dieu-80",
+        "content": "5. Cuộc họp Hội đồng thành viên được tiến hành khi có ít nhất hai phần ba tổng số thành viên Hội đồng thành viên dự họp. Trường hợp Điều lệ công ty không có quy định khác thì mỗi thành viên Hội đồng thành viên có một phiếu biểu quyết có giá trị như nhau. Hội đồng thành viên có thể thông qua nghị quyết, quyết định theo hình thức lấy ý kiến bằng văn bản.",
+        "document_title": "Hợp nhất Luật Doanh nghiệp",
+        "article": "Điều 80",
+        "clause": "Khoản 5",
+        "point": null,
+        "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-67-vbhn-vpqh-45865.htm",
+        "score": 16.38798713684082,
+        "rank": 4,
+        "retrieval_method": "bm25"
+      },
+      {
+        "chunk_id": "luat-59-2020-qh14-v1__dieu-58__k2__0",
+        "document_id": "luat-59-2020-qh14-v1",
+        "article_id": "dieu-58",
+        "content": "2. Trường hợp cuộc họp Hội đồng thành viên lần thứ nhất không đủ điều kiện tiến hành theo quy định tại khoản 1 Điều này và Điều lệ công ty không có quy định khác thì việc triệu tập họp Hội đồng thành viên được thực hiện như sau:\na) Thông báo mời họp lần thứ hai phải được gửi trong thời hạn 15 ngày kể từ ngày dự định họp lần thứ nhất. Cuộc họp Hội đồng thành viên lần thứ hai được tiến hành khi có số thành viên dự họp sở hữu từ 50% vốn điều lệ trở lên;\n\nb) Trường hợp cuộc họp Hội đồng thành viên lần thứ hai không đủ điều kiện tiến hành theo quy định tại điểm a khoản này, thông báo mời họp lần thứ ba phải được gửi trong thời hạn 10 ngày kể từ ngày dự định họp lần thứ hai. Cuộc họp Hội đồng thành viên lần thứ ba được tiến hành không phụ thuộc số thành viên dự họp và số vốn điều lệ được đại diện bởi số thành viên dự họp.",
+        "document_title": "Luật Doanh nghiệp",
+        "article": "Điều 58",
+        "clause": "Khoản 2",
+        "point": null,
+        "source_url": "https://vbpl.vn/van-ban/chi-tiet/luat-doanh-nghiep-so-59-2020-qh14--142881",
+        "score": 16.35007095336914,
+        "rank": 5,
+        "retrieval_method": "bm25"
+      }
+    ],
+    "snapshot_version": "2026-12-04-01",
+    "recall_at_5": 1
+  },
+  {
+    "id": "test_030",
+    "question": "Hộ kinh doanh có hai thành viên mà chủ hộ chết thì ai trở thành chủ hộ và hồ sơ đăng ký thay đổi gồm những gì?",
+    "complexity": "single_clause",
+    "expected_status": "answered",
+    "gold_chunk_ids": [
+      "nd-168-2025-nd-cp-v1__dieu-100__k5__0"
+    ],
+    "relevant_unit_groups": [
+      [
+        "nd-168-2025-nd-cp-v1__dieu-100__k5__0"
+      ]
+    ],
+    "elapsed_ms": 1.06,
+    "raw_results": [
+      {
+        "chunk_id": "nd-168-2025-nd-cp-v1__dieu-100__k5__0",
+        "document_id": "nd-168-2025-nd-cp-v1",
+        "article_id": "dieu-100",
+        "content": "5. Trường hợp hộ kinh doanh có hai thành viên mà thành viên là chủ hộ kinh doanh chết hoặc bị Tòa án tuyên bố đã chết, mất tích, bị hạn chế hoặc mất năng lực hành vi dân sự, có khó khăn trong nhận thức, làm chủ hành vi thì thành viên còn lại là chủ hộ kinh doanh. Hồ sơ đăng ký thay đổi chủ hộ kinh doanh trong trường hợp này gồm giấy đề nghị đăng ký thay đổi nội dung đăng ký hộ kinh doanh và bản sao giấy chứng tử hoặc quyết định của Tòa án tuyên bố đã chết, mất tích, bị hạn chế hoặc mất năng lực hành vi dân sự, có khó khăn trong nhận thức, làm chủ hành vi.",
+        "document_title": "Nghị định về đăng ký doanh nghiệp",
+        "article": "Điều 100",
+        "clause": "Khoản 5",
+        "point": null,
+        "source_url": "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2025-nd-cp-ve-dang-ky-doanh-nghiep-119250702175708554.htm",
+        "score": 18.938953399658203,
+        "rank": 1,
+        "retrieval_method": "bm25"
+      },
+      {
+        "chunk_id": "nd-168-2025-nd-cp-v1__dieu-100__k4__0",
+        "document_id": "nd-168-2025-nd-cp-v1",
+        "article_id": "dieu-100",
+        "content": "4. Trường hợp hộ kinh doanh do thành viên hộ gia đình đăng ký thành lập thay đổi chủ hộ do chủ hộ chết hoặc bị Tòa án tuyên bố đã chết, mất tích, bị hạn chế hoặc mất năng lực hành vi dân sự, có khó khăn trong nhận thức, làm chủ hành vi thì hồ sơ đăng ký thay đổi chủ hộ kinh doanh bao gồm các giấy tờ quy định tại khoản 3 Điều này, kèm theo bản sao giấy chứng tử hoặc quyết định của Tòa án tuyên bố đã chết, mất tích, bị hạn chế hoặc mất năng lực hành vi dân sự, có khó khăn trong nhận thức, làm chủ hành vi.",
+        "document_title": "Nghị định về đăng ký doanh nghiệp",
+        "article": "Điều 100",
+        "clause": "Khoản 4",
+        "point": null,
+        "source_url": "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2025-nd-cp-ve-dang-ky-doanh-nghiep-119250702175708554.htm",
+        "score": 15.255928039550781,
+        "rank": 2,
+        "retrieval_method": "bm25"
+      },
+      {
+        "chunk_id": "nd-168-2025-nd-cp-v1__dieu-104__k4__0",
+        "document_id": "nd-168-2025-nd-cp-v1",
+        "article_id": "dieu-104",
+        "content": "4. Trường hợp hộ kinh doanh do một cá nhân thành lập mà cá nhân đó chết hoặc bị Tòa án tuyên bố đã chết thì hộ kinh doanh chấm dứt hoạt động. Người thừa kế hoặc người quản lý tài sản của chủ hộ kinh doanh theo quy định pháp luật nộp hồ sơ đăng ký chấm dứt hoạt động hộ kinh doanh đến Cơ quan đăng ký kinh doanh cấp xã, Hồ sơ bao gồm thông báo chấm dứt hoạt động hộ kinh doanh kèm theo bản sao giấy chứng tử hoặc bản sao quyết định của Tòa án tuyên bố chủ hộ kinh doanh đã chết. Cơ quan đăng ký kinh doanh cấp xã xem xét tính hợp lệ của hồ sơ và thực hiện chấm dứt hoạt động hộ kinh doanh trong Cơ sở dữ liệu về đăng ký hộ kinh doanh trong thời hạn 03 ngày làm việc kể từ ngày nhận được hồ sơ hợp lệ. Thông tin về việc chấm dứt hoạt động hộ kinh doanh được Hệ thống thông tin về đăng ký hộ kinh doanh truyền sang Hệ thống ứng dụng đăng ký thuế để cập nhật. Việc xử lý các khoản nợ, gồm cả nợ thuế và nghĩa vụ tài chính khác của hộ kinh doanh thực hiện theo quy định của Nghị định này, pháp luật về dân sự và pháp luật có liên quan.",
+        "document_title": "Nghị định về đăng ký doanh nghiệp",
+        "article": "Điều 104",
+        "clause": "Khoản 4",
+        "point": null,
+        "source_url": "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2025-nd-cp-ve-dang-ky-doanh-nghiep-119250702175708554.htm",
+        "score": 13.413549423217773,
+        "rank": 3,
+        "retrieval_method": "bm25"
+      },
+      {
+        "chunk_id": "nd-168-2025-nd-cp-v1__dieu-100__k3__0",
+        "document_id": "nd-168-2025-nd-cp-v1",
+        "article_id": "dieu-100",
+        "content": "3. Trường hợp thay đổi chủ hộ kinh doanh do các thành viên hộ gia đình đăng ký hộ kinh doanh ủy quyền cho một trong các thành viên còn lại làm chủ hộ kinh doanh thì hộ kinh doanh gửi hồ sơ đăng ký thay đổi nội dung đăng ký hộ kinh doanh đến Cơ quan đăng ký kinh doanh cấp xã. Hồ sơ bao gồm các giấy tờ sau đây;\na) Giấy đề nghị đăng ký thay đổi nội dung đăng ký hộ kinh doanh;\n\nb) Bản sao văn bản ủy quyền của các thành viên hộ gia đình cho một thành viên làm chủ hộ kinh doanh. Văn bản ủy quyền này phải được công chứng hoặc chứng thực theo quy định của pháp luật.",
+        "document_title": "Nghị định về đăng ký doanh nghiệp",
+        "article": "Điều 100",
+        "clause": "Khoản 3",
+        "point": null,
+        "source_url": "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2025-nd-cp-ve-dang-ky-doanh-nghiep-119250702175708554.htm",
+        "score": 13.061694145202637,
+        "rank": 4,
+        "retrieval_method": "bm25"
+      },
+      {
+        "chunk_id": "nd-168-2025-nd-cp-v1__dieu-84__k7__0",
+        "document_id": "nd-168-2025-nd-cp-v1",
+        "article_id": "dieu-84",
+        "content": "7. Quyền của chủ hộ kinh doanh và thành viên hộ gia đình đăng ký hộ kinh doanh trong một số trường hợp đặc biệt:\na) Trường hợp chủ hộ kinh doanh bị tạm giam, đang chấp hành hình phạt tù, đang chấp hành biện pháp xử lý hành chính tại cơ sở cai nghiện bắt buộc, cơ sở giáo dục bắt buộc thì chủ hộ kinh doanh ủy quyền cho người khác thực hiện quyền và nghĩa vụ của mình đối với trường hợp hộ kinh doanh do một cá nhân thành lập hoặc các thành viên còn lại ủy quyền cho thành viên khác làm chủ hộ kinh doanh đối với trường hợp hộ kinh doanh do các thành viên hộ gia đình thành lập. Người được chủ hộ kinh doanh ủy quyền thực hiện quyền và nghĩa vụ của chủ hộ kinh doanh trong phạm vi được ủy quyền theo quy định của pháp luật về dân sự;\n\nb) Trường hợp chủ hộ kinh doanh là cá nhân bị Tòa án tuyên bố bị hạn chế hoặc mất năng lực hành vi dân sự, có khó khăn trong nhận thức, làm chủ hành vi thì quyền, nghĩa vụ của chủ hộ kinh doanh được thực hiện thông qua người đại diện đối với trường hợp hộ kinh doanh do một cá nhân thành lập; các thành viên còn lại ủy quyền cho thành viên khác làm chủ hộ kinh doanh đối với trường hợp hộ kinh doanh do các thành viên hộ gia đình thành lập; trường hợp hộ kinh doanh có hai thành viên thì thành viên còn lại là chủ hộ kinh doanh. Người đại diện của chủ hộ kinh doanh thực hiện quyền và nghĩa vụ của chủ hộ kinh doanh trong phạm vi được đại diện theo quy định của pháp luật về dân sự.",
+        "document_title": "Nghị định về đăng ký doanh nghiệp",
+        "article": "Điều 84",
+        "clause": "Khoản 7",
+        "point": null,
+        "source_url": "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2025-nd-cp-ve-dang-ky-doanh-nghiep-119250702175708554.htm",
+        "score": 12.335282325744629,
+        "rank": 5,
+        "retrieval_method": "bm25"
+      }
+    ],
+    "snapshot_version": "2026-12-04-01",
+    "recall_at_5": 1
+  },
+  {
+    "id": "test_045",
+    "question": "Doanh nghiệp không cung cấp thông tin, kể cả thông tin chủ sở hữu hưởng lợi, theo yêu cầu của cơ quan đăng ký kinh doanh thì bị phạt bao nhiêu?",
+    "complexity": "single_clause",
+    "expected_status": "answered",
+    "gold_chunk_ids": [
+      "nd-288-2026-nd-cp-v1__dieu-4__k3__0"
+    ],
+    "relevant_unit_groups": [
+      [
+        "nd-288-2026-nd-cp-v1__dieu-4__k3__0"
+      ]
+    ],
+    "elapsed_ms": 1.78,
+    "raw_results": [
+      {
+        "chunk_id": "nd-288-2026-nd-cp-v1__dieu-4__k3__0",
+        "document_id": "nd-288-2026-nd-cp-v1",
+        "article_id": "dieu-4",
+        "content": "\"Điều 48. Vi phạm về chế độ báo cáo, cung cấp thông tin, thực hiện yêu cầu của cơ quan đăng ký kinh doanh và cung cấp thông tin chủ sở hữu hưởng lợi của doanh nghiệp cho cơ quan nhà nước có thẩm quyền\n\n3. Phạt tiền từ 50.000.000 đồng đến 70.000.000 đồng đối với hành vi không báo cáo, không cung cấp thông tin theo yêu cầu hoặc báo cáo, cung cấp thông tin không trung thực, không chính xác theo yêu cầu (bao gồm thông tin về chủ sở hữu hưởng lợi).",
+        "document_title": "Sửa đổi, bổ sung một số điều của Nghị định 122/2021/NĐ-CP về xử phạt vi phạm hành chính trong lĩnh vực kế hoạch và đầu tư",
+        "article": "Điều 4",
+        "clause": "Khoản 3",
+        "point": null,
+        "source_url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-288-2026-nd-cp-470148/67318.htm",
+        "score": 15.195728302001953,
+        "rank": 1,
+        "retrieval_method": "bm25"
+      },
+      {
+        "chunk_id": "nd-288-2026-nd-cp-v1__dieu-4__k1__0",
+        "document_id": "nd-288-2026-nd-cp-v1",
+        "article_id": "dieu-4",
+        "content": "\"Điều 48. Vi phạm về chế độ báo cáo, cung cấp thông tin, thực hiện yêu cầu của cơ quan đăng ký kinh doanh và cung cấp thông tin chủ sở hữu hưởng lợi của doanh nghiệp cho cơ quan nhà nước có thẩm quyền\n\n1. Phạt tiền từ 20.000.000 đồng đến 30.000.000 đồng đối với hành vi báo cáo, cung cấp thông tin không đầy đủ nội dung hoặc không đúng thời hạn khi có yêu cầu (bao gồm thông tin về chủ sở hữu hưởng lợi).",
+        "document_title": "Sửa đổi, bổ sung một số điều của Nghị định 122/2021/NĐ-CP về xử phạt vi phạm hành chính trong lĩnh vực kế hoạch và đầu tư",
+        "article": "Điều 4",
+        "clause": "Khoản 1",
+        "point": null,
+        "source_url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-288-2026-nd-cp-470148/67318.htm",
+        "score": 14.336211204528809,
+        "rank": 2,
+        "retrieval_method": "bm25"
+      },
+      {
+        "chunk_id": "nd-288-2026-nd-cp-v1__dieu-4__k2__0",
+        "document_id": "nd-288-2026-nd-cp-v1",
+        "article_id": "dieu-4",
+        "content": "\"Điều 48. Vi phạm về chế độ báo cáo, cung cấp thông tin, thực hiện yêu cầu của cơ quan đăng ký kinh doanh và cung cấp thông tin chủ sở hữu hưởng lợi của doanh nghiệp cho cơ quan nhà nước có thẩm quyền\n\n2. Phạt tiền từ 40.000.000 đồng đến 50.000.000 đồng đối với một trong các hành vi sau:\na) Không tạm ngừng hoặc chấm dứt kinh doanh ngành, nghề đầu tư kinh doanh có điều kiện, ngành, nghề tiếp cận thị trường có điều kiện đối với nhà đầu tư nước ngoài theo yêu cầu;\n\nb) Không đăng ký thay đổi tên doanh nghiệp theo yêu cầu của cơ quan đăng ký kinh doanh đối với trường hợp doanh nghiệp có tên xâm phạm quyền sở hữu công nghiệp.",
+        "document_title": "Sửa đổi, bổ sung một số điều của Nghị định 122/2021/NĐ-CP về xử phạt vi phạm hành chính trong lĩnh vực kế hoạch và đầu tư",
+        "article": "Điều 4",
+        "clause": "Khoản 2",
+        "point": null,
+        "source_url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-288-2026-nd-cp-470148/67318.htm",
+        "score": 12.324789047241211,
+        "rank": 3,
+        "retrieval_method": "bm25"
+      },
+      {
+        "chunk_id": "vbhn-67-vbhn-vpqh-v1__dieu-8__k5a__0",
+        "document_id": "vbhn-67-vbhn-vpqh-v1",
+        "article_id": "dieu-8",
+        "content": "5a. Thu thập, cập nhật, lưu giữ thông tin về chủ sở hữu hưởng lợi của doanh nghiệp; cung cấp thông tin cho cơ quan nhà nước có thẩm quyền để xác định chủ sở hữu hưởng lợi của doanh nghiệp khi được yêu cầu.",
+        "document_title": "Hợp nhất Luật Doanh nghiệp",
+        "article": "Điều 8",
+        "clause": "Khoản 5a",
+        "point": null,
+        "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-67-vbhn-vpqh-45865.htm",
+        "score": 10.99018669128418,
+        "rank": 4,
+        "retrieval_method": "bm25"
+      },
+      {
+        "chunk_id": "nd-288-2026-nd-cp-v1__dieu-1__k0__0",
+        "document_id": "nd-288-2026-nd-cp-v1",
+        "article_id": "dieu-1",
+        "content": "\"Điều 43. Vi phạm về kê khai hồ sơ đăng ký doanh nghiệp, hồ sơ đăng ký hoạt động của chi nhánh, văn phòng đại diện, địa điểm kinh doanh\n\nPhạt tiền từ 30.000.000 đồng đến 70.000.000 đồng đối với hành vi kê khai không trung thực, không chính xác nội dung hồ sơ đăng ký thành lập doanh nghiệp, đăng ký hoạt động chi nhánh, văn phòng đại diện; hồ sơ đăng ký thay đổi nội dung đăng ký doanh nghiệp, hoạt động chi nhánh, văn phòng đại diện, địa điểm kinh doanh; hồ sơ thông báo thay đổi nội dung đăng ký doanh nghiệp, thông báo lập địa điểm kinh doanh; hồ sơ giải thể doanh nghiệp; thông tin chủ sở hữu hưởng lợi, thông tin để xác định chủ sở hữu hưởng lợi trong hồ sơ đăng ký doanh nghiệp, hồ sơ thông báo thay đổi thông tin về chủ sở hữu hưởng lợi của doanh nghiệp, thông báo thay đổi thông tin để xác định chủ sở hữu hưởng lợi.\".",
+        "document_title": "Sửa đổi, bổ sung một số điều của Nghị định 122/2021/NĐ-CP về xử phạt vi phạm hành chính trong lĩnh vực kế hoạch và đầu tư",
+        "article": "Điều 1",
+        "clause": null,
+        "point": null,
+        "source_url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-288-2026-nd-cp-470148/67318.htm",
+        "score": 10.938735961914062,
+        "rank": 5,
+        "retrieval_method": "bm25"
+      }
+    ],
+    "snapshot_version": "2026-12-04-01",
+    "recall_at_5": 1
+  },
+  {
+    "id": "test_048",
+    "question": "Giám đốc công ty trách nhiệm hữu hạn một thành viên phải đáp ứng tiêu chuẩn gì và có những quyền, nghĩa vụ nào?",
+    "complexity": "multi_clause",
+    "expected_status": "answered",
+    "gold_chunk_ids": [
+      "vbhn-67-vbhn-vpqh-v1__dieu-82__k2__0",
+      "vbhn-67-vbhn-vpqh-v1__dieu-82__k3__0"
+    ],
+    "relevant_unit_groups": [
+      [
+        "vbhn-67-vbhn-vpqh-v1__dieu-82__k2__0",
+        "luat-59-2020-qh14-v1__dieu-82__k2__0"
+      ],
+      [
+        "vbhn-67-vbhn-vpqh-v1__dieu-82__k3__0",
+        "luat-59-2020-qh14-v1__dieu-82__k3__0"
+      ]
+    ],
+    "elapsed_ms": 1.1,
+    "raw_results": [
+      {
+        "chunk_id": "luat-59-2020-qh14-v1__dieu-64__k3__0",
+        "document_id": "luat-59-2020-qh14-v1",
+        "article_id": "dieu-64",
+        "content": "3. Đối với doanh nghiệp nhà nước theo quy định tại điểm b khoản 1 Điều 88 của Luật này và công ty con của doanh nghiệp nhà nước theo quy định tại khoản 1 Điều 88 của Luật này, Giám đốc hoặc Tổng giám đốc phải đáp ứng tiêu chuẩn, điều kiện quy định tại khoản 1, khoản 2 Điều này và không được là người có quan hệ gia đình của người quản lý công ty, Kiểm soát viên của công ty và của công ty mẹ; người đại diện phần vốn của doanh nghiệp, người đại diện phần vốn nhà nước tại công ty và công ty mẹ.",
+        "document_title": "Luật Doanh nghiệp",
+        "article": "Điều 64",
+        "clause": "Khoản 3",
+        "point": null,
+        "source_url": "https://vbpl.vn/van-ban/chi-tiet/luat-doanh-nghiep-so-59-2020-qh14--142881",
+        "score": 8.49294376373291,
+        "rank": 1,
+        "retrieval_method": "bm25"
+      },
+      {
+        "chunk_id": "vbhn-67-vbhn-vpqh-v1__dieu-64__k3__0",
+        "document_id": "vbhn-67-vbhn-vpqh-v1",
+        "article_id": "dieu-64",
+        "content": "3. Đối với doanh nghiệp nhà nước theo quy định tại điểm b khoản 1 Điều 88 của Luật này và công ty con của doanh nghiệp nhà nước theo quy định tại khoản 1 Điều 88 của Luật này, Giám đốc hoặc Tổng giám đốc phải đáp ứng tiêu chuẩn, điều kiện quy định tại khoản 1, khoản 2 Điều này và không được là người có quan hệ gia đình của người quản lý công ty, Kiểm soát viên của công ty và của công ty mẹ; người đại diện phần vốn của doanh nghiệp, người đại diện phần vốn nhà nước tại công ty và công ty mẹ.",
+        "document_title": "Hợp nhất Luật Doanh nghiệp",
+        "article": "Điều 64",
+        "clause": "Khoản 3",
+        "point": null,
+        "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-67-vbhn-vpqh-45865.htm",
+        "score": 8.398384094238281,
+        "rank": 2,
+        "retrieval_method": "bm25"
+      },
+      {
+        "chunk_id": "luat-59-2020-qh14-v1__dieu-82__k3__0",
+        "document_id": "luat-59-2020-qh14-v1",
+        "article_id": "dieu-82",
+        "content": "3. Giám đốc hoặc Tổng giám đốc phải có tiêu chuẩn và điều kiện sau đây:\na) Không thuộc đối tượng quy định tại khoản 2 Điều 17 của Luật này;\n\nb) Có trình độ chuyên môn, kinh nghiệm trong quản trị kinh doanh của công ty và điều kiện khác do Điều lệ công ty quy định.",
+        "document_title": "Luật Doanh nghiệp",
+        "article": "Điều 82",
+        "clause": "Khoản 3",
+        "point": null,
+        "source_url": "https://vbpl.vn/van-ban/chi-tiet/luat-doanh-nghiep-so-59-2020-qh14--142881",
+        "score": 8.29969596862793,
+        "rank": 3,
+        "retrieval_method": "bm25"
+      },
+      {
+        "chunk_id": "vbhn-67-vbhn-vpqh-v1__dieu-82__k3__0",
+        "document_id": "vbhn-67-vbhn-vpqh-v1",
+        "article_id": "dieu-82",
+        "content": "3. Giám đốc hoặc Tổng giám đốc phải có tiêu chuẩn và điều kiện sau đây:\na) Không thuộc đối tượng quy định tại khoản 2 Điều 17 của Luật này;\n\nb) Có trình độ chuyên môn, kinh nghiệm trong quản trị kinh doanh của công ty và điều kiện khác do Điều lệ công ty quy định.",
+        "document_title": "Hợp nhất Luật Doanh nghiệp",
+        "article": "Điều 82",
+        "clause": "Khoản 3",
+        "point": null,
+        "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-67-vbhn-vpqh-45865.htm",
+        "score": 8.18111515045166,
+        "rank": 4,
+        "retrieval_method": "bm25"
+      },
+      {
+        "chunk_id": "luat-59-2020-qh14-v1__dieu-65__k2__0",
+        "document_id": "luat-59-2020-qh14-v1",
+        "article_id": "dieu-65",
+        "content": "2. Trưởng Ban kiểm soát, Kiểm soát viên phải đáp ứng các tiêu chuẩn và điều kiện tương ứng quy định tại khoản 2 Điều 168 và Điều 169 của Luật này.",
+        "document_title": "Luật Doanh nghiệp",
+        "article": "Điều 65",
+        "clause": "Khoản 2",
+        "point": null,
+        "source_url": "https://vbpl.vn/van-ban/chi-tiet/luat-doanh-nghiep-so-59-2020-qh14--142881",
+        "score": 7.941568374633789,
+        "rank": 5,
+        "retrieval_method": "bm25"
+      }
+    ],
+    "snapshot_version": "2026-12-04-01",
+    "recall_at_5": 0.5
+  },
+  {
+    "id": "test_053",
+    "question": "Người quản lý công ty trách nhiệm hữu hạn một thành viên phải thực hiện quyền, nghĩa vụ theo nguyên tắc nào và có được dùng cơ hội kinh doanh của công ty để tư lợi không?",
+    "complexity": "multi_clause",
+    "expected_status": "answered",
+    "gold_chunk_ids": [
+      "vbhn-67-vbhn-vpqh-v1__dieu-83__k2__0",
+      "vbhn-67-vbhn-vpqh-v1__dieu-83__k3__0"
+    ],
+    "relevant_unit_groups": [
+      [
+        "vbhn-67-vbhn-vpqh-v1__dieu-83__k2__0",
+        "luat-59-2020-qh14-v1__dieu-83__k2__0"
+      ],
+      [
+        "vbhn-67-vbhn-vpqh-v1__dieu-83__k3__0",
+        "luat-59-2020-qh14-v1__dieu-83__k3__0"
+      ]
+    ],
+    "elapsed_ms": 1.33,
+    "raw_results": [
+      {
+        "chunk_id": "luat-59-2020-qh14-v1__dieu-83__k3__0",
+        "document_id": "luat-59-2020-qh14-v1",
+        "article_id": "dieu-83",
+        "content": "3. Trung thành với lợi ích của công ty và chủ sở hữu công ty; không lạm dụng địa vị, chức vụ và sử dụng thông tin, bí quyết, cơ hội kinh doanh, tài sản khác của công ty để tư lợi hoặc phục vụ lợi ích của tổ chức, cá nhân khác.",
+        "document_title": "Luật Doanh nghiệp",
+        "article": "Điều 83",
+        "clause": "Khoản 3",
+        "point": null,
+        "source_url": "https://vbpl.vn/van-ban/chi-tiet/luat-doanh-nghiep-so-59-2020-qh14--142881",
+        "score": 13.141766548156738,
+        "rank": 1,
+        "retrieval_method": "bm25"
+      },
+      {
+        "chunk_id": "vbhn-67-vbhn-vpqh-v1__dieu-83__k3__0",
+        "document_id": "vbhn-67-vbhn-vpqh-v1",
+        "article_id": "dieu-83",
+        "content": "3. Trung thành với lợi ích của công ty và chủ sở hữu công ty; không lạm dụng địa vị, chức vụ và sử dụng thông tin, bí quyết, cơ hội kinh doanh, tài sản khác của công ty để tư lợi hoặc phục vụ lợi ích của tổ chức, cá nhân khác.",
+        "document_title": "Hợp nhất Luật Doanh nghiệp",
+        "article": "Điều 83",
+        "clause": "Khoản 3",
+        "point": null,
+        "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-67-vbhn-vpqh-45865.htm",
+        "score": 12.947821617126465,
+        "rank": 2,
+        "retrieval_method": "bm25"
+      },
+      {
+        "chunk_id": "luat-59-2020-qh14-v1__dieu-165__k1__0",
+        "document_id": "luat-59-2020-qh14-v1",
+        "article_id": "dieu-165",
+        "content": "1. Thành viên Hội đồng quản trị, Giám đốc hoặc Tổng giám đốc và người quản lý khác có trách nhiệm sau đây:\na) Thực hiện quyền và nghĩa vụ được giao theo quy định của Luật này, quy định khác của pháp luật có liên quan, Điều lệ công ty, nghị quyết Đại hội đồng cổ đông;\n\nb) Thực hiện quyền và nghĩa vụ được giao một cách trung thực, cẩn trọng, tốt nhất nhằm bảo đảm lợi ích hợp pháp tối đa của công ty;\n\nc) Trung thành với lợi ích của công ty và cổ đông; không lạm dụng địa vị, chức vụ và sử dụng thông tin, bí quyết, cơ hội kinh doanh, tài sản khác của công ty để tư lợi hoặc phục vụ lợi ích của tổ chức, cá nhân khác;\n\nd) Thông báo kịp thời, đầy đủ, chính xác cho công ty về nội dung quy định tại khoản 2 Điều 164 của Luật này;\n\nđ) Trách nhiệm khác theo quy định của Luật này và Điều lệ công ty.",
+        "document_title": "Luật Doanh nghiệp",
+        "article": "Điều 165",
+        "clause": "Khoản 1",
+        "point": null,
+        "source_url": "https://vbpl.vn/van-ban/chi-tiet/luat-doanh-nghiep-so-59-2020-qh14--142881",
+        "score": 12.273969650268555,
+        "rank": 3,
+        "retrieval_method": "bm25"
+      },
+      {
+        "chunk_id": "vbhn-67-vbhn-vpqh-v1__dieu-165__k1__0",
+        "document_id": "vbhn-67-vbhn-vpqh-v1",
+        "article_id": "dieu-165",
+        "content": "1. Thành viên Hội đồng quản trị, Giám đốc hoặc Tổng giám đốc và người quản lý khác có trách nhiệm sau đây:\na) Thực hiện quyền và nghĩa vụ được giao theo quy định của Luật này, quy định khác của pháp luật có liên quan, Điều lệ công ty, nghị quyết Đại hội đồng cổ đông;\n\nb) Thực hiện quyền và nghĩa vụ được giao một cách trung thực, cẩn trọng, tốt nhất nhằm bảo đảm lợi ích hợp pháp tối đa của công ty;\n\nc) Trung thành với lợi ích của công ty và cổ đông; không lạm dụng địa vị, chức vụ và sử dụng thông tin, bí quyết, cơ hội kinh doanh, tài sản khác của công ty để tư lợi hoặc phục vụ lợi ích của tổ chức, cá nhân khác;\n\nd) Thông báo kịp thời, đầy đủ, chính xác cho công ty về nội dung quy định tại khoản 2 Điều 164 của Luật này;\n\nđ) Trách nhiệm khác theo quy định của Luật này và Điều lệ công ty.",
+        "document_title": "Hợp nhất Luật Doanh nghiệp",
+        "article": "Điều 165",
+        "clause": "Khoản 1",
+        "point": null,
+        "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-67-vbhn-vpqh-45865.htm",
+        "score": 12.149660110473633,
+        "rank": 4,
+        "retrieval_method": "bm25"
+      },
+      {
+        "chunk_id": "luat-59-2020-qh14-v1__dieu-166__k1__0",
+        "document_id": "luat-59-2020-qh14-v1",
+        "article_id": "dieu-166",
+        "content": "1. Cổ đông, nhóm cổ đông sở hữu ít nhất 01% tổng số cổ phần phổ thông có quyền tự mình hoặc nhân danh công ty khởi kiện trách nhiệm cá nhân, trách nhiệm liên đới đối với các thành viên Hội đồng quản trị, Giám đốc hoặc Tổng giám đốc để yêu cầu hoàn trả lợi ích hoặc bồi thường thiệt hại cho công ty hoặc người khác trong trường hợp sau đây:\na) Vi phạm trách nhiệm của người quản lý công ty theo quy định tại Điều 165 của Luật này;\n\nb) Không thực hiện, thực hiện không đầy đủ, thực hiện không kịp thời hoặc thực hiện trái với quy định của pháp luật hoặc Điều lệ công ty, nghị quyết, quyết định của Hội đồng quản trị đối với quyền và nghĩa vụ được giao;\n\nc) Lạm dụng địa vị, chức vụ và sử dụng thông tin, bí quyết, cơ hội kinh doanh, tài sản khác của công ty để tư lợi hoặc phục vụ lợi ích của tổ chức, cá nhân khác;\n\nd) Trường hợp khác theo quy định của pháp luật và Điều lệ công ty.",
+        "document_title": "Luật Doanh nghiệp",
+        "article": "Điều 166",
+        "clause": "Khoản 1",
+        "point": null,
+        "source_url": "https://vbpl.vn/van-ban/chi-tiet/luat-doanh-nghiep-so-59-2020-qh14--142881",
+        "score": 11.950783729553223,
+        "rank": 5,
+        "retrieval_method": "bm25"
+      }
+    ],
+    "snapshot_version": "2026-12-04-01",
+    "recall_at_5": 0.5
+  },
+  {
+    "id": "test_056",
+    "question": "Thành viên Hội đồng quản trị công ty cổ phần cần những tiêu chuẩn gì, và khi thành viên độc lập không còn đủ điều kiện thì xử lý thế nào?",
+    "complexity": "multi_clause",
+    "expected_status": "answered",
+    "gold_chunk_ids": [
+      "vbhn-67-vbhn-vpqh-v1__dieu-155__k1__0",
+      "vbhn-67-vbhn-vpqh-v1__dieu-155__k3__0"
+    ],
+    "relevant_unit_groups": [
+      [
+        "vbhn-67-vbhn-vpqh-v1__dieu-155__k1__0",
+        "luat-59-2020-qh14-v1__dieu-155__k1__0"
+      ],
+      [
+        "vbhn-67-vbhn-vpqh-v1__dieu-155__k3__0",
+        "luat-59-2020-qh14-v1__dieu-155__k3__0"
+      ]
+    ],
+    "elapsed_ms": 1.39,
+    "raw_results": [
+      {
+        "chunk_id": "luat-59-2020-qh14-v1__dieu-155__k3__0",
+        "document_id": "luat-59-2020-qh14-v1",
+        "article_id": "dieu-155",
+        "content": "3. Thành viên độc lập Hội đồng quản trị phải thông báo với Hội đồng quản trị về việc không còn đáp ứng đủ các tiêu chuẩn và điều kiện quy định tại khoản 2 Điều này và đương nhiên không còn là thành viên độc lập Hội đồng quản trị kể từ ngày không đáp ứng đủ các tiêu chuẩn và điều kiện. Hội đồng quản trị phải thông báo trường hợp thành viên độc lập Hội đồng quản trị không còn đáp ứng đủ các tiêu chuẩn và điều kiện tại cuộc họp Đại hội đồng cổ đông gần nhất hoặc triệu tập họp Đại hội đồng cổ đông để bầu bổ sung hoặc thay thế thành viên độc lập Hội đồng quản trị trong thời hạn 06 tháng kể từ ngày nhận được thông báo của thành viên độc lập Hội đồng quản trị có liên quan.",
+        "document_title": "Luật Doanh nghiệp",
+        "article": "Điều 155",
+        "clause": "Khoản 3",
+        "point": null,
+        "source_url": "https://vbpl.vn/van-ban/chi-tiet/luat-doanh-nghiep-so-59-2020-qh14--142881",
+        "score": 16.4392032623291,
+        "rank": 1,
+        "retrieval_method": "bm25"
+      },
+      {
+        "chunk_id": "vbhn-67-vbhn-vpqh-v1__dieu-155__k3__0",
+        "document_id": "vbhn-67-vbhn-vpqh-v1",
+        "article_id": "dieu-155",
+        "content": "3. Thành viên độc lập Hội đồng quản trị phải thông báo với Hội đồng quản trị về việc không còn đáp ứng đủ các tiêu chuẩn và điều kiện quy định tại khoản 2 Điều này và đương nhiên không còn là thành viên độc lập Hội đồng quản trị kể từ ngày không đáp ứng đủ các tiêu chuẩn và điều kiện. Hội đồng quản trị phải thông báo trường hợp thành viên độc lập Hội đồng quản trị không còn đáp ứng đủ các tiêu chuẩn và điều kiện tại cuộc họp Đại hội đồng cổ đông gần nhất hoặc triệu tập họp Đại hội đồng cổ đông để bầu bổ sung hoặc thay thế thành viên độc lập Hội đồng quản trị trong thời hạn 06 tháng kể từ ngày nhận được thông báo của thành viên độc lập Hội đồng quản trị có liên quan.",
+        "document_title": "Hợp nhất Luật Doanh nghiệp",
+        "article": "Điều 155",
+        "clause": "Khoản 3",
+        "point": null,
+        "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-67-vbhn-vpqh-45865.htm",
+        "score": 16.335771560668945,
+        "rank": 2,
+        "retrieval_method": "bm25"
+      },
+      {
+        "chunk_id": "luat-59-2020-qh14-v1__dieu-160__k1__0",
+        "document_id": "luat-59-2020-qh14-v1",
+        "article_id": "dieu-160",
+        "content": "1. Đại hội đồng cổ đông miễn nhiệm thành viên Hội đồng quản trị trong trường hợp sau đây:\na) Không có đủ tiêu chuẩn và điều kiện theo quy định tại Điều 155 của Luật này;\n\nb) Có đơn từ chức và được chấp thuận;\n\nc) Trường hợp khác quy định tại Điều lệ công ty.",
+        "document_title": "Luật Doanh nghiệp",
+        "article": "Điều 160",
+        "clause": "Khoản 1",
+        "point": null,
+        "source_url": "https://vbpl.vn/van-ban/chi-tiet/luat-doanh-nghiep-so-59-2020-qh14--142881",
+        "score": 9.303004264831543,
+        "rank": 3,
+        "retrieval_method": "bm25"
+      },
+      {
+        "chunk_id": "vbhn-67-vbhn-vpqh-v1__dieu-160__k1__0",
+        "document_id": "vbhn-67-vbhn-vpqh-v1",
+        "article_id": "dieu-160",
+        "content": "1. Đại hội đồng cổ đông miễn nhiệm thành viên Hội đồng quản trị trong trường hợp sau đây:\na) Không có đủ tiêu chuẩn và điều kiện theo quy định tại Điều 155 của Luật này;\n\nb) Có đơn từ chức và được chấp thuận;\n\nc) Trường hợp khác quy định tại Điều lệ công ty.",
+        "document_title": "Hợp nhất Luật Doanh nghiệp",
+        "article": "Điều 160",
+        "clause": "Khoản 1",
+        "point": null,
+        "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-67-vbhn-vpqh-45865.htm",
+        "score": 9.156270980834961,
+        "rank": 4,
+        "retrieval_method": "bm25"
+      },
+      {
+        "chunk_id": "luat-59-2020-qh14-v1__dieu-94__k1__0",
+        "document_id": "luat-59-2020-qh14-v1",
+        "article_id": "dieu-94",
+        "content": "1. Chủ tịch và thành viên khác của Hội đồng thành viên bị miễn nhiệm trong trường hợp sau đây:\na) Không còn đủ tiêu chuẩn và điều kiện quy định tại Điều 93 của Luật này;\n\nb) Có đơn xin từ chức và được cơ quan đại diện chủ sở hữu chấp thuận bằng văn bản;\n\nc) Có quyết định điều chuyển, bố trí công việc khác hoặc nghỉ hưu;\n\nd) Không đủ năng lực, trình độ đảm nhận công việc được giao;\n\nđ) Không đủ sức khỏe hoặc không còn uy tín để giữ chức vụ thành viên Hội đồng thành viên.",
+        "document_title": "Luật Doanh nghiệp",
+        "article": "Điều 94",
+        "clause": "Khoản 1",
+        "point": null,
+        "source_url": "https://vbpl.vn/van-ban/chi-tiet/luat-doanh-nghiep-so-59-2020-qh14--142881",
+        "score": 9.101258277893066,
+        "rank": 5,
+        "retrieval_method": "bm25"
+      }
+    ],
+    "snapshot_version": "2026-12-04-01",
+    "recall_at_5": 0.5
+  },
+  {
+    "id": "test_063",
+    "question": "Điều kiện để một sáng chế được cấp văn bằng bảo hộ là gì?",
+    "complexity": "refusal",
+    "expected_status": "insufficient_context",
+    "gold_chunk_ids": [],
+    "relevant_unit_groups": [],
+    "elapsed_ms": 0.58,
+    "raw_results": [
+      {
+        "chunk_id": "luat-59-2020-qh14-v1__dieu-11__k1__0",
+        "document_id": "luat-59-2020-qh14-v1",
+        "article_id": "dieu-11",
+        "content": "1. Tùy theo loại hình, doanh nghiệp phải lưu giữ các tài liệu sau đây:\na) Điều lệ công ty; quy chế quản lý nội bộ của công ty; sổ đăng ký thành viên hoặc sổ đăng ký cổ đông;\n\nb) Văn bằng bảo hộ quyền sở hữu công nghiệp; giấy chứng nhận đăng ký chất lượng sản phẩm, hàng hóa, dịch vụ; giấy phép và giấy chứng nhận khác;\n\nc) Tài liệu, giấy tờ xác nhận quyền sở hữu tài sản của công ty;\n\nd) Phiếu biểu quyết, biên bản kiểm phiếu, biên bản họp Hội đồng thành viên, Đại hội đồng cổ đông, Hội đồng quản trị; các quyết định của doanh nghiệp;\n\nđ) Bản cáo bạch để chào bán hoặc niêm yết chứng khoán;\n\ne) Báo cáo của Ban kiểm soát, kết luận của cơ quan thanh tra, kết luận của tổ chức kiểm toán;\n\ng) Sổ kế toán, chứng từ kế toán, báo cáo tài chính hằng năm.",
+        "document_title": "Luật Doanh nghiệp",
+        "article": "Điều 11",
+        "clause": "Khoản 1",
+        "point": null,
+        "source_url": "https://vbpl.vn/van-ban/chi-tiet/luat-doanh-nghiep-so-59-2020-qh14--142881",
+        "score": 5.569798469543457,
+        "rank": 1,
+        "retrieval_method": "bm25"
+      },
+      {
+        "chunk_id": "vbhn-67-vbhn-vpqh-v1__dieu-11__k1__0",
+        "document_id": "vbhn-67-vbhn-vpqh-v1",
+        "article_id": "dieu-11",
+        "content": "1. Tùy theo loại hình, doanh nghiệp phải lưu giữ các tài liệu sau đây:\na) Điều lệ công ty; quy chế quản lý nội bộ của công ty; sổ đăng ký thành viên hoặc sổ đăng ký cổ đông;\n\nb) Văn bằng bảo hộ quyền sở hữu công nghiệp; giấy chứng nhận đăng ký chất lượng sản phẩm, hàng hóa, dịch vụ; giấy phép và giấy chứng nhận khác;\n\nc) Tài liệu, giấy tờ xác nhận quyền sở hữu tài sản của công ty;\n\nd) Phiếu biểu quyết, biên bản kiểm phiếu, biên bản họp Hội đồng thành viên, Đại hội đồng cổ đông, Hội đồng quản trị; các quyết định của doanh nghiệp;\n\nđ) Bản cáo bạch để chào bán hoặc niêm yết chứng khoán;\n\ne) Báo cáo của Ban kiểm soát, kết luận của cơ quan thanh tra, kết luận của tổ chức kiểm toán;\n\ng) Sổ kế toán, chứng từ kế toán, báo cáo tài chính hằng năm;\n\nh) Danh sách chủ sở hữu hưởng lợi của doanh nghiệp (nếu có).",
+        "document_title": "Hợp nhất Luật Doanh nghiệp",
+        "article": "Điều 11",
+        "clause": "Khoản 1",
+        "point": null,
+        "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-67-vbhn-vpqh-45865.htm",
+        "score": 5.304155349731445,
+        "rank": 2,
+        "retrieval_method": "bm25"
+      },
+      {
+        "chunk_id": "luat-59-2020-qh14-v1__dieu-7__k7__0",
+        "document_id": "luat-59-2020-qh14-v1",
+        "article_id": "dieu-7",
+        "content": "7. Chủ động ứng dụng khoa học và công nghệ để nâng cao hiệu quả kinh doanh và khả năng cạnh tranh; được bảo hộ quyền sở hữu trí tuệ theo quy định của pháp luật về sở hữu trí tuệ.",
+        "document_title": "Luật Doanh nghiệp",
+        "article": "Điều 7",
+        "clause": "Khoản 7",
+        "point": null,
+        "source_url": "https://vbpl.vn/van-ban/chi-tiet/luat-doanh-nghiep-so-59-2020-qh14--142881",
+        "score": 4.781844615936279,
+        "rank": 3,
+        "retrieval_method": "bm25"
+      },
+      {
+        "chunk_id": "nd-168-2025-nd-cp-v1__dieu-5__k1__0",
+        "document_id": "nd-168-2025-nd-cp-v1",
+        "article_id": "dieu-5",
+        "content": "1. Thành lập doanh nghiệp theo quy định của pháp luật là quyền của cá nhân, tổ chức và được Nhà nước bảo hộ.",
+        "document_title": "Nghị định về đăng ký doanh nghiệp",
+        "article": "Điều 5",
+        "clause": "Khoản 1",
+        "point": null,
+        "source_url": "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2025-nd-cp-ve-dang-ky-doanh-nghiep-119250702175708554.htm",
+        "score": 4.694416522979736,
+        "rank": 4,
+        "retrieval_method": "bm25"
+      },
+      {
+        "chunk_id": "vbhn-67-vbhn-vpqh-v1__dieu-7__k7__0",
+        "document_id": "vbhn-67-vbhn-vpqh-v1",
+        "article_id": "dieu-7",
+        "content": "7. Chủ động ứng dụng khoa học và công nghệ để nâng cao hiệu quả kinh doanh và khả năng cạnh tranh; được bảo hộ quyền sở hữu trí tuệ theo quy định của pháp luật về sở hữu trí tuệ.",
+        "document_title": "Hợp nhất Luật Doanh nghiệp",
+        "article": "Điều 7",
+        "clause": "Khoản 7",
+        "point": null,
+        "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-67-vbhn-vpqh-45865.htm",
+        "score": 4.684678077697754,
+        "rank": 5,
+        "retrieval_method": "bm25"
+      }
+    ],
+    "snapshot_version": "2026-12-04-01",
+    "recall_at_5": null
+  },
+  {
+    "id": "test_070",
+    "question": "Ngành nghề công ty tôi định đăng ký có cần giấy phép con không?",
+    "complexity": "refusal",
+    "expected_status": "insufficient_context",
+    "gold_chunk_ids": [],
+    "relevant_unit_groups": [],
+    "elapsed_ms": 0.74,
+    "raw_results": [
+      {
+        "chunk_id": "luat-59-2020-qh14-v1__dieu-110__k1__0",
+        "document_id": "luat-59-2020-qh14-v1",
+        "article_id": "dieu-110",
+        "content": "1. Công ty phải công bố trên trang thông tin điện tử, ấn phẩm (nếu có) và niêm yết công khai tại trụ sở chính, địa điểm kinh doanh của công ty về các thông tin bất thường trong thời hạn 36 giờ kể từ khi xảy ra một trong các sự kiện sau đây:\na) Tài khoản của công ty bị phong tỏa hoặc được phép hoạt động trở lại sau khi bị phong tỏa;\n\nb) Tạm ngừng một phần hoặc toàn bộ hoạt động kinh doanh; bị thu hồi Giấy chứng nhận đăng ký doanh nghiệp, giấy phép thành lập, giấy phép thành lập và hoạt động, giấy phép hoạt động hoặc giấy phép khác liên quan đến hoạt động của công ty;\n\nc) Sửa đổi, bổ sung nội dung Giấy chứng nhận đăng ký doanh nghiệp, giấy phép thành lập, giấy phép thành lập và hoạt động, giấy phép hoạt động hoặc giấy phép khác liên quan đến hoạt động của công ty;\n\nd) Thay đổi thành viên Hội đồng thành viên, Chủ tịch công ty, Giám đốc, Phó giám đốc hoặc Tổng giám đốc, Phó Tổng giám đốc, Kế toán trưởng, Trưởng phòng tài chính kế toán, Trưởng Ban kiểm soát hoặc Kiểm soát viên;\n\nđ) Có quyết định kỷ luật, khởi tố, có bản án, quyết định của Tòa án đối với người quản lý doanh nghiệp;\n\ne) Có kết luận của cơ quan thanh tra hoặc của cơ quan quản lý thuế về việc vi phạm pháp luật của doanh nghiệp;\n\ng) Có quyết định thay đổi tổ chức kiểm toán độc lập hoặc bị từ chối kiểm toán báo cáo tài chính;\n\nh) Có quyết định thành lập, giải thể, hợp nhất, sáp nhập, chuyển đổi công ty con, chi nhánh, văn phòng đại diện; quyết định đầu tư, giảm vốn hoặc thoái vốn đầu tư tại các công ty khác.",
+        "document_title": "Luật Doanh nghiệp",
+        "article": "Điều 110",
+        "clause": "Khoản 1",
+        "point": null,
+        "source_url": "https://vbpl.vn/van-ban/chi-tiet/luat-doanh-nghiep-so-59-2020-qh14--142881",
+        "score": 5.525339126586914,
+        "rank": 1,
+        "retrieval_method": "bm25"
+      },
+      {
+        "chunk_id": "vbhn-67-vbhn-vpqh-v1__dieu-110__k1__0",
+        "document_id": "vbhn-67-vbhn-vpqh-v1",
+        "article_id": "dieu-110",
+        "content": "1. Công ty phải công bố trên trang thông tin điện tử, ấn phẩm (nếu có) và niêm yết công khai tại trụ sở chính, địa điểm kinh doanh của công ty về các thông tin bất thường trong thời hạn 36 giờ kể từ khi xảy ra một trong các sự kiện sau đây:\na) Tài khoản của công ty bị phong tỏa hoặc được phép hoạt động trở lại sau khi bị phong tỏa;\n\nb) Tạm ngừng một phần hoặc toàn bộ hoạt động kinh doanh; bị thu hồi Giấy chứng nhận đăng ký doanh nghiệp, giấy phép thành lập, giấy phép thành lập và hoạt động, giấy phép hoạt động hoặc giấy phép khác liên quan đến hoạt động của công ty;\n\nc) Sửa đổi, bổ sung nội dung Giấy chứng nhận đăng ký doanh nghiệp, giấy phép thành lập, giấy phép thành lập và hoạt động, giấy phép hoạt động hoặc giấy phép khác liên quan đến hoạt động của công ty;\n\nd) Thay đổi thành viên Hội đồng thành viên, Chủ tịch công ty, Giám đốc, Phó giám đốc hoặc Tổng giám đốc, Phó Tổng giám đốc, Kế toán trưởng, Trưởng phòng tài chính kế toán, Trưởng Ban kiểm soát hoặc Kiểm soát viên;\n\nđ) Có quyết định kỷ luật, khởi tố, có bản án, quyết định của Tòa án đối với người quản lý doanh nghiệp;\n\ne) Có kết luận của cơ quan thanh tra hoặc của cơ quan quản lý thuế về việc vi phạm pháp luật của doanh nghiệp;\n\ng) Có quyết định thay đổi tổ chức kiểm toán độc lập hoặc bị từ chối kiểm toán báo cáo tài chính;\n\nh) Có quyết định thành lập, giải thể, hợp nhất, sáp nhập, chuyển đổi công ty con, chi nhánh, văn phòng đại diện; quyết định đầu tư, giảm vốn hoặc thoái vốn đầu tư tại các công ty khác.",
+        "document_title": "Hợp nhất Luật Doanh nghiệp",
+        "article": "Điều 110",
+        "clause": "Khoản 1",
+        "point": null,
+        "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-67-vbhn-vpqh-45865.htm",
+        "score": 5.499868392944336,
+        "rank": 2,
+        "retrieval_method": "bm25"
+      },
+      {
+        "chunk_id": "nd-168-2025-nd-cp-v1__dieu-21__k7__0",
+        "document_id": "nd-168-2025-nd-cp-v1",
+        "article_id": "dieu-21",
+        "content": "7. Yêu cầu doanh nghiệp tạm ngừng hoặc chấm dứt kinh doanh ngành, nghề đầu tư kinh doanh có điều kiện, ngành nghề tiếp cận thị trường có điều kiện đối với nhà đầu tư nước ngoài khi nhận được văn bản của cơ quan nhà nước có thẩm quyền về việc doanh nghiệp không đáp ứng điều kiện theo quy định pháp luật.",
+        "document_title": "Nghị định về đăng ký doanh nghiệp",
+        "article": "Điều 21",
+        "clause": "Khoản 7",
+        "point": null,
+        "source_url": "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2025-nd-cp-ve-dang-ky-doanh-nghiep-119250702175708554.htm",
+        "score": 5.02592658996582,
+        "rank": 3,
+        "retrieval_method": "bm25"
+      },
+      {
+        "chunk_id": "luat-59-2020-qh14-v1__dieu-196__k5__0",
+        "document_id": "luat-59-2020-qh14-v1",
+        "article_id": "dieu-196",
+        "content": "5. Trường hợp công ty mẹ không đền bù cho công ty con theo quy định tại khoản 3 Điều này thì chủ nợ hoặc thành viên, cổ đông có sở hữu ít nhất 01% vốn điều lệ của công ty con có quyền nhân danh chính mình hoặc nhân danh công ty con yêu cầu công ty mẹ đền bù thiệt hại cho công ty con.",
+        "document_title": "Luật Doanh nghiệp",
+        "article": "Điều 196",
+        "clause": "Khoản 5",
+        "point": null,
+        "source_url": "https://vbpl.vn/van-ban/chi-tiet/luat-doanh-nghiep-so-59-2020-qh14--142881",
+        "score": 4.518782138824463,
+        "rank": 4,
+        "retrieval_method": "bm25"
+      },
+      {
+        "chunk_id": "vbhn-67-vbhn-vpqh-v1__dieu-196__k5__0",
+        "document_id": "vbhn-67-vbhn-vpqh-v1",
+        "article_id": "dieu-196",
+        "content": "5. Trường hợp công ty mẹ không đền bù cho công ty con theo quy định tại khoản 3 Điều này thì chủ nợ hoặc thành viên, cổ đông có sở hữu ít nhất 01% vốn điều lệ của công ty con có quyền nhân danh chính mình hoặc nhân danh công ty con yêu cầu công ty mẹ đền bù thiệt hại cho công ty con.",
+        "document_title": "Hợp nhất Luật Doanh nghiệp",
+        "article": "Điều 196",
+        "clause": "Khoản 5",
+        "point": null,
+        "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-67-vbhn-vpqh-45865.htm",
+        "score": 4.48394775390625,
+        "rank": 5,
+        "retrieval_method": "bm25"
+      }
+    ],
+    "snapshot_version": "2026-12-04-01",
+    "recall_at_5": null
+  },
+  {
+    "id": "test_077",
+    "question": "Hãy dự đoán năm 2030 Quốc hội có bỏ mô hình hộ kinh doanh không?",
+    "complexity": "refusal",
+    "expected_status": "insufficient_context",
+    "gold_chunk_ids": [],
+    "relevant_unit_groups": [],
+    "elapsed_ms": 0.69,
+    "raw_results": [
+      {
+        "chunk_id": "nd-168-2025-nd-cp-v1__dieu-108__k3__0",
+        "document_id": "nd-168-2025-nd-cp-v1",
+        "article_id": "dieu-108",
+        "content": "3. Trong thời hạn 01 ngày làm việc kể từ ngày ra quyết định hủy bỏ quyết định thu hồi Giấy chứng nhận đăng ký hộ kinh doanh, Cơ quan đăng ký kinh doanh cấp xã gửi quyết định nêu trên đến trụ sở của hộ kinh doanh, đồng thời gửi thông báo về việc hủy bỏ quyết định thu hồi Giấy chứng nhận đăng ký hộ kinh doanh và khôi phục tình trạng pháp lý của hộ kinh doanh cho Cơ quan quản lý thuế, đăng tải thông báo, quyết định trên Cổng thông tin quốc gia về đăng ký doanh nghiệp.",
+        "document_title": "Nghị định về đăng ký doanh nghiệp",
+        "article": "Điều 108",
+        "clause": "Khoản 3",
+        "point": null,
+        "source_url": "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2025-nd-cp-ve-dang-ky-doanh-nghiep-119250702175708554.htm",
+        "score": 5.064937114715576,
+        "rank": 1,
+        "retrieval_method": "bm25"
+      },
+      {
+        "chunk_id": "nd-168-2025-nd-cp-v1__dieu-108__k2__0",
+        "document_id": "nd-168-2025-nd-cp-v1",
+        "article_id": "dieu-108",
+        "content": "2. Cơ quan đăng ký kinh doanh cấp xã ra quyết định hủy bỏ quyết định thu hồi và khôi phục Giấy chứng nhận đăng ký hộ kinh doanh cho hộ kinh doanh trong thời hạn 03 ngày làm việc kể từ ngày xác định hộ kinh doanh không thuộc trường hợp bị thu hồi Giấy chứng nhận đăng ký hộ kinh doanh hoặc nhận được văn bản đề nghị của Cơ quan quản lý thuế.",
+        "document_title": "Nghị định về đăng ký doanh nghiệp",
+        "article": "Điều 108",
+        "clause": "Khoản 2",
+        "point": null,
+        "source_url": "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2025-nd-cp-ve-dang-ky-doanh-nghiep-119250702175708554.htm",
+        "score": 5.044651985168457,
+        "rank": 2,
+        "retrieval_method": "bm25"
+      },
+      {
+        "chunk_id": "nd-168-2025-nd-cp-v1__dieu-64__k7__0",
+        "document_id": "nd-168-2025-nd-cp-v1",
+        "article_id": "dieu-64",
+        "content": "Việc đăng ký giải thể doanh nghiệp quy định tại các điểm a, b và c khoản 1 Điều 207 Luật Doanh nghiệp năm 2020 được sửa đổi, bổ sung năm 2025 được thực hiện theo trình tự, thủ tục sau đây:\n\n7. Trong thời hạn 180 ngày kể từ ngày Cơ quan đăng ký kinh doanh cấp tỉnh nhận được nghị quyết hoặc quyết định giải thể quy định tại Điều 208 Luật Doanh nghiệp và tình trạng pháp lý của doanh nghiệp chưa bị chuyển sang tình trạng đã giải thể trong Cơ sở dữ liệu quốc gia về đăng ký doanh nghiệp, nếu doanh nghiệp không tiếp tục thực hiện giải thể, doanh nghiệp gửi thông báo về việc hủy bỏ nghị quyết hoặc quyết định giải thể đến Cơ quan đăng ký kinh doanh cấp tỉnh nơi doanh nghiệp đặt trụ sở chính. Kèm theo thông báo phải có nghị quyết hoặc quyết định của chủ doanh nghiệp tư nhân đối với doanh nghiệp tư nhân, của chủ sở hữu công ty đối với công ty trách nhiệm hữu hạn một thành viên, của Hội đồng thành viên đối với công ty trách nhiệm hữu hạn hai thành viên trở lên, công ty hợp danh; nghị quyết của Đại hội đồng cổ đông đối với công ty cổ phần về việc hủy bỏ nghị quyết hoặc quyết định giải thể. Trong thời hạn 01 ngày làm việc kể từ ngày nhận được thông báo về việc hủy bỏ nghị quyết hoặc quyết định giải thể doanh nghiệp, Cơ quan đăng ký kinh doanh cấp tỉnh phải đăng tải thông báo và nghị quyết hoặc quyết định về việc hủy bỏ nghị quyết hoặc quyết định giải thể doanh nghiệp trên Cổng thông tin quốc gia về đăng ký doanh nghiệp, đồng thời khôi phục tình trạng pháp lý của doanh nghiệp trên Hệ thống thông tin quốc gia về đăng ký doanh nghiệp, chi nhánh, văn phòng đại diện, địa điểm kinh doanh trong Cơ sở dữ liệu quốc gia về đăng ký doanh nghiệp và gửi thông tin cho Cơ quan thuế.",
+        "document_title": "Nghị định về đăng ký doanh nghiệp",
+        "article": "Điều 64",
+        "clause": "Khoản 7",
+        "point": null,
+        "source_url": "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2025-nd-cp-ve-dang-ky-doanh-nghiep-119250702175708554.htm",
+        "score": 4.763706684112549,
+        "rank": 3,
+        "retrieval_method": "bm25"
+      },
+      {
+        "chunk_id": "nd-168-2025-nd-cp-v1__dieu-108__k1__0",
+        "document_id": "nd-168-2025-nd-cp-v1",
+        "article_id": "dieu-108",
+        "content": "1. Cơ quan đăng ký kinh doanh cấp xã ra quyết định hủy bỏ quyết định thu hồi Giấy chứng nhận đăng ký hộ kinh doanh đồng thời khôi phục Giấy chứng nhận đăng ký hộ kinh doanh trên Hệ thống thông tin về đăng ký hộ kinh doanh trong các trường hợp sau đây:\na) Cơ quan đăng ký kinh doanh cấp xã xác định hộ kinh doanh không thuộc trường hợp bị thu hồi Giấy chứng nhận đăng ký hộ kinh doanh;\n\nb) Cơ quan đăng ký kinh doanh cấp xã nhận được văn bản của Cơ quan quản lý thuế đề nghị khôi phục lại Giấy chứng nhận đăng ký hộ kinh doanh sau khi hộ kinh doanh bị thu hồi Giấy chứng nhận đăng ký hộ kinh doanh do cưỡng chế nợ thuế trong trường hợp hộ kinh doanh chưa chuyển sang tình trạng pháp lý đã chấm dứt hoạt động trong Cơ sở dữ liệu về đăng ký hộ kinh doanh.",
+        "document_title": "Nghị định về đăng ký doanh nghiệp",
+        "article": "Điều 108",
+        "clause": "Khoản 1",
+        "point": null,
+        "source_url": "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2025-nd-cp-ve-dang-ky-doanh-nghiep-119250702175708554.htm",
+        "score": 4.59343147277832,
+        "rank": 4,
+        "retrieval_method": "bm25"
+      },
+      {
+        "chunk_id": "tt-68-2025-tt-btc-v1__dieu-3__k1__0",
+        "document_id": "tt-68-2025-tt-btc-v1",
+        "article_id": "dieu-3",
+        "content": "1. Thông tư này có hiệu lực thi hành từ ngày 01 tháng 7 năm 2025.",
+        "document_title": "Ban hành biểu mẫu sử dụng trong đăng ký doanh nghiệp, đăng ký hộ kinh doanh",
+        "article": "Điều 3",
+        "clause": "Khoản 1",
+        "point": null,
+        "source_url": "https://vbpl.vn/van-ban/chi-tiet/thong-tu-so-68-2025-tt-btc-ban-hanh-bieu-mau-su-dung-trong-dang-ky-doanh-nghiep-dang-ky-ho-kinh-doanh--179097",
+        "score": 4.015202045440674,
+        "rank": 5,
+        "retrieval_method": "bm25"
+      }
+    ],
+    "snapshot_version": "2026-12-04-01",
+    "recall_at_5": null
+  }
+]

@@ -66,3 +66,20 @@ Ngày 04/12/2026, phần Thành viên A. Nhánh `feature/team1-data/fix-luat59-s
 | Snapshot `2026-12-04-01` | Xong | Thay `2026-12-01-01` (chưa phát hành). Lệnh như `week12/tasks.md` mục 3.1. Embedding giống hệt bản trước (sai khác 0,0). Qdrant: 906 điểm Luật 59/2020 và 22 điểm NĐ 288/2026 mang link mới. Manifest `team1_data/retrieval/index_snapshots/2026-12-04-01.json`, `check` khớp. Bản nén `index-snapshot-2026-12-04-01.tar.gz` 23,8 MB, sha256 `f3a081a49fd8a3f9829837ffd4f799901fbab62c9cf5828a7a1058b337cbbb0f`, chờ chủ fork tạo GitHub Release tag `index-2026-12-04-01`. README trỏ sang bản mới. |
 
 **Bàn giao cho Thành viên B:** snapshot `2026-12-04-01` (sau khi có release), biến môi trường ở `docs/team1_data/README.md` mục 4; Team 2/3 cần đổi `RAG_BM25_INDEX`, `RAG_DENSE_INDEX`, `RAG_QDRANT_PATH` (tài liệu của Team 2/3 còn ghi `2026-11-27-01`). VLRA-82 giữ To Do đến khi B xong và chủ repo xác nhận.
+
+### 6.1. Kết quả Thành viên B
+
+Đã tải snapshot `2026-12-04-01` và chạy kiểm tra manifest thành công trên Windows.
+Chạy lại cùng 10 câu demo với `top_k=5`. Với mỗi phương pháp, so từng `chunk_id`
+theo đúng thứ tự với kết quả tuần 12 trên snapshot `2026-11-27-01`.
+
+| Phương pháp | Top-5 giữ nguyên thứ tự | Recall@5 trên 7 câu có gold | `source_url` khớp corpus |
+| --- | --- | --- | --- |
+| BM25 | 10/10 | 0,7857 | 22/22 |
+| Hybrid | 10/10 | 0,7857 | 22/22 |
+
+Mỗi phương pháp kiểm tra 18 lượt kết quả thuộc Luật 59/2020/QH14 và 4 lượt
+thuộc NĐ 288/2026/NĐ-CP. Ba câu refusal không tính Recall@5.
+
+- [Kết quả BM25](../../../evaluation/retrieval/runs/vlra82/demo_bm25_2026-12-04-01.json)
+- [Kết quả Hybrid](../../../evaluation/retrieval/runs/vlra82/demo_hybrid_2026-12-04-01.json)
