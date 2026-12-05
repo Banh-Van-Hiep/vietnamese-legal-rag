@@ -174,7 +174,12 @@ này không tự đánh dấu đạt khi chưa có lượt chạy trên môi tr�
 - **Hạ tầng:** đóng gói Hybrid (Qdrant, index snapshot, model cache) và GPU; HTTPS, xác thực, giới hạn tần suất
   theo người dùng, quan sát tập trung (log theo `X-Request-ID`).
 - **Dữ liệu:** đưa corpus mở rộng 1.000 văn bản vào index sau khi kiểm hiệu lực và provenance.
-
+- **Link nguồn:** Chạy `scripts/check_source_urls.py` định kỳ và sau mỗi lần
+  cập nhật corpus. Mở thủ công các link được báo `unverified` và xác minh
+  đúng số hiệu văn bản trước khi thay link hỏng của VBHN 7566/VBHN-BKHĐT.
+- **Mở rộng phạm vi:** Bổ sung Bộ luật Lao động cùng các văn bản hướng dẫn.
+  Kiểm tra nguồn và hiệu lực trước khi lập chỉ mục, đồng thời bổ sung bộ câu
+  hỏi đánh giá riêng cho lĩnh vực lao động.
 ## 11. Nguồn
 
 | Nội dung | File |
