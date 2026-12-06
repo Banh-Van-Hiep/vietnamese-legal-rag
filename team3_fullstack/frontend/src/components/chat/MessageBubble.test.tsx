@@ -31,7 +31,7 @@ describe("MessageBubble", () => {
     expect(html).toContain('<span class="sr-only">(mở trong tab mới)</span>');
   });
   it("insufficient_context: hiện như tin nhắn chat bình thường, không khung thông báo, không citation", () => {
-    const ask = "Mình sẵn sàng tra cứu giúp bạn. Hãy cho mình biết thêm loại hình doanh nghiệp nhé.";
+    const ask = "Hãy cho mình biết thêm loại hình doanh nghiệp nhé.";
     const html = render({ ...base, answerStatus: "insufficient_context", content: ask, citations: [] });
     expect(html).toContain('data-testid="answer"');
     expect(html).toContain(ask);

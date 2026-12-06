@@ -97,7 +97,7 @@ class PipelineTests(unittest.TestCase):
         self.retriever.retrieve.assert_not_called()
 
     def test_underspecified_question_asks_what_to_add_without_retrieval_or_llm(self):
-        cases = {"Thủ tục thế nào?": "loại hình", "Phạt bao nhiêu?": "hành vi nào",
+        cases = {"Thủ tục thế nào?": "loại hình", "Phạt bao nhiêu?": "hành vi",
                  "Thời hạn là bao lâu?": "việc gì", "Như thế nào?": "thủ tục nào",
                  "Cần bao nhiêu vốn để mở công ty?": "ngành nghề"}
         for question, missing in cases.items():

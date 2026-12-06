@@ -36,14 +36,14 @@ _FILLER = frozenset(
 _GENERIC_SUBJECT = frozenset("mở thành lập công ty doanh nghiệp".split())
 _VAGUE_TOPICS = (  # (âm tiết chủ đề, lời hỏi lại tự nhiên)
     (frozenset("thủ tục hồ sơ giấy tờ điều kiện".split()),
-     "Mình sẵn sàng tra cứu giúp bạn. Hãy cho mình biết thêm bạn cần làm thủ tục nào (ví dụ đăng ký thành lập, thay "
+     "Hãy cho mình biết thêm bạn cần làm thủ tục nào (ví dụ đăng ký thành lập, thay "
      "đổi người đại diện theo pháp luật, giải thể doanh nghiệp) và doanh nghiệp thuộc loại hình nào (công ty TNHH, "
      "công ty cổ phần, doanh nghiệp tư nhân…) nhé."),
     (frozenset("phạt mức xử".split()),
-     "Mình sẵn sàng tra cứu mức phạt giúp bạn. Hãy cho mình biết thêm đó là hành vi nào nhé, ví dụ: “Không thông báo "
+     "Hãy cho mình biết thêm hành vi bạn muốn tra mức phạt nhé, ví dụ: “Không thông báo "
      "thay đổi nội dung đăng ký doanh nghiệp thì bị phạt bao nhiêu?”"),
     (frozenset("vốn tiền phí lệ chi thời hạn gian".split()),
-     "Mình sẵn sàng tra cứu giúp bạn. Hãy cho mình biết thêm bạn đang hỏi về việc gì, doanh nghiệp thuộc loại hình nào "
+     "Hãy cho mình biết thêm bạn đang hỏi về việc gì, doanh nghiệp thuộc loại hình nào "
      "(công ty TNHH, công ty cổ phần, doanh nghiệp tư nhân…) và ngành nghề dự định kinh doanh nhé, ví dụ: “Thành lập "
      "công ty cổ phần cần bao nhiêu vốn?”"),
 )
