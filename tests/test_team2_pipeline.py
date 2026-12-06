@@ -93,19 +93,20 @@ class PipelineTests(unittest.TestCase):
         pipeline = self.make()
         result = pipeline.query("Công ty tôi có được làm vậy không?")
         self.assertEqual((result["status"], result["citations"]), ("insufficient_context", []))
-        self.assertIn("Bạn vui lòng nêu lại đầy đủ tình huống", result["answer"])
+        self.assertIn("Hãy cho mình biết thêm", result["answer"])
         self.retriever.retrieve.assert_not_called()
 
     def test_underspecified_question_asks_what_to_add_without_retrieval_or_llm(self):
-        cases = {"Thủ tục thế nào?": "loại hình doanh nghiệp", "Phạt bao nhiêu?": "hành vi vi phạm cụ thể",
-                 "Thời hạn là bao lâu?": "loại hình doanh nghiệp", "Như thế nào?": "thủ tục gì",
-                 "Cần bao nhiêu vốn để mở công ty?": "ngành nghề kinh doanh"}
+        cases = {"Thủ tục thế nào?": "loại hình", "Phạt bao nhiêu?": "hành vi nào",
+                 "Thời hạn là bao lâu?": "việc gì", "Như thế nào?": "thủ tục nào",
+                 "Cần bao nhiêu vốn để mở công ty?": "ngành nghề"}
         for question, missing in cases.items():
             with self.subTest(question=question):
                 pipeline = self.make()
                 result = pipeline.query(question)
                 self.assertEqual((result["status"], result["citations"]), ("insufficient_context", []))
-                self.assertIn("Bạn vui lòng cho biết thêm", result["answer"])
+                self.assertIn("Hãy cho mình biết thêm", result["answer"])
+                self.assertNotRegex(result["answer"], r"(?i)chung chung|khá chung|chưa đủ căn cứ|chưa rõ|vui lòng")
                 self.assertIn(missing, result["answer"])
                 self.assertNotRegex(result["answer"], r"\[C\d+\]")
                 self.retriever.retrieve.assert_not_called()

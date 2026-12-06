@@ -30,21 +30,16 @@ describe("MessageBubble", () => {
     expect(link).toMatch(/class="[^"]*\brelative\b/);
     expect(html).toContain('<span class="sr-only">(mở trong tab mới)</span>');
   });
-  it("insufficient_context: thông báo thiếu căn cứ, không có citation và không hiển thị như lỗi", () => {
-    const html = render({ ...base, answerStatus: "insufficient_context", content: "Chưa đủ căn cứ trong dữ liệu.", citations: [] });
-    expect(html).toContain('data-testid="notice-info"');
-    expect(html).toContain("Chưa đủ căn cứ trong dữ liệu.");
+  it("insufficient_context: hiện như tin nhắn chat bình thường, không khung thông báo, không citation", () => {
+    const ask = "Mình sẵn sàng tra cứu giúp bạn. Hãy cho mình biết thêm loại hình doanh nghiệp nhé.";
+    const html = render({ ...base, answerStatus: "insufficient_context", content: ask, citations: [] });
+    expect(html).toContain('data-testid="answer"');
+    expect(html).toContain(ask);
     expect(count(html, "citation")).toBe(0);
+    expect(html).not.toContain('data-testid="notice-info"');
     expect(html).not.toContain('data-testid="notice-error"');
     expect(html).not.toContain('role="alert"');
-  });
-  it("insufficient_context: tiêu đề trung tính, không gắn gợi ý cố định đè lên lý do do AI Service viết", () => {
-    const outOfScope = "Câu hỏi thuộc lĩnh vực lao động, nằm ngoài phạm vi pháp luật doanh nghiệp.";
-    const html = render({ ...base, answerStatus: "insufficient_context", content: outOfScope, citations: [] });
-    expect(html).toContain("Cần thêm thông tin hoặc ngoài phạm vi");
-    expect(html).toContain(outOfScope);
     expect(html).not.toContain("Chưa đủ căn cứ để trả lời");
-    expect(html).not.toContain("loại hình doanh nghiệp");
   });
   it("lỗi retryable ở lượt cuối mới có nút Thử lại; lỗi không retryable thì không", () => {
     const failed = (retryable: boolean): UiMessage => ({ ...base, state: "failed", content: null, answerStatus: null, citations: [],

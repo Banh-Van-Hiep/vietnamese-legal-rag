@@ -24,7 +24,8 @@ from team2_rag.types import RAGResponse
 logger = logging.getLogger("team2_rag.answer")
 logger.addHandler(logging.NullHandler())
 
-NO_CONTEXT_ANSWER = "Tài liệu được truy xuất chưa đủ căn cứ để trả lời."
+NO_CONTEXT_ANSWER = ("Mình chưa tìm thấy quy định liên quan trong các văn bản đang có. Hãy cho mình biết thêm về "
+                     "tình huống của bạn, ví dụ loại hình doanh nghiệp và việc định làm, để mình tra cứu lại nhé.")
 MAX_QUESTION_CHARS = 4000  # câu hỏi gửi retrieval (docs/team1_data/retrieval-design.md)
 
 

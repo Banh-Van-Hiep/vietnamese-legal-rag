@@ -1,5 +1,5 @@
-// Một tin nhắn. Phân biệt rõ: câu trả lời có căn cứ, thiếu căn cứ (không phải lỗi) và lỗi hệ thống.
-// Thiếu căn cứ gồm cả câu cần hỏi lại lẫn câu ngoài phạm vi: lý do nằm trong `content` do AI Service viết.
+// Một tin nhắn. Lỗi hệ thống hiện thành thông báo; câu trả lời và lời hỏi lại (insufficient_context) đều hiện như
+// tin nhắn chat bình thường, vì lời nhắn do AI Service viết đã tự nói cần thêm thông tin gì.
 import { useState } from "react";
 import type { Citation, UiMessage } from "../../types";
 import { answerWithSources } from "../../utils/legalCitation";
@@ -57,16 +57,7 @@ export default function MessageBubble({ message, isLast, activeCitationId = null
             <p>{message.failure.message}</p>
           </Notice>
         )}
-        {message.state === "completed" && message.answerStatus === "insufficient_context" && (
-          <Notice
-            variant="info"
-            testId="notice-info"
-            title="Cần thêm thông tin hoặc ngoài phạm vi"
-          >
-            <p>{message.content}</p>
-          </Notice>
-        )}
-        {message.state === "completed" && message.answerStatus !== "insufficient_context" && (
+        {message.state === "completed" && (
           <>
             <AnswerContent
               content={message.content ?? ""}

@@ -185,7 +185,7 @@ try {
     else results.push({ id: 'G4_REPLAY', status: 'SKIP', reason: 'No completed P0 request available to replay' });
     await run('G4_INSUFFICIENT', async () => {
       await route('/'); await until("!!document.querySelector('textarea')"); await ask(questions.insufficient_context);
-      await until("!!document.querySelector('[data-testid=notice-info],[data-testid=notice-error]')", 65000);
+      await until("!!document.querySelector('[data-testid=msg-assistant] [data-testid=answer],[data-testid=notice-error]')", 65000);
       assert.equal(await evaluate("document.querySelector('[data-testid=notice-error]')?.innerText ?? null"), null);
       assert.equal(await evaluate("document.querySelectorAll('[data-testid=cite-ref]').length"), 0);
       const id = await evaluate("location.pathname.match(/\\/c\\/(\\d+)/)?.[1]");
