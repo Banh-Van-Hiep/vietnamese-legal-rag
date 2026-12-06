@@ -38,7 +38,7 @@ Câu dự phòng nếu một câu trả lời quá lâu hoặc lỗi: `test_001`
 ## 3. Lời dẫn gợi ý
 
 - Mở đầu: "Hệ thống trả lời câu hỏi Luật Doanh nghiệp, mỗi nhận định phải có trích dẫn tới đúng Điều/Khoản trong
-  corpus 8 văn bản (2.576 đoạn). Không đủ căn cứ thì từ chối, không đoán."
+  corpus 1.008 văn bản (62.958 đoạn: 8 văn bản chính và 1.000 văn bản mở rộng). Không đủ căn cứ thì từ chối, không đoán."
 - Khi mở Viewer: "Trích dẫn trỏ tới nguyên văn trong Article Store, không phải văn bản do mô hình viết lại."
 - Khi nói về chất lượng: dùng số liệu G5 kèm giới hạn trong [Final Project Report](final-project-report.md#7-đánh-giá-g5-vlra-81),
   không nói "chính xác 100%".

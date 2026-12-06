@@ -1,0 +1,151 @@
+{
+ "run_id": "combined-corpus-priors-dev",
+ "started_at": "2026-12-06T11:48:28+00:00",
+ "head": "738d73f3cfd693bfa23fbec670a012437daaa04c",
+ "inputs": {
+  "dev_set": {
+   "path": "team1_data/golden/golden_phase1.json",
+   "sha256": "b308cb5eea208a444631d948396ccdfcee131b7beca3a49242d4455895d754d9",
+   "cases": 110,
+   "answered": 110,
+   "gold_ids": 190
+  },
+  "corpus": {
+   "path": "data/corpus/processed/chunks.jsonl.gz",
+   "sha256": "43246043bce49eecb5d12313e607c81d7b9de795d6da9c10ba32d4b5b0f63c28",
+   "chunks": 62958,
+   "indexed": 62958,
+   "merged_equivalent_units": 1337
+  },
+  "gold_by_document": {
+   "luat-59-2020-qh14-v1": 52,
+   "luat-76-2025-qh15-v1": 4,
+   "nd-122-2021-nd-cp-v1": 8,
+   "nd-168-2025-nd-cp-v1": 33,
+   "nd-288-2026-nd-cp-v1": 10,
+   "tt-68-2025-tt-btc-v1": 7,
+   "vbhn-67-vbhn-vpqh-v1": 69,
+   "vbhn-7566-vbhn-bkhdt-v1": 7
+  }
+ },
+ "environment": {
+  "python": "3.12.3",
+  "platform": "Linux-6.18.44-fc-v1252-x86_64-with-glibc2.39",
+  "packages": {
+   "bm25s": "0.3.17",
+   "underthesea": "9.5.0",
+   "numpy": "2.5.5",
+   "qdrant-client": "1.20.0",
+   "jsonschema": "4.26.0",
+   "torch": "2.12.1",
+   "sentence-transformers": "5.7.0"
+  }
+ },
+ "top_k": 20,
+ "configs": [
+  "bm25_k1.2_b0.75_priors",
+  "hybrid_k60_aiteamvn_w0.5-1_priors"
+ ],
+ "finished_at": "2026-12-06T11:54:46+00:00",
+ "summary": [
+  {
+   "name": "bm25_k1.2_b0.75_priors",
+   "metrics": {
+    "recall_at_5": 0.8529,
+    "recall_at_10": 0.9099,
+    "recall_at_20": 0.9201,
+    "mrr_at_20": 0.8266,
+    "hit_at_5": 0.9273,
+    "article_recall_at_5": 0.8939
+   },
+   "metrics_strict_chunk_id": {
+    "recall_at_5": 0.7926,
+    "recall_at_10": 0.8826,
+    "recall_at_20": 0.9201,
+    "mrr_at_20": 0.5718
+   },
+   "metrics_by_group": {
+    "draft_needs_legal_review": {
+     "cases": 70,
+     "recall_at_5": 0.9429,
+     "recall_at_10": 0.9857,
+     "recall_at_20": 0.9857,
+     "mrr_at_20": 0.8299,
+     "hit_at_5": 0.9429,
+     "article_recall_at_5": 0.9429
+    },
+    "team2_reviewed": {
+     "cases": 40,
+     "recall_at_5": 0.6955,
+     "recall_at_10": 0.7773,
+     "recall_at_20": 0.8052,
+     "mrr_at_20": 0.8208,
+     "hit_at_5": 0.9,
+     "article_recall_at_5": 0.8083
+    }
+   },
+   "latency_ms": {
+    "p50": 1.72,
+    "p95": 2.59
+   },
+   "setup_ms": {
+    "bm25_build_ms": 253683.3
+   },
+   "counts": {
+    "cases": 110,
+    "scored": 110,
+    "corpus_chunks": 62958
+   }
+  },
+  {
+   "name": "hybrid_k60_aiteamvn_w0.5-1_priors",
+   "metrics": {
+    "recall_at_5": 0.9155,
+    "recall_at_10": 0.9472,
+    "recall_at_20": 0.9706,
+    "mrr_at_20": 0.9202,
+    "hit_at_5": 0.9727,
+    "article_recall_at_5": 0.9591
+   },
+   "metrics_strict_chunk_id": {
+    "recall_at_5": 0.8984,
+    "recall_at_10": 0.9447,
+    "recall_at_20": 0.9616,
+    "mrr_at_20": 0.6654
+   },
+   "metrics_by_group": {
+    "draft_needs_legal_review": {
+     "cases": 70,
+     "recall_at_5": 0.9857,
+     "recall_at_10": 0.9857,
+     "recall_at_20": 1.0,
+     "mrr_at_20": 0.9275,
+     "hit_at_5": 0.9857,
+     "article_recall_at_5": 1.0
+    },
+    "team2_reviewed": {
+     "cases": 40,
+     "recall_at_5": 0.7926,
+     "recall_at_10": 0.8799,
+     "recall_at_20": 0.9193,
+     "mrr_at_20": 0.9075,
+     "hit_at_5": 0.95,
+     "article_recall_at_5": 0.8875
+    }
+   },
+   "latency_ms": {
+    "p50": 872.56,
+    "p95": 1349.35
+   },
+   "setup_ms": {
+    "bm25_build_ms": 253683.3,
+    "dense_build_ms": 14008.3
+   },
+   "counts": {
+    "cases": 110,
+    "scored": 110,
+    "corpus_chunks": 62958
+   }
+  }
+ ]
+}

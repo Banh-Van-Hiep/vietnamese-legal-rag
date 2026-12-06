@@ -24,15 +24,23 @@ def rrf_fuse(
     top_k: int = 20,
 ) -> list[dict]:
     """Gộp các danh sách kết quả đã xếp hạng bằng Reciprocal Rank Fusion."""
-    if isinstance(k, bool) or not isinstance(k, int) or k < 1:
-        raise ValueError("k must be a positive integer")
-
     if (
         isinstance(top_k, bool)
         or not isinstance(top_k, int)
         or not 1 <= top_k <= MAX_TOP_K
     ):
         raise ValueError(f"top_k must be an integer from 1 to {MAX_TOP_K}")
+    return rrf_rank(ranked_lists, k=k, weights=weights)[:top_k]
+
+
+def rrf_rank(
+    ranked_lists: Sequence[Sequence[dict]],
+    k: int = 60,
+    weights: Sequence[float] | None = None,
+) -> list[dict]:
+    """Như rrf_fuse nhưng trả toàn bộ ứng viên đã gộp (để xếp lại bằng priors trước khi cắt top_k)."""
+    if isinstance(k, bool) or not isinstance(k, int) or k < 1:
+        raise ValueError("k must be a positive integer")
 
     if weights is None:
         weights = [1.0] * len(ranked_lists)
@@ -78,7 +86,7 @@ def rrf_fuse(
     )
 
     fused = []
-    for rank, chunk_id in enumerate(ordered_ids[:top_k], start=1):
+    for rank, chunk_id in enumerate(ordered_ids, start=1):
         row = dict(chunks[chunk_id])
         row["score"] = scores[chunk_id]
         row["rank"] = rank
@@ -97,6 +105,7 @@ class HybridRetriever:
         rrf_k: int = 60,
         weights: Sequence[float] = DEFAULT_WEIGHTS,
         timeout: float = RETRIEVAL_TIMEOUT,
+        priors=None,
     ):
         if isinstance(rrf_k, bool) or not isinstance(rrf_k, int) or rrf_k < 1:
             raise ValueError("rrf_k must be a positive integer")
@@ -114,6 +123,8 @@ class HybridRetriever:
         self.rrf_k = rrf_k
         self.weights = tuple(weights)
         self.timeout = timeout
+        # team1_data.retrieval.priors.RetrievalPriors: xếp lại ứng viên sau RRF, trước khi cắt top_k.
+        self.priors = priors
 
     
     def retrieve(self, question: str, top_k: int = 20) -> dict:
@@ -155,12 +166,16 @@ class HybridRetriever:
         finally:
             executor.shutdown(wait=False, cancel_futures=True)
 
-        results = rrf_fuse(
-            [bm25_results, dense_results],
-            k=self.rrf_k,
-            weights=self.weights,
-            top_k=top_k,
-        )
+        if self.priors is None:
+            results = rrf_fuse(
+                [bm25_results, dense_results],
+                k=self.rrf_k,
+                weights=self.weights,
+                top_k=top_k,
+            )
+        else:
+            ranked = rrf_rank([bm25_results, dense_results], k=self.rrf_k, weights=self.weights)
+            results = self.priors.rescore(question, ranked)[:top_k]
 
         return {"question": question, "results": results}
 

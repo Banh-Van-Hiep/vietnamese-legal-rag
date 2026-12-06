@@ -83,3 +83,36 @@ thuộc NĐ 288/2026/NĐ-CP. Ba câu refusal không tính Recall@5.
 
 - [Kết quả BM25](../../../evaluation/retrieval/runs/vlra82/demo_bm25_2026-12-04-01.json)
 - [Kết quả Hybrid](../../../evaluation/retrieval/runs/vlra82/demo_hybrid_2026-12-04-01.json)
+
+---
+
+## 7. Đưa corpus mở rộng vào hệ thống (06/12/2026)
+
+Yêu cầu của chủ repo: 1.000 văn bản mở rộng phải được dùng ở mọi chế độ chạy, không còn chỗ nào ghi "chưa dùng". Nhánh `feature/team1-data/use-expanded-corpus` trên fork.
+
+| Việc | Kết quả |
+| :--- | :--- |
+| Corpus gộp | `scripts/build_combined_corpus.py --write` → `data/corpus/processed/`: 1.008 văn bản, 62.958 chunk, Article Store 18.669 Điều (Điều mở rộng dựng lại từ interim bằng cùng Parser). `--check` và `tests/test_combined_corpus.py` kiểm khớp nguồn, mọi chunk mở đúng Điều. |
+| Lỗi dữ liệu phát hiện khi gộp | 6 chunk mở rộng còn `effective_date` cũ của `tt-31-2004-tt-btc-v1` (registry đã sửa 17/11, file nén chưa sinh lại) → ghi lại. 4 Điều trùng số do phụ lục/mẫu đánh số lại (`tt-23-2024-tt-btc-v1` Điều 1–3, `tt-17-2020-tt-nhnn-v1` Điều 3) → gộp vào một Điều, có dòng phân cách. |
+| Mặc định chạy thật | `RAG_CHUNKS`, `team2_rag/articles.py`, `team2_rag/Dockerfile`, `docker-compose.yml` (start_period 600 s vì BM25 dựng trong RAM khoảng 4 phút), `configs/team2-api.env.example`, đánh giá, `index_snapshot_manifest.py`, `team3_fullstack/tools/local_rag.py`. |
+| Encode Dense | `dense-encode` theo shard, chạy tiếp được; dùng lại 2.576 vector của `2026-12-04-01` (kiểm 32 mẫu, cosine 1,000000); 60.382 chunk mở rộng encode bfloat16 (nhanh hơn float32 khoảng 3,4 lần, cosine với float32 thấp nhất 0,99993 trên mẫu 96 chunk). Lần đầu bị hết RAM ở shard 85/123 với batch 32; chạy tiếp với `--batch-size 8` (RSS đỉnh 6,8 GB). |
+| Snapshot `2026-12-06-01` | 11 file, 1.092.553.630 byte; manifest `team1_data/retrieval/index_snapshots/2026-12-06-01.json`, `check` khớp. Bản nén 624 MB, sha256 `7abdb7bab3e20756751628513022f4b284db3684e3041844928bf7800fb0b814`; giải nén vào thư mục sạch, 11/11 file khớp. Đã phát hành ở GitHub Release tag `index-2026-12-06-01` của fork (https://github.com/velvetforest/vietnamese-legal-rag/releases/download/index-2026-12-06-01/index-snapshot-2026-12-06-01.tar.gz); tải lại từ Release vào clone sạch: sha256 khớp, `manifest check` và `build_combined_corpus.py --check` đạt. |
+| Đánh giá | Bảng ở `docs/team1_data/README.md` mục 5. Test Set: Hybrid R@5 1,000 → 0,992, MRR@20 0,957 → 0,957; BM25 R@5 0,960 → 0,911. Edge cases (17 câu có gold, gồm 4 câu cần corpus mở rộng): Hybrid R@5 0,765; riêng 4 câu mở rộng 0,25. Hybrid p95 254 ms → 858 ms. |
+
+Giới hạn: gold của Dev/Test chỉ nằm ở 8 văn bản chính, nên các số trên đo phần nhiễu do corpus mở rộng thêm vào, chưa đo được lợi ích; `source_url` của 1.000 văn bản mở rộng dựng theo mẫu, chưa mở kiểm được.
+
+## 8. Lỗi edge case corpus mở rộng và ưu tiên khi xếp hạng (06/12/2026)
+
+Triệu chứng: sau khi gộp corpus, 4 edge case hỏi về văn bản mở rộng chỉ đạt Hybrid R@5 0,25. Từng nguyên nhân và cách sửa (`team1_data/retrieval/priors.py`):
+
+- **Dense không "đọc" số hiệu văn bản.** `edge_019` hỏi đích danh "Nghị định 64/2026/NĐ-CP": BM25 xếp Điều 1 của văn bản đó hạng 1, Dense hạng 96, nên sau RRF bị đẩy xuống. Sửa: nhận diện số hiệu trong câu hỏi, chunk của văn bản đó nhân điểm ×2.
+- **Đúng văn bản nhưng sai Điều.** `edge_021` hỏi "Điều 1 Thông tư 15/2026/TT-BQP": top 5 toàn chunk của Thông tư đó nhưng là Điều 7, 3, 4; Điều 1 đứng hạng 8 BM25. Sửa: câu hỏi nêu "Điều Y" kèm số hiệu thì chunk đúng Điều nhân thêm ×2.
+- **Sai Khoản.** `edge_014`, `edge_015` hỏi "khoản 1/khoản 4 Điều 217 Luật 59/2020/QH14": chỉ ưu tiên Điều thì Khoản 2 vẫn đứng trước. Sửa: thêm ×2 khi đúng Khoản; mọi "khoản X Điều Y" trong câu được ghép với mọi số hiệu được nêu (kể cả khi số hiệu đứng trước chữ "Điều").
+- **Một nhánh không thấy thì RRF dìm.** `edge_024`: Điều 1 TT 27/2024/TT-NHNN hạng 2 bên BM25 nhưng không có trong top 100 Dense, thua các chunk cả hai nhánh cùng chấm. Quy tắc số hiệu ×2 kéo lên sát top 5 nhưng câu này vẫn chỉ đạt 0,5 (Điều 1 đứng hạng 6); không tăng thêm hệ số chỉ để sửa một câu.
+- **Nhiễu từ 1.000 văn bản mở rộng.** Văn bản lao động, kế toán, hợp tác xã chen vào top 5 câu hỏi về doanh nghiệp (`test_012`, `test_054`, `test_059`). Sửa: chunk văn bản mở rộng nhân ×0,8.
+- **Số hiệu viết lệch trong nguồn.** Có khoảng trắng ("158/2013/ TT-BTC") và chữ Kirin giống Latin ("152/2025/TT-BTС"). Sửa: chuẩn hóa NFC, chữ hoa, bỏ khoảng trắng, đổi chữ Kirin trước khi so khớp.
+
+Kết quả chính thức: bảng ở `docs/team1_data/README.md` mục 5. Test Set Hybrid R@5 0,992 → 1,000; Dev Set 0,906 → 0,915 (MRR 0,900 → 0,920); edge cases Hybrid 0,765 → 0,971 (4 câu mở rộng 0,25 → 0,875).
+
+Giới hạn: hệ số chọn trên Dev Set (110 câu, gold đều ở corpus chính); chỉ 4 edge case đo phía mở rộng và chính các câu này đã dùng để tìm ra lỗi, nên 0,875 chưa phải bằng chứng tổng quát. Cần bộ đề có gold ở corpus mở rộng (đã soát pháp lý) để đo lại.
+

@@ -172,7 +172,7 @@ def main(argv=None):
     parser.add_argument("--method", required=True, choices=("bm25", "dense", "hybrid_rrf"))
     parser.add_argument("--golden", type=Path, required=True)
     parser.add_argument("--groups", type=Path)
-    parser.add_argument("--chunks", type=Path, default=ROOT / "data/doanh-nghiep/processed/chunks.jsonl")
+    parser.add_argument("--chunks", type=Path, default=ROOT / "data/corpus/processed/chunks.jsonl.gz")
     parser.add_argument("--index", type=Path)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--factory", help="owner adapter module:function(args) -> retriever")
@@ -191,7 +191,8 @@ def main(argv=None):
         if args.groups:
             report["sources"].append(fingerprint(args.groups))
         cases = json.loads(args.golden.read_text(encoding="utf-8"))
-        chunks = [json.loads(line) for line in args.chunks.read_text(encoding="utf-8").splitlines() if line.strip()]
+        from team1_data.retrieval.common import load_chunks
+        chunks = load_chunks(args.chunks)
         corpus = {chunk["chunk_id"]: chunk for chunk in chunks}
         if len(corpus) != len(chunks):
             raise ValueError("corpus contains duplicate IDs")

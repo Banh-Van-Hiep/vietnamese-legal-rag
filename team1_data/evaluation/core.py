@@ -32,7 +32,8 @@ from scripts.eval_retrieval import environment, percentile, validate_cases, vali
 from team1_data.retrieval.common import DEFAULT_LEGAL_STATUS, load_chunks, search_text  # noqa: E402
 
 DEV_SET = ROOT / "team1_data/golden/golden_phase1.json"
-CHUNKS = ROOT / "data/doanh-nghiep/processed/chunks.jsonl"
+# Corpus chạy thật: 8 văn bản chính + 1.000 văn bản mở rộng (scripts/build_combined_corpus.py).
+CHUNKS = ROOT / "data/corpus/processed/chunks.jsonl.gz"
 TOP_K = 20
 KS = (5, 10, 20)
 
@@ -205,7 +206,8 @@ def make_embedder(spec: Mapping):
         from team1_data.retrieval.embedding import SentenceTransformerEmbedder
         return SentenceTransformerEmbedder(spec["name"], revision=spec.get("revision"),
                                            query_prefix=spec.get("query_prefix", ""),
-                                           passage_prefix=spec.get("passage_prefix", ""))
+                                           passage_prefix=spec.get("passage_prefix", ""),
+                                           passage_precision=spec.get("passage_precision", "float32"))
     raise ValueError(f"unknown embedder type {kind}")
 
 
@@ -243,19 +245,48 @@ def build_retriever(cfg: Mapping, chunks: list[dict], cache: _Cache, client):
     def dense():
         key = f"dense|{ckey}|{json.dumps(emb_cfg, sort_keys=True)}"
         version = hashlib.sha1(key.encode()).hexdigest()[:12]
-        r, ms = cache.get(key, lambda: DenseRetriever(chunks, make_embedder(emb_cfg), client=client,
-                                                      index_version=version))
+        def build():
+            embedder = make_embedder(emb_cfg)
+            embeddings = None
+            if cfg.get("embedding_cache"):
+                # Embedding đã encode sẵn bằng `dense-encode` (corpus gộp ~63.000 chunk mất nhiều giờ trên CPU).
+                if ch.get("size") is not None:
+                    raise ValueError("embedding_cache only works without rechunking")
+                from team1_data.retrieval.embedding_cache import encode_cached
+
+                embeddings = encode_cached(chunks, embedder, ROOT / cfg["embedding_cache"], deadline=0.0)
+                if embeddings is None:
+                    raise ValueError(f"embedding cache {cfg['embedding_cache']} is incomplete")
+            return DenseRetriever(chunks, embedder, client=client, index_version=version, embeddings=embeddings)
+
+        r, ms = cache.get(key, build)
         setup["dense_build_ms"] = ms
         return r
 
+    priors = None
+    if cfg.get("priors"):
+        # True = cấu hình retrieval_v2.json; object = ghi đè hệ số (xem team1_data/retrieval/priors.py).
+        from team1_data.retrieval.priors import CONFIG, RetrievalPriors
+        pcfg = json.loads(CONFIG.read_text(encoding="utf-8"))["priors"]
+        if isinstance(cfg["priors"], Mapping):
+            pcfg = {**pcfg, **cfg["priors"]}
+        priors = RetrievalPriors.from_chunks(chunks, pcfg)
+
     method = cfg["method"]
     if method == "bm25":
-        return bm25(), setup
+        r = bm25()
+        if priors is None:
+            return r, setup
+        import copy
+        r = copy.copy(r)  # không đổi bản cache dùng chung giữa các cấu hình
+        r.priors = priors
+        return r, setup
     if method == "dense":
         return dense(), setup
     if method == "hybrid_rrf":
         w = cfg.get("weights", [1.0, 1.0])
-        return HybridRetriever(bm25(), dense(), rrf_k=cfg.get("rrf_k", 60), weights=w, timeout=30), setup
+        return HybridRetriever(bm25(), dense(), rrf_k=cfg.get("rrf_k", 60), weights=w, timeout=30,
+                               priors=priors), setup
     raise ValueError(f"unknown method {method}")
 
 

@@ -1,0 +1,69 @@
+{
+ "index_version": "2026-12-06-01",
+ "corpus": {
+  "path": "data/corpus/processed/chunks.jsonl.gz",
+  "sha256": "43246043bce49eecb5d12313e607c81d7b9de795d6da9c10ba32d4b5b0f63c28"
+ },
+ "chunk_count": 62958,
+ "chunk_ids_sha256": "6bebb63d9dfcc95cf2ec0aaf0d6a6803c594b7b1bc50552a826ae32c18c98428",
+ "embedding_model": "AITeamVN/Vietnamese_Embedding",
+ "embedding_revision": "dea33aa1ab339f38d66ae0a40e6c40e0a9249568",
+ "collection": "legal_chunks_2026-12-06-01",
+ "env": {
+  "RAG_BM25_INDEX": "data/index/bm25/2026-12-06-01",
+  "RAG_DENSE_INDEX": "data/index/dense/2026-12-06-01",
+  "RAG_QDRANT_PATH": "data/qdrant_storage/2026-12-06-01",
+  "RAG_CHUNKS": "data/corpus/processed/chunks.jsonl.gz"
+ },
+ "build": [
+  "python -m team1_data.retrieval build --chunks data/corpus/processed/chunks.jsonl.gz --out data/index/bm25/2026-12-06-01",
+  "python -m team1_data.retrieval dense-encode --chunks data/corpus/processed/chunks.jsonl.gz --cache data/index/cache/2026-12-06-01 --revision dea33aa1ab339f38d66ae0a40e6c40e0a9249568 (chạy lại đến khi in [OK] cache complete)",
+  "python -m team1_data.retrieval dense-build --chunks data/corpus/processed/chunks.jsonl.gz --cache data/index/cache/2026-12-06-01 --out data/index/dense/2026-12-06-01 --qdrant-path data/qdrant_storage/2026-12-06-01 --revision dea33aa1ab339f38d66ae0a40e6c40e0a9249568"
+ ],
+ "files": {
+  "data/index/bm25/2026-12-06-01/data.csc.index.npy": {
+   "bytes": 13938916,
+   "sha256": "948fb4ac3f8124efc3a48ff6947fbda9bc433268e17f4be3198103bac30bb925"
+  },
+  "data/index/bm25/2026-12-06-01/index_manifest.json": {
+   "bytes": 2624995,
+   "sha256": "d90d64b39541fd0b65136f6f440ac19e6e6f2e2a777c10de4181215dcc7fa1f7"
+  },
+  "data/index/bm25/2026-12-06-01/indices.csc.index.npy": {
+   "bytes": 13938916,
+   "sha256": "db573be08b57f97d672954544a320b6ed8a038ddddca160918272d6322200214"
+  },
+  "data/index/bm25/2026-12-06-01/indptr.csc.index.npy": {
+   "bytes": 180312,
+   "sha256": "7657fef3a9226f431bd4c43cadf756c23246162c504ce803cf7708d7bc77f14e"
+  },
+  "data/index/bm25/2026-12-06-01/params.index.json": {
+   "bytes": 224,
+   "sha256": "184464b95d547235e01555031654f2efe57c21eb3d88a9101f40b20f3dce6341"
+  },
+  "data/index/bm25/2026-12-06-01/vocab.index.json": {
+   "bytes": 419912,
+   "sha256": "591d503c86c870a09bc647244231bb22b9beb6874d2f1113d889065a55065452"
+  },
+  "data/index/dense/2026-12-06-01/chunk_ids.json": {
+   "bytes": 2498716,
+   "sha256": "17b7bc02d1975e799cf2fa962c4275de2de91b188ae1596d420d55b039fd3cea"
+  },
+  "data/index/dense/2026-12-06-01/embeddings.npy": {
+   "bytes": 257876096,
+   "sha256": "1f4a0d9155988a9d13ba355a993ebf42cc479da40e9168733242f423b5da9cf2"
+  },
+  "data/index/dense/2026-12-06-01/index_manifest.json": {
+   "bytes": 2625224,
+   "sha256": "0c2128a731505dd8da4adde2c03919e7332a1341f9bae8e5930ccba9dab03606"
+  },
+  "data/qdrant_storage/2026-12-06-01/collection/legal_chunks_2026-12-06-01/storage.sqlite": {
+   "bytes": 798449664,
+   "sha256": "6c6f2d5a2fdb97391d42f5896c68e573824475fa60dd6ddb951e88839a0cfe7b"
+  },
+  "data/qdrant_storage/2026-12-06-01/meta.json": {
+   "bytes": 655,
+   "sha256": "010e2b85cab2c0322c279745d2a15dba5f38064bbbd05a41808f4a92ac6ca473"
+  }
+ }
+}

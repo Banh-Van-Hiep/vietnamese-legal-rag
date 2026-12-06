@@ -132,7 +132,7 @@ Harness verification: 4/4 cổng PASSED.
 **Nội dung chính:**
 
 - Corpus chính gồm 8 văn bản pháp luật với 2.576 chunk cấp Khoản.
-- Corpus mở rộng gồm 1.000 văn bản, chưa được đưa vào index chính.
+- Corpus mở rộng gồm 1.000 văn bản; tại thời điểm tuần 12 chưa vào index. **Cập nhật 06/12:** đã vào corpus chạy thật và snapshot `2026-12-06-01` (xem `week13/tasks.md` mục 7).
 - Quy trình thu thập, làm sạch, chuẩn hóa văn bản, chunking và metadata.
 - Article Store hỗ trợ truy xuất toàn văn Điều luật.
 - BM25 sử dụng Underthesea để tách từ tiếng Việt.
@@ -171,7 +171,7 @@ Nguồn số liệu: `evaluation/retrieval/runs/vlra77/`.
 - Recall@5 = 1.000 là kết quả Hybrid sau khi chuẩn hóa và gộp các đơn vị pháp lý tương đương, không phải kết quả BM25-only.
 - Kết quả Retrieval không đại diện cho độ chính xác của câu trả lời cuối cùng do LLM sinh ra.
 - Độ trễ Retrieval không phải độ trễ end-to-end của toàn hệ thống.
-- Corpus mở rộng chưa được đưa vào thực nghiệm.
+- Corpus mở rộng chưa có trong thực nghiệm tuần 12. **Cập nhật 06/12:** đã đo lại trên corpus gộp (xem `week13/tasks.md` mục 7).
 
 Không tạo file báo cáo hoặc slide riêng trong repo Team 1. Nội dung được chuẩn bị để gửi Team 3 tổng hợp.
 

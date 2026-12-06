@@ -2,12 +2,14 @@
 
 from __future__ import annotations
 
+import gzip
 import hashlib
 import json
 from collections.abc import Iterable, Mapping
 from pathlib import Path
 
-DEFAULT_CHUNKS = Path("data/doanh-nghiep/processed/chunks.jsonl")
+# Corpus chạy thật: 8 văn bản chính + 1.000 văn bản mở rộng (scripts/build_combined_corpus.py).
+DEFAULT_CHUNKS = Path("data/corpus/processed/chunks.jsonl.gz")
 DEFAULT_LEGAL_STATUS = ("con_hieu_luc", "het_hieu_luc_mot_phan")
 MAX_QUESTION_CHARS = 4000
 MAX_TOP_K = 50
@@ -25,8 +27,14 @@ def search_text(chunk: Mapping) -> str:
     return chunk["context_header"] + "\n" + chunk["content"]
 
 
+def open_text(path: str | Path):
+    """Mở file text UTF-8; đuôi .gz thì giải nén (corpus gộp chỉ commit bản nén)."""
+    path = Path(path)
+    return gzip.open(path, "rt", encoding="utf-8") if path.suffix == ".gz" else path.open(encoding="utf-8")
+
+
 def load_chunks(path: str | Path) -> list[dict]:
-    with Path(path).open(encoding="utf-8") as f:
+    with open_text(path) as f:
         return [json.loads(line) for line in f if line.strip()]
 
 

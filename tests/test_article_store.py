@@ -11,6 +11,7 @@ from team2_rag.articles import ARTICLES_PATH, _load_article_cache, get_article
 ROOT = Path(__file__).resolve().parents[1]
 ARTICLES = ROOT / "data/doanh-nghiep/processed/articles.jsonl"
 CHUNKS = ROOT / "data/doanh-nghiep/processed/chunks.jsonl"
+COMBINED_ARTICLES = ROOT / "data/corpus/processed/articles.jsonl.gz"
 MARK = re.compile(r"\s*\[(\d{1,2})\]")
 FIELDS = {"document_id", "document_title", "article_id", "article", "content", "source_url"}
 
@@ -22,7 +23,11 @@ class ArticleStoreTest(unittest.TestCase):
         cls.chunks = [json.loads(line) for line in CHUNKS.read_text(encoding="utf-8").splitlines()]
 
     def test_viewer_reads_team1_article_store(self):
-        self.assertEqual(ARTICLES_PATH.resolve(), ARTICLES.resolve())
+        # Viewer đọc Article Store gộp; phần corpus chính trong đó giống hệt articles.jsonl của Team 1.
+        self.assertEqual(ARTICLES_PATH.resolve(), COMBINED_ARTICLES.resolve())
+        cache = _load_article_cache()
+        for a in self.articles:
+            self.assertEqual(cache[a["document_id"]][a["article_id"]], a)
         keys = [(a["document_id"], a["article_id"]) for a in self.articles]
         self.assertEqual(len(keys), len(set(keys)))
         self.assertTrue(all(set(a) == FIELDS for a in self.articles))

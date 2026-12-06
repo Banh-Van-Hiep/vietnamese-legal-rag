@@ -55,17 +55,32 @@ class _NoClient:
         pass
 
 
+def _priors(env, chunks):
+    """Ưu tiên của Team 1 (retrieval_v2.json "priors"): corpus chính hơn mở rộng, văn bản/Điều được nêu trong câu hỏi.
+
+    RAG_RETRIEVAL_PRIORS=false tắt để so sánh; mặc định theo cấu hình Team 1.
+    """
+    import json as _json
+    from team1_data.retrieval.priors import CONFIG, RetrievalPriors
+    default = "true" if _json.loads(CONFIG.read_text(encoding="utf-8")).get("priors", {}).get("enabled") else "false"
+    if not _flag(env, "RAG_RETRIEVAL_PRIORS", default):
+        return None
+    return RetrievalPriors.from_chunks(chunks)
+
+
 def _build_bm25_only(env) -> Runtime:
     """Bản nhẹ cho máy không có Qdrant/model BGE: BM25 + LLM thật, không rerank. Truy xuất kém Hybrid, chỉ để chạy thử."""
     from team1_data.retrieval import BM25Retriever
     settings = load_settings(env=env)
     llm = create_llm_service(settings)
     budget = token_budget_from_settings(settings) if settings.context_window_tokens else None
-    bm25 = BM25Retriever.from_jsonl(env.get("RAG_CHUNKS", "data/doanh-nghiep/processed/chunks.jsonl"))
+    bm25 = BM25Retriever.from_jsonl(env.get("RAG_CHUNKS", "data/corpus/processed/chunks.jsonl.gz"))
+    bm25.priors = _priors(env, bm25.chunks)
     verifier = _verifier(env, llm)
     pipeline = RAGPipeline(bm25, llm, top_k=int(env.get("RAG_TOP_K", "10")), settings=settings, token_budget=budget,
                            strict_rerank=False, rerank_enabled=False, verifier=verifier)
-    log.info("rag_config retriever=bm25_only rerank=False top_k=%d verify_claims=%s", pipeline.top_k, verifier is not None)
+    log.info("rag_config retriever=bm25_only rerank=False top_k=%d verify_claims=%s priors=%s", pipeline.top_k,
+             verifier is not None, bm25.priors is not None)
     return Runtime(pipeline, _NoClient())
 
 
@@ -101,13 +116,14 @@ def build_runtime(env=None) -> Runtime:
             query_prefix=dense.get("query_prefix", ""), passage_prefix=dense.get("passage_prefix", ""),
             device="cpu",
         )
-        chunks = env.get("RAG_CHUNKS", "data/doanh-nghiep/processed/chunks.jsonl")
+        chunks = env.get("RAG_CHUNKS", "data/corpus/processed/chunks.jsonl.gz")
         sparse = BM25Retriever.load(bm_dir, chunks)
         vectors = DenseRetriever.connect(dense_dir, embedder, client=client)
         retrieval_timeout = float(env.get("RAG_RETRIEVAL_TIMEOUT", "10"))
         # Trọng số đặt tường minh (mặc định = retrieval_v2 của Team 1) để log và report ghi đúng giá trị đang chạy.
         weights = (float(env.get("RAG_BM25_WEIGHT", DEFAULT_WEIGHTS[0])), float(env.get("RAG_DENSE_WEIGHT", DEFAULT_WEIGHTS[1])))
-        hybrid = HybridRetriever(BM25SearchAdapter(sparse), vectors, weights=weights, timeout=retrieval_timeout)
+        hybrid = HybridRetriever(BM25SearchAdapter(sparse), vectors, weights=weights, timeout=retrieval_timeout,
+                                 priors=_priors(env, sparse.chunks))
         try:
             embedder.embed_query("Khởi động mô hình embedding")
         except Exception:

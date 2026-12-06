@@ -10,7 +10,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_CONFIG = ROOT / 'team1_data/retrieval/retrieval_v2.json'
-DEFAULT_CHUNKS = ROOT / 'data/doanh-nghiep/processed/chunks.jsonl'
+DEFAULT_CHUNKS = ROOT / 'data/corpus/processed/chunks.jsonl.gz'  # 8 văn bản chính + 1.000 văn bản mở rộng
 DEFAULT_CACHE = ROOT / '.local/team3/live-rag/huggingface'
 
 

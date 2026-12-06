@@ -22,7 +22,7 @@ class SnapshotManifestTest(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         self.root = Path(self.tmp.name)
         self.old_root, snap.ROOT = snap.ROOT, self.root
-        (self.root / "data/doanh-nghiep/processed").mkdir(parents=True)
+        (self.root / snap.CHUNKS).parent.mkdir(parents=True)
         (self.root / snap.CHUNKS).write_text('{"chunk_id": "a"}\n', encoding="utf-8")
         for kind in ("bm25", "dense"):
             d = self.root / "data/index" / kind / "v1"

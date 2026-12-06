@@ -1,6 +1,7 @@
 """Article Store reader and lookup for Document Viewer (contracts/v0.1/internal_article.schema.json)."""
 from __future__ import annotations
 
+import gzip
 import json
 import re
 from functools import lru_cache
@@ -10,7 +11,8 @@ from typing import Any
 _ID = re.compile(r"^[A-Za-z0-9_-]+$")
 
 ROOT = Path(__file__).resolve().parents[1]
-ARTICLES_PATH = ROOT / "data" / "doanh-nghiep" / "processed" / "articles.jsonl"
+# Article Store gộp: Điều của 8 văn bản chính + 1.000 văn bản mở rộng (scripts/build_combined_corpus.py).
+ARTICLES_PATH = ROOT / "data" / "corpus" / "processed" / "articles.jsonl.gz"
 
 MOCK_ARTICLE = {
     "document_id": "mock_v1",
@@ -44,7 +46,8 @@ def _load_article_cache() -> dict[str, dict[str, dict[str, Any]]]:
 
     cache: dict[str, dict[str, dict[str, Any]]] = {}
     try:
-        with open(ARTICLES_PATH, "r", encoding="utf-8") as f:
+        opener = gzip.open if ARTICLES_PATH.suffix == ".gz" else open
+        with opener(ARTICLES_PATH, "rt", encoding="utf-8") as f:
             for line in f:
                 line = line.strip()
                 if not line:
@@ -66,7 +69,7 @@ def _load_article_cache() -> dict[str, dict[str, dict[str, Any]]]:
                 }
     except ArticleLookupError:
         raise
-    except (OSError, UnicodeDecodeError, json.JSONDecodeError, ValueError) as exc:
+    except (OSError, EOFError, UnicodeDecodeError, json.JSONDecodeError, ValueError) as exc:
         raise ArticleLookupError(
             "RETRIEVAL_UNAVAILABLE",
             "Không thể đọc dữ liệu từ Article Store.",

@@ -31,7 +31,7 @@ chỉ đọc tại `/app/.env`. Không ghi key vào Dockerfile, tài liệu hay 
 | `LLM_PROVIDER` | Bắt buộc chọn, ví dụ `gemini` | Code mặc định `openai`; phải khớp key và model. |
 | `LLM_MODEL` | Bắt buộc, không có mặc định | Tên model được cấp cho project. |
 | `GEMINI_API_KEY` | Bắt buộc khi chọn `gemini` | Với provider khác dùng `OPENAI_API_KEY` / `QWEN_API_KEY`; Ollama không cần key. |
-| `RAG_CHUNKS` | `data/doanh-nghiep/processed/chunks.jsonl` | Chunks đã kiểm duyệt; BM25 dựng index trong RAM khi khởi động. |
+| `RAG_CHUNKS` | `data/corpus/processed/chunks.jsonl.gz` | Corpus gộp 62.958 chunk (8 văn bản chính + 1.000 văn bản mở rộng); BM25 dựng index trong RAM khi khởi động (khoảng 4 phút trên CPU 4 nhân). |
 | `LLM_TIMEOUT_SECONDS` | Tùy chọn, `30.0` | Hạn gọi provider; deadline API vẫn tối đa 45 giây. |
 | `LLM_RATE_LIMIT_RPM` | Tùy chọn, `12` | Giới hạn Gemini, tính cả retry; `0` tắt giới hạn. |
 | `LLM_ALLOW_FALLBACK` | Tùy chọn, `true` | Cho Gemini dùng model dự phòng; benchmark đặt `false`. |
@@ -43,8 +43,8 @@ Với Hybrid + Rerank, bổ sung:
 | Biến | Giá trị / yêu cầu |
 | --- | --- |
 | `RAG_BM25_ONLY` | `false` |
-| `RAG_BM25_INDEX` | Bắt buộc; ví dụ `data/index/bm25/2026-11-27-01`. |
-| `RAG_DENSE_INDEX` | Bắt buộc; ví dụ `data/index/dense/2026-11-27-01`. |
+| `RAG_BM25_INDEX` | Bắt buộc; ví dụ `data/index/bm25/2026-12-06-01`. |
+| `RAG_DENSE_INDEX` | Bắt buộc; ví dụ `data/index/dense/2026-12-06-01`. |
 | `RAG_QDRANT_PATH` | Đường dẫn Qdrant local có volume ghi được; ưu tiên hơn URL nếu được đặt. |
 | `RAG_QDRANT_URL` | Dùng khi không đặt path; mặc định `http://localhost:6333`, đổi sang tên service Qdrant trong mạng container. |
 | `RAG_RERANK`, `RAG_RERANK_DEVICE` | `true`, `cuda` khi GPU sẵn sàng; mặc định code là `false`, `cpu`. |
@@ -60,11 +60,11 @@ factory `create_app`, không có biến môi trường để thay đổi chúng.
 
 | Đường dẫn trong container (với `/app` là gốc) | Chế độ | Quyền / lưu ý |
 | --- | --- | --- |
-| `/app/data/doanh-nghiep/processed/chunks.jsonl` | Mọi chế độ live | Chỉ đọc; có thể đổi bằng `RAG_CHUNKS`. |
-| `/app/data/doanh-nghiep/processed/articles.jsonl` | Article Viewer thật | Chỉ đọc; đường dẫn cố định trong `team2_rag/articles.py`, không có biến đổi đường dẫn. |
-| `/app/data/index/bm25/2026-11-27-01/` | Hybrid | Chỉ đọc; mount toàn bộ index và `index_manifest.json`, đặt `RAG_BM25_INDEX`. |
-| `/app/data/index/dense/2026-11-27-01/` | Hybrid | Chỉ đọc; mount toàn bộ snapshot và `index_manifest.json`, đặt `RAG_DENSE_INDEX`. |
-| `/app/data/qdrant_storage/2026-11-27-01/` | Hybrid dùng Qdrant local | Đọc/ghi, volume bền vững, đặt `RAG_QDRANT_PATH`; phải chứa collection khớp Dense manifest. |
+| `/app/data/corpus/processed/chunks.jsonl.gz` | Mọi chế độ live | Chỉ đọc; có thể đổi bằng `RAG_CHUNKS`. |
+| `/app/data/corpus/processed/articles.jsonl.gz` | Article Viewer thật | Chỉ đọc; đường dẫn cố định trong `team2_rag/articles.py`, không có biến đổi đường dẫn. |
+| `/app/data/index/bm25/2026-12-06-01/` | Hybrid | Chỉ đọc; mount toàn bộ index và `index_manifest.json`, đặt `RAG_BM25_INDEX`. |
+| `/app/data/index/dense/2026-12-06-01/` | Hybrid | Chỉ đọc; mount toàn bộ snapshot và `index_manifest.json`, đặt `RAG_DENSE_INDEX`. |
+| `/app/data/qdrant_storage/2026-12-06-01/` | Hybrid dùng Qdrant local | Đọc/ghi, volume bền vững, đặt `RAG_QDRANT_PATH`; phải chứa collection khớp Dense manifest. |
 
 Team 1 đã merge [manifest snapshot 2026-11-27-01](../../team1_data/retrieval/index_snapshots/2026-11-27-01.json).
 Sau khi giải nén bản gốc vào repo, kiểm tra bằng lệnh sau. Vị trí bản nén do Team 1 hoặc chủ repo bàn giao.
