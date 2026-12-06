@@ -43,8 +43,8 @@ Với Hybrid + Rerank, bổ sung:
 | Biến | Giá trị / yêu cầu |
 | --- | --- |
 | `RAG_BM25_ONLY` | `false` |
-| `RAG_BM25_INDEX` | Bắt buộc; ví dụ `data/index/bm25/2026-12-06-01`. |
-| `RAG_DENSE_INDEX` | Bắt buộc; ví dụ `data/index/dense/2026-12-06-01`. |
+| `RAG_BM25_INDEX` | Bắt buộc; ví dụ `data/index/bm25/2026-12-06-02`. |
+| `RAG_DENSE_INDEX` | Bắt buộc; ví dụ `data/index/dense/2026-12-06-02`. |
 | `RAG_QDRANT_PATH` | Đường dẫn Qdrant local có volume ghi được; ưu tiên hơn URL nếu được đặt. |
 | `RAG_QDRANT_URL` | Dùng khi không đặt path; mặc định `http://localhost:6333`, đổi sang tên service Qdrant trong mạng container. |
 | `RAG_RERANK`, `RAG_RERANK_DEVICE` | `true`, `cuda` khi GPU sẵn sàng; mặc định code là `false`, `cpu`. |
@@ -62,9 +62,9 @@ factory `create_app`, không có biến môi trường để thay đổi chúng.
 | --- | --- | --- |
 | `/app/data/corpus/processed/chunks.jsonl.gz` | Mọi chế độ live | Chỉ đọc; có thể đổi bằng `RAG_CHUNKS`. |
 | `/app/data/corpus/processed/articles.jsonl.gz` | Article Viewer thật | Chỉ đọc; đường dẫn cố định trong `team2_rag/articles.py`, không có biến đổi đường dẫn. |
-| `/app/data/index/bm25/2026-12-06-01/` | Hybrid | Chỉ đọc; mount toàn bộ index và `index_manifest.json`, đặt `RAG_BM25_INDEX`. |
-| `/app/data/index/dense/2026-12-06-01/` | Hybrid | Chỉ đọc; mount toàn bộ snapshot và `index_manifest.json`, đặt `RAG_DENSE_INDEX`. |
-| `/app/data/qdrant_storage/2026-12-06-01/` | Hybrid dùng Qdrant local | Đọc/ghi, volume bền vững, đặt `RAG_QDRANT_PATH`; phải chứa collection khớp Dense manifest. |
+| `/app/data/index/bm25/2026-12-06-02/` | Hybrid | Chỉ đọc; mount toàn bộ index và `index_manifest.json`, đặt `RAG_BM25_INDEX`. |
+| `/app/data/index/dense/2026-12-06-02/` | Hybrid | Chỉ đọc; mount toàn bộ snapshot và `index_manifest.json`, đặt `RAG_DENSE_INDEX`. |
+| `/app/data/qdrant_storage/2026-12-06-02/` | Hybrid dùng Qdrant local | Đọc/ghi, volume bền vững, đặt `RAG_QDRANT_PATH`; phải chứa collection khớp Dense manifest. |
 
 Team 1 đã merge [manifest snapshot 2026-11-27-01](../../team1_data/retrieval/index_snapshots/2026-11-27-01.json).
 Sau khi giải nén bản gốc vào repo, kiểm tra bằng lệnh sau. Vị trí bản nén do Team 1 hoặc chủ repo bàn giao.
