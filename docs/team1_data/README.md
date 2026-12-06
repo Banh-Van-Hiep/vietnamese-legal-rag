@@ -10,7 +10,9 @@ Hybrid Retrieval và RRF thuộc Team 1, không thuộc Team 2. Team 1 cung cấ
 
 ## 1. Phạm vi dữ liệu và cấu hình
 
-Corpus chính thuộc lĩnh vực doanh nghiệp, gồm 8 văn bản và 2.576 chunk cấp Khoản tại `data/doanh-nghiep/processed/chunks.jsonl`. Article Store tại `data/doanh-nghiep/processed/articles.jsonl` phục vụ tra cứu toàn văn Điều. Corpus mở rộng 1.000 văn bản chưa được đưa vào index chính.
+Hệ thống dùng **corpus gộp** `data/corpus/processed/chunks.jsonl.gz`: 1.008 văn bản, 62.958 chunk cấp Khoản, gồm corpus chính (8 văn bản, 2.576 chunk, `data/doanh-nghiep/`) và corpus mở rộng (1.000 văn bản, 60.382 chunk, `data/doanh-nghiep-mo-rong/`). Article Store gộp `data/corpus/processed/articles.jsonl.gz` có 18.669 Điều cho Viewer. Đây là mặc định của `RAG_CHUNKS`, BM25, Dense, đánh giá và image AI.
+
+Sửa corpus chính hoặc corpus mở rộng thì chạy lại `python scripts/build_combined_corpus.py --write` (kiểm bằng `--check`), rồi dựng snapshot index mới. `source_url` của 1.000 văn bản mở rộng được dựng theo mẫu vbpl.vn và chưa mở kiểm được (vbpl.vn chặn truy cập tự động).
 
 Cấu hình [`retrieval_v2.json`](../../team1_data/retrieval/retrieval_v2.json): BM25 Lucene (`k1=1.2`, `b=0.75`, Underthesea), Dense cosine với `AITeamVN/Vietnamese_Embedding` revision `dea33aa1ab339f38d66ae0a40e6c40e0a9249568`, Hybrid RRF `k=60`, trọng số BM25:Dense = `0.5:1`. Bộ lọc nhận `con_hieu_luc` và `het_hieu_luc_mot_phan`; đây là metadata cấp văn bản, không thay thế rà soát hiệu lực cấp Điều/Khoản.
 
@@ -34,17 +36,17 @@ py -3.12 -m venv .venv
 
 ## 3. Cách 1 — BM25-only (mặc định demo Team 3)
 
-BM25 dựng index trong RAM từ corpus khi khởi động, không cần Qdrant, snapshot hay model embedding. Thử độc lập Top-5:
+BM25 dựng index trong RAM từ corpus khi khởi động (khoảng 4 phút cho 62.958 chunk trên CPU 4 nhân), không cần Qdrant, snapshot hay model embedding. Thử độc lập Top-5:
 
 ```powershell
-.venv\Scripts\python.exe -c "from team1_data.retrieval import BM25Retriever; r=BM25Retriever.from_jsonl('data/doanh-nghiep/processed/chunks.jsonl'); print(r.retrieve('Thời hạn góp vốn khi thành lập công ty là bao lâu?', top_k=5))"
+.venv\Scripts\python.exe -c "from team1_data.retrieval import BM25Retriever; r=BM25Retriever.from_jsonl('data/corpus/processed/chunks.jsonl.gz'); print(r.retrieve('Thời hạn góp vốn khi thành lập công ty là bao lâu?', top_k=5))"
 ```
 
 Tích hợp Team 2: sau khi cài phụ thuộc AI Service và thiết lập `.env` theo `configs/team2-api.env.example` (provider, model và key tương ứng), đặt biến môi trường trong PowerShell:
 
 ```powershell
 $env:RAG_BM25_ONLY = 'true'
-$env:RAG_CHUNKS = 'data/doanh-nghiep/processed/chunks.jsonl'
+$env:RAG_CHUNKS = 'data/corpus/processed/chunks.jsonl.gz'
 .venv\Scripts\python.exe -m uvicorn team2_rag.api:create_app --factory --host 127.0.0.1 --port 8001 --workers 1
 ```
 
@@ -52,22 +54,24 @@ BM25-only bỏ Dense và reranker. Việc sinh câu trả lời và từ chối 
 
 ## 4. Cách 2 — Hybrid từ index snapshot
 
-Snapshot `2026-12-04-01` chứa BM25, Dense và Qdrant local (11 file, 43.949.457 byte). Manifest: [`2026-12-04-01.json`](../../team1_data/retrieval/index_snapshots/2026-12-04-01.json). Các index nằm ngoài Git. Tải bản nén `index-snapshot-2026-12-04-01.tar.gz` từ GitHub Release tag `index-2026-12-04-01`: https://github.com/velvetforest/vietnamese-legal-rag/releases/download/index-2026-12-04-01/index-snapshot-2026-12-04-01.tar.gz. Snapshot này thay `2026-11-27-01` vì Qdrant lưu `source_url` trong payload; bản cũ còn link vbpl.vn kiểu cũ của Luật 59/2020 (mở ra trang chủ) và link thuvienphapluat.vn của NĐ 288/2026. Không commit bản nén hoặc dữ liệu index vào Git.
+Snapshot `2026-12-06-01` dựng trên corpus gộp (62.958 chunk) chứa BM25, Dense và Qdrant local (11 file, 1.092.553.630 byte). Manifest: [`2026-12-06-01.json`](../../team1_data/retrieval/index_snapshots/2026-12-06-01.json). Bản nén `index-snapshot-2026-12-06-01.tar.gz` 624 MB, sha256 `7abdb7bab3e20756751628513022f4b284db3684e3041844928bf7800fb0b814`, đặt ở GitHub Release tag `index-2026-12-06-01` của fork velvetforest (chủ fork tạo release). Snapshot này thay `2026-12-04-01` (chỉ 2.576 chunk của corpus chính). Không commit bản nén hoặc dữ liệu index vào Git.
+
+Embedding chunk: 2.576 vector của corpus chính dùng lại từ snapshot `2026-12-04-01` (kiểm 32 mẫu, cosine 1,000000); 60.382 chunk mở rộng encode bằng `dense-encode --passage-precision bfloat16` (CPU có AMX, nhanh hơn float32 khoảng 3,4 lần, cosine với float32 thấp nhất 0,99993 trên mẫu đo). Câu hỏi lúc chạy vẫn encode float32.
 
 Đặt bản nén ở gốc repo, kiểm tra SHA-256:
 
 ```powershell
-Get-FileHash index-snapshot-2026-12-04-01.tar.gz -Algorithm SHA256
+Get-FileHash index-snapshot-2026-12-06-01.tar.gz -Algorithm SHA256
 ```
 
-Hash bản nén: `f3a081a49fd8a3f9829837ffd4f799901fbab62c9cf5828a7a1058b337cbbb0f`. Chỉ giải nén khi hash khớp, tránh ghi đè index đang sử dụng.
+Hash bản nén: `7abdb7bab3e20756751628513022f4b284db3684e3041844928bf7800fb0b814`. Chỉ giải nén khi hash khớp, tránh ghi đè index đang sử dụng.
 
 ```powershell
-tar -xzf index-snapshot-2026-12-04-01.tar.gz
-.venv\Scripts\python.exe scripts/index_snapshot_manifest.py check team1_data/retrieval/index_snapshots/2026-12-04-01.json
+tar -xzf index-snapshot-2026-12-06-01.tar.gz
+.venv\Scripts\python.exe scripts/index_snapshot_manifest.py check team1_data/retrieval/index_snapshots/2026-12-06-01.json
 ```
 
-Mong đợi `[OK] snapshot matches manifest`. Nếu báo `corpus changed`, kiểm tra phiên bản corpus và LF/CRLF trên Windows; không tự sửa hash trong manifest để bỏ qua lỗi. Trường hợp thành viên B gặp trên Windows: corpus có 2.576 CRLF, hash của bản LF khớp manifest. Có thể chuẩn hóa bản làm việc sau khi xác nhận hash LF khớp:
+Mong đợi `[OK] snapshot matches manifest`. Corpus gộp là file `.gz` (nhị phân) nên không còn lỗi CRLF trên Windows như bản `.jsonl` cũ. Nếu báo `corpus changed`, chạy `python scripts/build_combined_corpus.py --check`; không tự sửa hash trong manifest để bỏ qua lỗi. Đoạn dưới đây chỉ dùng cho snapshot cũ dựng trên `.jsonl`:
 
 ```powershell
 @'
@@ -87,18 +91,18 @@ Không commit thay đổi corpus chỉ do xuống dòng. Nếu hash sau chuẩn 
 Kiểm nhanh từng nhánh (BM25/Dense), dùng đúng model revision:
 
 ```powershell
-.venv\Scripts\python.exe -m team1_data.retrieval query "Thời hạn góp vốn khi thành lập công ty là bao lâu?" --index data/index/bm25/2026-12-04-01 --top-k 5
-.venv\Scripts\python.exe -m team1_data.retrieval dense-query "Thời hạn góp vốn khi thành lập công ty là bao lâu?" --index data/index/dense/2026-12-04-01 --qdrant-path data/qdrant_storage/2026-12-04-01 --revision dea33aa1ab339f38d66ae0a40e6c40e0a9249568 --top-k 5
+.venv\Scripts\python.exe -m team1_data.retrieval query "Thời hạn góp vốn khi thành lập công ty là bao lâu?" --index data/index/bm25/2026-12-06-01 --top-k 5
+.venv\Scripts\python.exe -m team1_data.retrieval dense-query "Thời hạn góp vốn khi thành lập công ty là bao lâu?" --index data/index/dense/2026-12-06-01 --qdrant-path data/qdrant_storage/2026-12-06-01 --revision dea33aa1ab339f38d66ae0a40e6c40e0a9249568 --top-k 5
 ```
 
 Chạy Hybrid trong AI Service (đã cài phụ thuộc và cấu hình LLM của Team 2):
 
 ```powershell
 $env:RAG_BM25_ONLY = 'false'
-$env:RAG_BM25_INDEX = 'data/index/bm25/2026-12-04-01'
-$env:RAG_DENSE_INDEX = 'data/index/dense/2026-12-04-01'
-$env:RAG_QDRANT_PATH = 'data/qdrant_storage/2026-12-04-01'
-$env:RAG_CHUNKS = 'data/doanh-nghiep/processed/chunks.jsonl'
+$env:RAG_BM25_INDEX = 'data/index/bm25/2026-12-06-01'
+$env:RAG_DENSE_INDEX = 'data/index/dense/2026-12-06-01'
+$env:RAG_QDRANT_PATH = 'data/qdrant_storage/2026-12-06-01'
+$env:RAG_CHUNKS = 'data/corpus/processed/chunks.jsonl.gz'
 $env:RAG_BM25_WEIGHT = '0.5'
 $env:RAG_DENSE_WEIGHT = '1.0'
 $env:RAG_RERANK = 'false'
@@ -119,7 +123,7 @@ Smoke check live gọi LLM; chỉ chạy khi có cấu hình provider hợp lệ
 
 ### Dựng lại index
 
-Khi cần dựng index mới để thử nghiệm, dùng lệnh tại [week12/tasks.md, mục 3.1](../../team1_data/docs_1/week12/tasks.md) hoặc trường `build` trong manifest. Sử dụng thư mục/phiên bản mới để tránh ghi đè snapshot bàn giao. Index dựng lại có thể khác hash bản gốc, không coi là snapshot đã xác minh của A.
+Khi cần dựng index mới, dùng trường `build` trong manifest snapshot: `build` (BM25), `dense-encode` (chạy lại đến khi in `[OK] cache complete`; có thể `--reuse` vector của snapshot cũ, `--batch-size 8` nếu thiếu RAM) rồi `dense-build --cache`. Trên CPU 4 nhân có AMX, encode 60.382 chunk bfloat16 mất khoảng 1 giờ 50 phút. Sử dụng thư mục/phiên bản mới để tránh ghi đè snapshot bàn giao. Index dựng lại có thể khác hash bản gốc, không coi là snapshot đã xác minh của A.
 
 ## 5. Kiểm thử và đánh giá
 
@@ -129,6 +133,23 @@ Khi cần dựng index mới để thử nghiệm, dùng lệnh tại [week12/ta
 ```
 
 Trước khi mở PR vào develop, chạy đủ 4 cổng harness và ghi kết quả thực tế. Không coi test bị skip là đã kiểm chứng chức năng tương ứng.
+
+### Kết quả trên corpus gộp (06/12/2026)
+
+Cùng cấu hình `retrieval_v2` (BM25 k1=1,2 b=0,75; Hybrid RRF k=60, BM25:Dense = 0,5:1), cùng bộ đề, đổi corpus. Recall/MRR chuẩn hóa theo đơn vị pháp lý; strict = theo chunk ID. Nguồn: `evaluation/retrieval/runs/{main-corpus-test,combined-corpus-test,main-corpus-dev,combined-corpus-dev,combined-corpus-edge}/`.
+
+| Bộ đề | Cấu hình | Corpus chính (2.576 chunk) R@5 / MRR@20 / strict R@5 | Corpus gộp (62.958 chunk) R@5 / MRR@20 / strict R@5 |
+|---|---|---|---|
+| Test Set (62 câu có gold) | BM25 | 0,960 / 0,874 / 0,919 | 0,911 / 0,827 / 0,855 |
+| Test Set | Hybrid | 1,000 / 0,957 / 0,927 | 0,992 / 0,957 / 0,944 |
+| Dev Set (110 câu) | BM25 | 0,874 / 0,818 / 0,792 | 0,784 / 0,778 / 0,731 |
+| Dev Set | Hybrid | 0,921 / 0,946 / 0,901 | 0,906 / 0,900 / 0,857 |
+| Edge cases (17 câu có gold) | Hybrid | không chạy được (4 câu cần corpus mở rộng) | 0,765 / 0,646 / 0,735 |
+
+Latency Retrieval p95 của Hybrid trên Test Set: 254 ms (corpus chính) và 858 ms (corpus gộp), cùng máy CPU 4 nhân, Qdrant trong RAM. Nhận xét:
+
+- Mọi gold của Dev/Test nằm ở 8 văn bản chính, nên bộ đề chỉ đo được phần "nhiễu" mà corpus mở rộng thêm vào, không đo được lợi ích. Hybrid giữ gần nguyên (Test R@5 1,000 → 0,992); BM25 giảm rõ hơn (0,960 → 0,911) vì văn bản lao động, kế toán, hợp tác xã chen vào top 5.
+- 4 edge case hỏi về văn bản mở rộng: Hybrid chỉ đạt R@5 0,25 (13 câu corpus chính đạt 0,923). Các câu này nêu số hiệu văn bản; Dense không bắt được số hiệu. Mẫu quá nhỏ để kết luận.
 
 Kết quả VLRA-77: [summary.md](../../evaluation/retrieval/runs/vlra77/summary.md), [raw results](../../evaluation/retrieval/runs/vlra77/vlra77_raw_results.json) và [báo cáo tuần 11](../../team1_data/docs_1/week11/tasks.md).
 
