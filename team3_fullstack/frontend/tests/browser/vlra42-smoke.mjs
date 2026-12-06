@@ -87,7 +87,7 @@ try {
     assert.equal((await (await fetch(`${stub}/__test/state`)).json()).calls.length,before);
   });
   await caseRun("insufficient context is separate from service errors",async()=>{
-    await navigate();await ask(`Insufficient smoke ${suffix}`);await until("document.querySelector('[data-testid=notice-info]')?.textContent.includes('Chưa đủ căn cứ')");
+    await navigate();await ask(`Insufficient smoke ${suffix}`);await until("!!document.querySelector('[data-testid=msg-assistant] [data-testid=answer]')");assert.equal(await evaluate("document.querySelectorAll('[data-testid=notice-info],[data-testid=notice-error]').length"),0);
     assert.equal(await evaluate("document.querySelectorAll('[data-testid=cite-ref]').length"),0);
   });
   await caseRun("known failure retries with a new UUID",async()=>{

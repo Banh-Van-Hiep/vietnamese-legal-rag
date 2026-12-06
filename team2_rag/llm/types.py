@@ -29,7 +29,7 @@ class LLMInput:
     output_instruction: str
     history: Tuple[HistoryTurn, ...] = ()
     original_question: Optional[str] = None
-    prompt_version: str = "prompt_v3"
+    prompt_version: str = "prompt_v4"
     params: LLMParams = field(default_factory=LLMParams)
 
     @property

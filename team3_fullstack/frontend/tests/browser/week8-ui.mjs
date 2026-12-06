@@ -67,7 +67,7 @@ try {
   });
   await run('U02_INSUFFICIENT_COMPLETE_TIMING', async () => {
     await open(); await ask('fixture-insufficient');
-    await until("!!document.querySelector('[data-testid=notice-info]')");
+    await until("!!document.querySelector('[data-testid=msg-assistant] [data-testid=answer]')");
     assert.equal(await js("document.querySelectorAll('[data-testid=cite-ref]').length"), 0);
     assert.equal(await noBadge(), false); return { completedWithoutCitation: true };
   });

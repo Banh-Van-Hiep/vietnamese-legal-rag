@@ -70,7 +70,7 @@ class PromptV3Tests(unittest.TestCase):
         self.assertNotIn(CLAIMS_INSTRUCTION, OUTPUT_INSTRUCTION)
         plain = PromptBuilder().build(QUESTION, CONTEXT)
         claims = PromptBuilder(include_claims=True).build(QUESTION, CONTEXT)
-        self.assertEqual((plain.prompt_version, claims.prompt_version), ("prompt_v3", "prompt_v3_claims"))
+        self.assertEqual((plain.prompt_version, claims.prompt_version), ("prompt_v4", "prompt_v4_claims"))
         self.assertIn('"claims"', claims.output_instruction)
         self.assertNotIn('"claims"', plain.output_instruction)
 

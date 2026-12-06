@@ -69,9 +69,11 @@ class SentenceTransformerEmbedder:
     def _encode(self, texts: Sequence[str], precision: str = "float32") -> np.ndarray:
         import contextlib
 
-        import torch
+        ctx = contextlib.nullcontext()
+        if precision == "bfloat16":  # chỉ cần torch khi encode bfloat16; float32 chạy được khi không cài torch
+            import torch
 
-        ctx = (torch.autocast("cpu", dtype=torch.bfloat16) if precision == "bfloat16" else contextlib.nullcontext())
+            ctx = torch.autocast("cpu", dtype=torch.bfloat16)
         with ctx:
             vectors = self._model.encode(
                 list(texts), batch_size=self.batch_size, normalize_embeddings=True,
