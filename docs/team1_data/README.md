@@ -54,7 +54,7 @@ BM25-only bỏ Dense và reranker. Việc sinh câu trả lời và từ chối 
 
 ## 4. Cách 2 — Hybrid từ index snapshot
 
-Snapshot `2026-12-06-01` dựng trên corpus gộp (62.958 chunk) chứa BM25, Dense và Qdrant local (11 file, 1.092.553.630 byte). Manifest: [`2026-12-06-01.json`](../../team1_data/retrieval/index_snapshots/2026-12-06-01.json). Bản nén `index-snapshot-2026-12-06-01.tar.gz` 624 MB, sha256 `7abdb7bab3e20756751628513022f4b284db3684e3041844928bf7800fb0b814`, đặt ở GitHub Release tag `index-2026-12-06-01` của fork velvetforest (chủ fork tạo release). Snapshot này thay `2026-12-04-01` (chỉ 2.576 chunk của corpus chính). Không commit bản nén hoặc dữ liệu index vào Git.
+Snapshot `2026-12-06-01` dựng trên corpus gộp (62.958 chunk) chứa BM25, Dense và Qdrant local (11 file, 1.092.553.630 byte). Manifest: [`2026-12-06-01.json`](../../team1_data/retrieval/index_snapshots/2026-12-06-01.json). Bản nén `index-snapshot-2026-12-06-01.tar.gz` 624 MB, sha256 `7abdb7bab3e20756751628513022f4b284db3684e3041844928bf7800fb0b814`, tải từ GitHub Release tag `index-2026-12-06-01` của fork velvetforest: https://github.com/velvetforest/vietnamese-legal-rag/releases/download/index-2026-12-06-01/index-snapshot-2026-12-06-01.tar.gz. Snapshot này thay `2026-12-04-01` (chỉ 2.576 chunk của corpus chính). Không commit bản nén hoặc dữ liệu index vào Git.
 
 Embedding chunk: 2.576 vector của corpus chính dùng lại từ snapshot `2026-12-04-01` (kiểm 32 mẫu, cosine 1,000000); 60.382 chunk mở rộng encode bằng `dense-encode --passage-precision bfloat16` (CPU có AMX, nhanh hơn float32 khoảng 3,4 lần, cosine với float32 thấp nhất 0,99993 trên mẫu đo). Câu hỏi lúc chạy vẫn encode float32.
 
