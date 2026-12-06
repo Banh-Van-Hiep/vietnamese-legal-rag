@@ -64,7 +64,8 @@ class CommittedOutputTests(unittest.TestCase):
         self.assertFalse({d["document_number"] for d in main} & {d["document_number"] for d in registry})
         for meta in registry:
             self.assertIn(meta["scope_tier"], {"core", "near", "related"})
-            self.assertIn(meta["legal_status"], {"con_hieu_luc", "het_hieu_luc_mot_phan"})
+            # het_hieu_luc: do apply_repeals.py ghi khi văn bản khác trong corpus đã bãi bỏ toàn bộ.
+            self.assertIn(meta["legal_status"], {"con_hieu_luc", "het_hieu_luc_mot_phan", "het_hieu_luc"})
             self.assertTrue((DATA / "interim" / f"{meta['document_id']}.txt").is_file())
         seen_docs, chunk_ids = set(), set()
         with gzip.open(DATA / "processed" / "chunks.jsonl.gz", "rt", encoding="utf-8") as fh:

@@ -378,7 +378,7 @@ class Parser:
                 "issuing_authority": self.meta["issuing_authority"],
                 "issued_date": self.meta["issued_date"],
                 "effective_date": self.effective_date,
-                "expiry_date": None,
+                "expiry_date": self.meta.get("expiry_date"),
                 "legal_status": self.meta["legal_status"],
                 "source_url": self.meta["source_url"],
                 "part": None,

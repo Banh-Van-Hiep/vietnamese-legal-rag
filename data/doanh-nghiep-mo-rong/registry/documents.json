@@ -118,14 +118,16 @@
     "issuing_authority": "Quốc hội",
     "issued_date": "2008-06-03",
     "effective_date": "2009-01-01",
-    "legal_status": "het_hieu_luc_mot_phan",
+    "legal_status": "het_hieu_luc",
     "source_url": "https://vbpl.vn/van-ban/chi-tiet/luat-thue-thu-nhap-doanh-nghiep-so-14-2008-qh12--12807",
     "source_format": "html",
     "source_dataset": "https://huggingface.co/datasets/th1nhng0/vietnamese-legal-documents",
     "source_dataset_id": "12807",
     "scope_tier": "core",
     "note": "Lấy từ bộ dữ liệu HF (crawl vbpl.vn); source_url dựng theo mẫu vbpl.vn, chưa mở kiểm tra.",
-    "document_id": "luat-14-2008-qh12-v1"
+    "document_id": "luat-14-2008-qh12-v1",
+    "expiry_date": "2025-10-01",
+    "repealed_by": "luat-67-2025-qh15-v1__dieu-19__k2__0"
   },
   {
     "document_number": "64/2026/NĐ-CP",
@@ -678,14 +680,16 @@
     "issuing_authority": "Chính phủ",
     "issued_date": "2019-02-01",
     "effective_date": "2019-03-20",
-    "legal_status": "con_hieu_luc",
+    "legal_status": "het_hieu_luc",
     "source_url": "https://vbpl.vn/van-ban/chi-tiet/nghi-dinh-so-13-2019-nd-cp-ve-doanh-nghiep-khoa-hoc-va-cong-nghe--134061",
     "source_format": "html",
     "source_dataset": "https://huggingface.co/datasets/th1nhng0/vietnamese-legal-documents",
     "source_dataset_id": "134061",
     "scope_tier": "core",
     "note": "Lấy từ bộ dữ liệu HF (crawl vbpl.vn); source_url dựng theo mẫu vbpl.vn, chưa mở kiểm tra.",
-    "document_id": "nd-13-2019-nd-cp-v1"
+    "document_id": "nd-13-2019-nd-cp-v1",
+    "expiry_date": "2025-10-14",
+    "repealed_by": "nd-268-2025-nd-cp-v1__dieu-69__k2__0"
   },
   {
     "document_number": "131/2018/NĐ-CP",
@@ -1014,14 +1018,16 @@
     "issuing_authority": "Chính phủ",
     "issued_date": "2010-09-20",
     "effective_date": "2010-11-06",
-    "legal_status": "con_hieu_luc",
+    "legal_status": "het_hieu_luc",
     "source_url": "https://vbpl.vn/van-ban/chi-tiet/nghi-dinh-so-96-2010-nd-cp-sua-doi-bo-sung-mot-so-dieu-cua-nghi-dinh-so-115-2005-nd-cp-ngay-05-thang-9-nam-2005-cua-chinh-phu-quy-dinh-co-che-tu-chu-tu-chiu-trach-nhiem-cua-to-chuc-khoa-hoc-va-cong-nghe-cong-lap-va-nghi-dinh-so-80-2007-nd-cp-ngay-19-thang-5-nam-2007-cua-chinh-phu-ve-doanh-nghiep-khoa-hoc-va-cong-nghe--25986",
     "source_format": "html",
     "source_dataset": "https://huggingface.co/datasets/th1nhng0/vietnamese-legal-documents",
     "source_dataset_id": "25986",
     "scope_tier": "core",
     "note": "Lấy từ bộ dữ liệu HF (crawl vbpl.vn); source_url dựng theo mẫu vbpl.vn, chưa mở kiểm tra.",
-    "document_id": "nd-96-2010-nd-cp-v1"
+    "document_id": "nd-96-2010-nd-cp-v1",
+    "expiry_date": "2019-03-20",
+    "repealed_by": "nd-13-2019-nd-cp-v1__dieu-25__k2__0"
   },
   {
     "document_number": "05/2010/NĐ-CP",
@@ -1078,14 +1084,16 @@
     "issuing_authority": "Chính phủ",
     "issued_date": "2007-05-19",
     "effective_date": "2007-06-22",
-    "legal_status": "het_hieu_luc_mot_phan",
+    "legal_status": "het_hieu_luc",
     "source_url": "https://vbpl.vn/van-ban/chi-tiet/nghi-dinh-so-80-2007-nd-cp-ve-doanh-nghiep-khoa-hoc-va-cong-nghe--14299",
     "source_format": "html",
     "source_dataset": "https://huggingface.co/datasets/th1nhng0/vietnamese-legal-documents",
     "source_dataset_id": "14299",
     "scope_tier": "core",
     "note": "Lấy từ bộ dữ liệu HF (crawl vbpl.vn); source_url dựng theo mẫu vbpl.vn, chưa mở kiểm tra.",
-    "document_id": "nd-80-2007-nd-cp-v1"
+    "document_id": "nd-80-2007-nd-cp-v1",
+    "expiry_date": "2019-03-20",
+    "repealed_by": "nd-13-2019-nd-cp-v1__dieu-25__k2__0"
   },
   {
     "document_number": "46/2007/NĐ-CP",
@@ -3606,14 +3614,16 @@
     "issuing_authority": "Bộ Tài chính",
     "issued_date": "2016-11-10",
     "effective_date": "2017-01-01",
-    "legal_status": "con_hieu_luc",
+    "legal_status": "het_hieu_luc",
     "source_url": "https://vbpl.vn/van-ban/chi-tiet/thong-tu-so-215-2016-tt-btc-quy-dinh-muc-thu-che-do-thu-nop-quan-ly-va-su-dung-phi-cung-cap-thong-tin-doanh-nghiep-le-phi-dang-ky-doanh-nghiep--118891",
     "source_format": "html",
     "source_dataset": "https://huggingface.co/datasets/th1nhng0/vietnamese-legal-documents",
     "source_dataset_id": "118891",
     "scope_tier": "core",
     "note": "Lấy từ bộ dữ liệu HF (crawl vbpl.vn); source_url dựng theo mẫu vbpl.vn, chưa mở kiểm tra.",
-    "document_id": "tt-215-2016-tt-btc-v1"
+    "document_id": "tt-215-2016-tt-btc-v1",
+    "expiry_date": "2019-09-20",
+    "repealed_by": "tt-47-2019-tt-btc-v1__dieu-8__k2__0"
   },
   {
     "document_number": "182/2016/TT-BQP",
@@ -4102,14 +4112,16 @@
     "issuing_authority": "Ngân hàng Nhà nước Việt Nam",
     "issued_date": "2014-12-11",
     "effective_date": "2015-02-01",
-    "legal_status": "con_hieu_luc",
+    "legal_status": "het_hieu_luc",
     "source_url": "https://vbpl.vn/van-ban/chi-tiet/thong-tu-so-40-2014-tt-nhnn-huong-dan-viec-ky-quy-va-quan-ly-tien-ky-quy-cua-doanh-nghiep-cho-thue-lai-lao-dong--43992",
     "source_format": "html",
     "source_dataset": "https://huggingface.co/datasets/th1nhng0/vietnamese-legal-documents",
     "source_dataset_id": "43992",
     "scope_tier": "core",
     "note": "Lấy từ bộ dữ liệu HF (crawl vbpl.vn); source_url dựng theo mẫu vbpl.vn, chưa mở kiểm tra.",
-    "document_id": "tt-40-2014-tt-nhnn-v1"
+    "document_id": "tt-40-2014-tt-nhnn-v1",
+    "expiry_date": "2019-05-05",
+    "repealed_by": "nd-29-2019-nd-cp-v1__dieu-28__k2__0"
   },
   {
     "document_number": "33/2014/TT-NHNN",
@@ -4198,14 +4210,16 @@
     "issuing_authority": "Bộ Tài chính",
     "issued_date": "2014-10-08",
     "effective_date": "2014-11-25",
-    "legal_status": "con_hieu_luc",
+    "legal_status": "het_hieu_luc",
     "source_url": "https://vbpl.vn/van-ban/chi-tiet/thong-tu-so-147-2014-tt-btc-huong-dan-mot-so-dieu-cua-quyet-dinh-so-58-2013-qd-ttg-ngay-15-10-2013-cua-thu-tuong-chinh-phu-ve-ban-hanh-quy-che-thanh-lap-to-chuc-va-hoat-dong-cua-quy-bao-lanh-tin-dung-cho-doanh-nghiep-nho-va-vua--37527",
     "source_format": "html",
     "source_dataset": "https://huggingface.co/datasets/th1nhng0/vietnamese-legal-documents",
     "source_dataset_id": "37527",
     "scope_tier": "core",
     "note": "Lấy từ bộ dữ liệu HF (crawl vbpl.vn); source_url dựng theo mẫu vbpl.vn, chưa mở kiểm tra.",
-    "document_id": "tt-147-2014-tt-btc-v1"
+    "document_id": "tt-147-2014-tt-btc-v1",
+    "expiry_date": "2019-06-01",
+    "repealed_by": "tt-15-2019-tt-btc-v1__dieu-24__k1__0"
   },
   {
     "document_number": "118/2014/TT-BTC",
@@ -4214,14 +4228,16 @@
     "issuing_authority": "Bộ Tài chính",
     "issued_date": "2014-08-21",
     "effective_date": "2014-10-09",
-    "legal_status": "con_hieu_luc",
+    "legal_status": "het_hieu_luc",
     "source_url": "https://vbpl.vn/van-ban/chi-tiet/thong-tu-so-118-2014-tt-btc-huong-dan-viec-chuyen-giao-quyen-dai-dien-chu-so-huu-nha-nuoc-tai-tong-cong-ty-dau-tu-va-kinh-doanh-von-nha-nuoc--46288",
     "source_format": "html",
     "source_dataset": "https://huggingface.co/datasets/th1nhng0/vietnamese-legal-documents",
     "source_dataset_id": "46288",
     "scope_tier": "core",
     "note": "Lấy từ bộ dữ liệu HF (crawl vbpl.vn); source_url dựng theo mẫu vbpl.vn, chưa mở kiểm tra.",
-    "document_id": "tt-118-2014-tt-btc-v1"
+    "document_id": "tt-118-2014-tt-btc-v1",
+    "expiry_date": "2018-10-15",
+    "repealed_by": "tt-83-2018-tt-btc-v1__dieu-16__k2__0"
   },
   {
     "document_number": "15/2014/TT-BKHCN",
@@ -4310,14 +4326,16 @@
     "issuing_authority": "Bộ Tài chính",
     "issued_date": "2014-02-14",
     "effective_date": "2014-04-01",
-    "legal_status": "con_hieu_luc",
+    "legal_status": "het_hieu_luc",
     "source_url": "https://vbpl.vn/van-ban/chi-tiet/thong-tu-so-21-2014-tt-btc-ban-hanh-quy-che-hoat-dong-cua-nguoi-dai-dien-theo-uy-quyen-doi-voi-phan-von-nha-nuoc-dau-tu-vao-doanh-nghiep--45486",
     "source_format": "html",
     "source_dataset": "https://huggingface.co/datasets/th1nhng0/vietnamese-legal-documents",
     "source_dataset_id": "45486",
     "scope_tier": "core",
     "note": "Lấy từ bộ dữ liệu HF (crawl vbpl.vn); source_url dựng theo mẫu vbpl.vn, chưa mở kiểm tra.",
-    "document_id": "tt-21-2014-tt-btc-v1"
+    "document_id": "tt-21-2014-tt-btc-v1",
+    "expiry_date": "2020-08-03",
+    "repealed_by": "tt-60-2020-tt-btc-v1__dieu-1__k2__0"
   },
   {
     "document_number": "01/2014/TT-BTC",
@@ -4438,14 +4456,16 @@
     "issuing_authority": "Bộ Tài chính",
     "issued_date": "2013-11-13",
     "effective_date": "2013-12-28",
-    "legal_status": "con_hieu_luc",
+    "legal_status": "het_hieu_luc",
     "source_url": "https://vbpl.vn/van-ban/chi-tiet/thong-tu-so-158-2013-tt-btc-huong-dan-mot-so-noi-dung-ve-giam-sat-tai-chinh-va-danh-gia-hieu-qua-hoat-dong-doi-voi-doanh-nghiep-do-nha-nuoc-lam-chu-so-huu-va-doanh-nghiep-co-von-nha-nuoc--110449",
     "source_format": "html",
     "source_dataset": "https://huggingface.co/datasets/th1nhng0/vietnamese-legal-documents",
     "source_dataset_id": "110449",
     "scope_tier": "core",
     "note": "Lấy từ bộ dữ liệu HF (crawl vbpl.vn); source_url dựng theo mẫu vbpl.vn, chưa mở kiểm tra.",
-    "document_id": "tt-158-2013-tt-btc-v1"
+    "document_id": "tt-158-2013-tt-btc-v1",
+    "expiry_date": "2016-02-01",
+    "repealed_by": "tt-200-2015-tt-btc-v1__dieu-17__k2__0"
   },
   {
     "document_number": "21/2013/TT-BLĐTBXH",
@@ -4470,14 +4490,16 @@
     "issuing_authority": "Bộ Tài chính",
     "issued_date": "2013-09-27",
     "effective_date": "2013-11-11",
-    "legal_status": "con_hieu_luc",
+    "legal_status": "het_hieu_luc",
     "source_url": "https://vbpl.vn/van-ban/chi-tiet/thong-tu-so-135-2013-tt-btc-huong-dan-ap-dung-thi-diem-chinh-sach-thue-thu-nhap-doanh-nghiep-doi-voi-to-chuc-tai-chinh-vi-mo--44637",
     "source_format": "html",
     "source_dataset": "https://huggingface.co/datasets/th1nhng0/vietnamese-legal-documents",
     "source_dataset_id": "44637",
     "scope_tier": "core",
     "note": "Lấy từ bộ dữ liệu HF (crawl vbpl.vn); source_url dựng theo mẫu vbpl.vn, chưa mở kiểm tra.",
-    "document_id": "tt-135-2013-tt-btc-v1"
+    "document_id": "tt-135-2013-tt-btc-v1",
+    "expiry_date": "2019-11-22",
+    "repealed_by": "tt-71-2019-tt-btc-v1__dieu-1__k2__0"
   },
   {
     "document_number": "26/2013/TT-BTNMT",
@@ -4534,14 +4556,16 @@
     "issuing_authority": "Bộ Tài chính",
     "issued_date": "2013-06-28",
     "effective_date": "2013-07-26",
-    "legal_status": "con_hieu_luc",
+    "legal_status": "het_hieu_luc",
     "source_url": "https://vbpl.vn/van-ban/chi-tiet/thong-tu-so-89-2013-tt-btc-sua-doi-bo-sung-thong-tu-so-228-2009-tt-btc-ngay-7-12-2009-cua-bo-tai-chinh-huong-dan-che-do-trich-lap-va-su-dung-cac-khoan-du-phong-giam-gia-hang-ton-kho-ton-that-cac-khoan-dau-tu-tai-chinh-no-phai-thu-kho-doi-va-bao-hanh-san-pham-hang-hoa-cong-trinh-xay-lap-tai-doanh-nghiep--57340",
     "source_format": "html",
     "source_dataset": "https://huggingface.co/datasets/th1nhng0/vietnamese-legal-documents",
     "source_dataset_id": "57340",
     "scope_tier": "core",
     "note": "Lấy từ bộ dữ liệu HF (crawl vbpl.vn); source_url dựng theo mẫu vbpl.vn, chưa mở kiểm tra.",
-    "document_id": "tt-89-2013-tt-btc-v1"
+    "document_id": "tt-89-2013-tt-btc-v1",
+    "expiry_date": "2019-10-10",
+    "repealed_by": "tt-48-2019-tt-btc-v1__dieu-8__k2__0"
   },
   {
     "document_number": "83/2013/TT-BTC",
@@ -4646,14 +4670,16 @@
     "issuing_authority": "Bộ Tài chính",
     "issued_date": "2012-11-26",
     "effective_date": "2013-01-12",
-    "legal_status": "con_hieu_luc",
+    "legal_status": "het_hieu_luc",
     "source_url": "https://vbpl.vn/van-ban/chi-tiet/thong-tu-so-206-2012-tt-btc-huong-dan-viec-lap-quan-ly-va-su-dung-cac-quy-tap-trung-cua-tap-doan-cong-nghiep-than-khoang-san-viet-nam--110317",
     "source_format": "html",
     "source_dataset": "https://huggingface.co/datasets/th1nhng0/vietnamese-legal-documents",
     "source_dataset_id": "110317",
     "scope_tier": "core",
     "note": "Lấy từ bộ dữ liệu HF (crawl vbpl.vn); source_url dựng theo mẫu vbpl.vn, chưa mở kiểm tra.",
-    "document_id": "tt-206-2012-tt-btc-v1"
+    "document_id": "tt-206-2012-tt-btc-v1",
+    "expiry_date": "2020-08-03",
+    "repealed_by": "tt-60-2020-tt-btc-v1__dieu-1__k1__0"
   },
   {
     "document_number": "18/2012/TT-BTTTT",
@@ -4742,14 +4768,16 @@
     "issuing_authority": "Bộ Tài chính",
     "issued_date": "2012-07-18",
     "effective_date": "2012-09-01",
-    "legal_status": "con_hieu_luc",
+    "legal_status": "het_hieu_luc",
     "source_url": "https://vbpl.vn/van-ban/chi-tiet/thong-tu-so-116-2012-tt-btc-huong-dan-ap-dung-thi-diem-chinh-sach-thue-thu-nhap-doanh-nghiep-doi-voi-to-chuc-tai-chinh-quy-mo-nho-trach-nhiem-huu-han-mot-thanh-vien-tinh-thuong--71548",
     "source_format": "html",
     "source_dataset": "https://huggingface.co/datasets/th1nhng0/vietnamese-legal-documents",
     "source_dataset_id": "71548",
     "scope_tier": "core",
     "note": "Lấy từ bộ dữ liệu HF (crawl vbpl.vn); source_url dựng theo mẫu vbpl.vn, chưa mở kiểm tra.",
-    "document_id": "tt-116-2012-tt-btc-v1"
+    "document_id": "tt-116-2012-tt-btc-v1",
+    "expiry_date": "2019-11-22",
+    "repealed_by": "tt-71-2019-tt-btc-v1__dieu-1__k1__0"
   },
   {
     "document_number": "03/2012/TT-BNV",
@@ -4822,14 +4850,16 @@
     "issuing_authority": "Bộ Tài chính",
     "issued_date": "2011-12-30",
     "effective_date": "2012-02-15",
-    "legal_status": "con_hieu_luc",
+    "legal_status": "het_hieu_luc",
     "source_url": "https://vbpl.vn/van-ban/chi-tiet/thong-tu-so-198-2011-tt-btc-huong-dan-viec-thu-quan-ly-su-dung-nop-ngan-sach-nha-nuoc-phi-hoa-tieu-hang-hai-va-co-che-dat-hang-cung-ung-dich-vu-hoa-tieu-hang-hai--27756",
     "source_format": "html",
     "source_dataset": "https://huggingface.co/datasets/th1nhng0/vietnamese-legal-documents",
     "source_dataset_id": "27756",
     "scope_tier": "core",
     "note": "Lấy từ bộ dữ liệu HF (crawl vbpl.vn); source_url dựng theo mẫu vbpl.vn, chưa mở kiểm tra.",
-    "document_id": "tt-198-2011-tt-btc-v1"
+    "document_id": "tt-198-2011-tt-btc-v1",
+    "expiry_date": "2020-08-03",
+    "repealed_by": "tt-60-2020-tt-btc-v1__dieu-1__k3__0"
   },
   {
     "document_number": "196/2011/TT-BTC",
@@ -5110,14 +5140,16 @@
     "issuing_authority": "Bộ Tài chính",
     "issued_date": "2011-03-14",
     "effective_date": "2011-04-28",
-    "legal_status": "con_hieu_luc",
+    "legal_status": "het_hieu_luc",
     "source_url": "https://vbpl.vn/van-ban/chi-tiet/thong-tu-so-34-2011-tt-btc-sua-doi-thong-tu-so-228-2009-tt-btc-ngay-7-thang-12-nam-2009-cua-bo-tai-chinh-huong-dan-che-do-trich-lap-va-su-dung-cac-khoan-du-phong-giam-gia-hang-ton-kho-ton-that-cac-khoan-dau-tu-tai-chinh-no-phai-thu-kho-doi-va-bao-hanh-san-pham-hang-hoa-cong-trinh-xay-lap-tai-doanh-nghiep--26320",
     "source_format": "html",
     "source_dataset": "https://huggingface.co/datasets/th1nhng0/vietnamese-legal-documents",
     "source_dataset_id": "26320",
     "scope_tier": "core",
     "note": "Lấy từ bộ dữ liệu HF (crawl vbpl.vn); source_url dựng theo mẫu vbpl.vn, chưa mở kiểm tra.",
-    "document_id": "tt-34-2011-tt-btc-v1"
+    "document_id": "tt-34-2011-tt-btc-v1",
+    "expiry_date": "2019-10-10",
+    "repealed_by": "tt-48-2019-tt-btc-v1__dieu-8__k2__0"
   },
   {
     "document_number": "19/2011/TT- BTC",
@@ -5222,14 +5254,16 @@
     "issuing_authority": "Bộ Tài chính",
     "issued_date": "2010-09-06",
     "effective_date": "2010-10-21",
-    "legal_status": "con_hieu_luc",
+    "legal_status": "het_hieu_luc",
     "source_url": "https://vbpl.vn/van-ban/chi-tiet/thong-tu-so-131-2010-tt-btc-huong-dan-thuc-hien-quy-che-gop-von-mua-co-phan-cua-nha-dau-tu-nuoc-ngoai-trong-cac-doanh-nghiep-viet-nam--25615",
     "source_format": "html",
     "source_dataset": "https://huggingface.co/datasets/th1nhng0/vietnamese-legal-documents",
     "source_dataset_id": "25615",
     "scope_tier": "core",
     "note": "Lấy từ bộ dữ liệu HF (crawl vbpl.vn); source_url dựng theo mẫu vbpl.vn, chưa mở kiểm tra.",
-    "document_id": "tt-131-2010-tt-btc-v1"
+    "document_id": "tt-131-2010-tt-btc-v1",
+    "expiry_date": "2020-08-03",
+    "repealed_by": "tt-60-2020-tt-btc-v1__dieu-1__k4__0"
   },
   {
     "document_number": "125/2010/TT-BTC",
@@ -5398,14 +5432,16 @@
     "issuing_authority": "Bộ Tài chính",
     "issued_date": "2009-12-07",
     "effective_date": "2010-01-21",
-    "legal_status": "het_hieu_luc_mot_phan",
+    "legal_status": "het_hieu_luc",
     "source_url": "https://vbpl.vn/van-ban/chi-tiet/thong-tu-so-228-2009-tt-btc-huong-dan-che-do-trich-lap-va-su-dung-cac-khoan-du-phong-giam-gia-hang-ton-kho-ton-that-cac-khoan-dau-tu-tai-chinh-no-phai-thu-kho-doi-va-bao-hanh-san-pham-hang-hoa-cong-trinh-xay-lap-tai-doanh-nghiep--25726",
     "source_format": "html",
     "source_dataset": "https://huggingface.co/datasets/th1nhng0/vietnamese-legal-documents",
     "source_dataset_id": "25726",
     "scope_tier": "core",
     "note": "Lấy từ bộ dữ liệu HF (crawl vbpl.vn); source_url dựng theo mẫu vbpl.vn, chưa mở kiểm tra.",
-    "document_id": "tt-228-2009-tt-btc-v1"
+    "document_id": "tt-228-2009-tt-btc-v1",
+    "expiry_date": "2019-10-10",
+    "repealed_by": "tt-48-2019-tt-btc-v1__dieu-8__k2__0"
   },
   {
     "document_number": "221/2009/TT-BTC",
@@ -5766,14 +5802,16 @@
     "issuing_authority": "Quốc hội",
     "issued_date": "2010-11-24",
     "effective_date": "2011-07-01",
-    "legal_status": "con_hieu_luc",
+    "legal_status": "het_hieu_luc",
     "source_url": "https://vbpl.vn/van-ban/chi-tiet/luat-sua-doi-bo-sung-mot-so-dieu-cua-luat-chung-khoan-so-62-2010-qh12--26350",
     "source_format": "html",
     "source_dataset": "https://huggingface.co/datasets/th1nhng0/vietnamese-legal-documents",
     "source_dataset_id": "26350",
     "scope_tier": "near",
     "note": "Lấy từ bộ dữ liệu HF (crawl vbpl.vn); source_url dựng theo mẫu vbpl.vn, chưa mở kiểm tra.",
-    "document_id": "luat-62-2010-qh12-v1"
+    "document_id": "luat-62-2010-qh12-v1",
+    "expiry_date": "2021-01-01",
+    "repealed_by": "luat-54-2019-qh14-v1__dieu-134__k2__0"
   },
   {
     "document_number": "61/2010/QH12",
@@ -5814,14 +5852,16 @@
     "issuing_authority": "Quốc hội",
     "issued_date": "2006-06-29",
     "effective_date": "2007-01-01",
-    "legal_status": "het_hieu_luc_mot_phan",
+    "legal_status": "het_hieu_luc",
     "source_url": "https://vbpl.vn/van-ban/chi-tiet/luat-chung-khoan-so-70-2006-qh11--15052",
     "source_format": "html",
     "source_dataset": "https://huggingface.co/datasets/th1nhng0/vietnamese-legal-documents",
     "source_dataset_id": "15052",
     "scope_tier": "near",
     "note": "Lấy từ bộ dữ liệu HF (crawl vbpl.vn); source_url dựng theo mẫu vbpl.vn, chưa mở kiểm tra.",
-    "document_id": "luat-70-2006-qh11-v1"
+    "document_id": "luat-70-2006-qh11-v1",
+    "expiry_date": "2021-01-01",
+    "repealed_by": "luat-54-2019-qh14-v1__dieu-134__k2__0"
   },
   {
     "document_number": "50/2005/QH11",
@@ -6694,14 +6734,16 @@
     "issuing_authority": "Chính phủ",
     "issued_date": "2019-03-20",
     "effective_date": "2019-05-05",
-    "legal_status": "con_hieu_luc",
+    "legal_status": "het_hieu_luc",
     "source_url": "https://vbpl.vn/van-ban/chi-tiet/nghi-dinh-so-29-2019-nd-cp-quy-dinh-chi-tiet-thi-hanh-khoan-3-dieu-54-bo-luat-lao-dong-ve-viec-cap-phep-hoat-dong-cho-thue-lai-lao-dong-viec-ky-quy-va-danh-muc-cong-viec-duoc-thuc-hien-cho-thue-lai-lao-dong--134611",
     "source_format": "html",
     "source_dataset": "https://huggingface.co/datasets/th1nhng0/vietnamese-legal-documents",
     "source_dataset_id": "134611",
     "scope_tier": "near",
     "note": "Lấy từ bộ dữ liệu HF (crawl vbpl.vn); source_url dựng theo mẫu vbpl.vn, chưa mở kiểm tra.",
-    "document_id": "nd-29-2019-nd-cp-v1"
+    "document_id": "nd-29-2019-nd-cp-v1",
+    "expiry_date": "2021-02-01",
+    "repealed_by": "nd-145-2020-nd-cp-v1__dieu-114__k2__0"
   },
   {
     "document_number": "157/2018/NĐ-CP",
@@ -6710,14 +6752,16 @@
     "issuing_authority": "Chính phủ",
     "issued_date": "2018-11-16",
     "effective_date": "2019-01-01",
-    "legal_status": "con_hieu_luc",
+    "legal_status": "het_hieu_luc",
     "source_url": "https://vbpl.vn/van-ban/chi-tiet/nghi-dinh-so-157-2018-nd-cp-quy-dinh-muc-luong-toi-thieu-vung-doi-voi-nguoi-lao-dong-lam-viec-theo-hop-dong-lao-dong--132862",
     "source_format": "html",
     "source_dataset": "https://huggingface.co/datasets/th1nhng0/vietnamese-legal-documents",
     "source_dataset_id": "132862",
     "scope_tier": "near",
     "note": "Lấy từ bộ dữ liệu HF (crawl vbpl.vn); source_url dựng theo mẫu vbpl.vn, chưa mở kiểm tra.",
-    "document_id": "nd-157-2018-nd-cp-v1"
+    "document_id": "nd-157-2018-nd-cp-v1",
+    "expiry_date": "2020-01-01",
+    "repealed_by": "nd-90-2019-nd-cp-v1__dieu-6__k1__0"
   },
   {
     "document_number": "149/2018/NĐ-CP",
@@ -6726,14 +6770,16 @@
     "issuing_authority": "Chính phủ",
     "issued_date": "2018-11-07",
     "effective_date": "2019-01-01",
-    "legal_status": "con_hieu_luc",
+    "legal_status": "het_hieu_luc",
     "source_url": "https://vbpl.vn/van-ban/chi-tiet/nghi-dinh-so-149-2018-nd-cp-quy-dinh-chi-tiet-khoan-3-dieu-63-cua-bo-luat-lao-dong-ve-thuc-hien-quy-che-dan-chu-o-co-so-tai-noi-lam-viec--132028",
     "source_format": "html",
     "source_dataset": "https://huggingface.co/datasets/th1nhng0/vietnamese-legal-documents",
     "source_dataset_id": "132028",
     "scope_tier": "near",
     "note": "Lấy từ bộ dữ liệu HF (crawl vbpl.vn); source_url dựng theo mẫu vbpl.vn, chưa mở kiểm tra.",
-    "document_id": "nd-149-2018-nd-cp-v1"
+    "document_id": "nd-149-2018-nd-cp-v1",
+    "expiry_date": "2021-02-01",
+    "repealed_by": "nd-145-2020-nd-cp-v1__dieu-114__k2__0"
   },
   {
     "document_number": "150/2018/NĐ-CP",
@@ -6758,14 +6804,16 @@
     "issuing_authority": "Chính phủ",
     "issued_date": "2018-10-24",
     "effective_date": "2018-12-15",
-    "legal_status": "con_hieu_luc",
+    "legal_status": "het_hieu_luc",
     "source_url": "https://vbpl.vn/van-ban/chi-tiet/nghi-dinh-so-148-2018-nd-cp-sua-doi-bo-sung-mot-so-dieu-cua-nghi-dinh-so-05-2015-nd-cp-ngay-12-01-2015-cua-chinh-phu-quy-dinh-chi-tiet-va-huong-dan-thi-hanh-mot-so-noi-dung-cua-bo-luat-lao-dong--131643",
     "source_format": "html",
     "source_dataset": "https://huggingface.co/datasets/th1nhng0/vietnamese-legal-documents",
     "source_dataset_id": "131643",
     "scope_tier": "near",
     "note": "Lấy từ bộ dữ liệu HF (crawl vbpl.vn); source_url dựng theo mẫu vbpl.vn, chưa mở kiểm tra.",
-    "document_id": "nd-148-2018-nd-cp-v1"
+    "document_id": "nd-148-2018-nd-cp-v1",
+    "expiry_date": "2021-02-01",
+    "repealed_by": "nd-145-2020-nd-cp-v1__dieu-114__k2__0"
   },
   {
     "document_number": "142/2018/NĐ-CP",
@@ -6822,14 +6870,16 @@
     "issuing_authority": "Chính phủ",
     "issued_date": "2018-09-13",
     "effective_date": "2018-11-01",
-    "legal_status": "con_hieu_luc",
+    "legal_status": "het_hieu_luc",
     "source_url": "https://vbpl.vn/van-ban/chi-tiet/nghi-dinh-so-121-2018-nd-cp-sua-doi-bo-sung-mot-so-dieu-cua-nghi-dinh-so-49-2013-nd-cp-ngay-14-5-2013-cua-chinh-phu-quy-dinh-chi-tiet-thi-hanh-mot-so-dieu-cua-bo-luat-lao-dong-ve-tien-luong--131010",
     "source_format": "html",
     "source_dataset": "https://huggingface.co/datasets/th1nhng0/vietnamese-legal-documents",
     "source_dataset_id": "131010",
     "scope_tier": "near",
     "note": "Lấy từ bộ dữ liệu HF (crawl vbpl.vn); source_url dựng theo mẫu vbpl.vn, chưa mở kiểm tra.",
-    "document_id": "nd-121-2018-nd-cp-v1"
+    "document_id": "nd-121-2018-nd-cp-v1",
+    "expiry_date": "2021-02-01",
+    "repealed_by": "nd-145-2020-nd-cp-v1__dieu-114__k2__0"
   },
   {
     "document_number": "95/2018/NĐ-CP",
@@ -6934,14 +6984,16 @@
     "issuing_authority": "Chính phủ",
     "issued_date": "2017-12-07",
     "effective_date": "2018-01-25",
-    "legal_status": "con_hieu_luc",
+    "legal_status": "het_hieu_luc",
     "source_url": "https://vbpl.vn/van-ban/chi-tiet/nghi-dinh-so-141-2017-nd-cp-quy-dinh-muc-luong-toi-thieu-vung-doi-voi-nguoi-lao-dong-lam-viec-theo-hop-dong-lao-dong--126319",
     "source_format": "html",
     "source_dataset": "https://huggingface.co/datasets/th1nhng0/vietnamese-legal-documents",
     "source_dataset_id": "126319",
     "scope_tier": "near",
     "note": "Lấy từ bộ dữ liệu HF (crawl vbpl.vn); source_url dựng theo mẫu vbpl.vn, chưa mở kiểm tra.",
-    "document_id": "nd-141-2017-nd-cp-v1"
+    "document_id": "nd-141-2017-nd-cp-v1",
+    "expiry_date": "2019-01-01",
+    "repealed_by": "nd-157-2018-nd-cp-v1__dieu-6__k1__0"
   },
   {
     "document_number": "10/2017/NĐ-CP",
@@ -7078,14 +7130,16 @@
     "issuing_authority": "Chính phủ",
     "issued_date": "2016-02-03",
     "effective_date": "2016-04-01",
-    "legal_status": "het_hieu_luc_mot_phan",
+    "legal_status": "het_hieu_luc",
     "source_url": "https://vbpl.vn/van-ban/chi-tiet/nghi-dinh-so-11-2016-nd-cp-quy-dinh-chi-tiet-thi-hanh-mot-so-dieu-cua-bo-luat-lao-dong-ve-lao-dong-nuoc-ngoai-lam-viec-tai-viet-nam--97142",
     "source_format": "html",
     "source_dataset": "https://huggingface.co/datasets/th1nhng0/vietnamese-legal-documents",
     "source_dataset_id": "97142",
     "scope_tier": "near",
     "note": "Lấy từ bộ dữ liệu HF (crawl vbpl.vn); source_url dựng theo mẫu vbpl.vn, chưa mở kiểm tra.",
-    "document_id": "nd-11-2016-nd-cp-v1"
+    "document_id": "nd-11-2016-nd-cp-v1",
+    "expiry_date": "2021-02-15",
+    "repealed_by": "nd-152-2020-nd-cp-v1__dieu-29__k2__0"
   },
   {
     "document_number": "07/2016/NĐ-CP",
@@ -7110,14 +7164,16 @@
     "issuing_authority": "Chính phủ",
     "issued_date": "2015-10-01",
     "effective_date": "2015-11-15",
-    "legal_status": "con_hieu_luc",
+    "legal_status": "het_hieu_luc",
     "source_url": "https://vbpl.vn/van-ban/chi-tiet/nghi-dinh-so-85-2015-nd-cp-quy-dinh-chi-tiet-mot-so-dieu-cua-bo-luat-lao-dong-ve-chinh-sach-doi-voi-lao-dong-nu--84922",
     "source_format": "html",
     "source_dataset": "https://huggingface.co/datasets/th1nhng0/vietnamese-legal-documents",
     "source_dataset_id": "84922",
     "scope_tier": "near",
     "note": "Lấy từ bộ dữ liệu HF (crawl vbpl.vn); source_url dựng theo mẫu vbpl.vn, chưa mở kiểm tra.",
-    "document_id": "nd-85-2015-nd-cp-v1"
+    "document_id": "nd-85-2015-nd-cp-v1",
+    "expiry_date": "2021-02-01",
+    "repealed_by": "nd-145-2020-nd-cp-v1__dieu-114__k2__0"
   },
   {
     "document_number": "05/2015/NĐ-CP",
@@ -7126,14 +7182,16 @@
     "issuing_authority": "Chính phủ",
     "issued_date": "2015-01-12",
     "effective_date": "2015-03-01",
-    "legal_status": "het_hieu_luc_mot_phan",
+    "legal_status": "het_hieu_luc",
     "source_url": "https://vbpl.vn/van-ban/chi-tiet/nghi-dinh-so-05-2015-nd-cp-quy-dinh-chi-tiet-va-huong-dan-thi-hanh-mot-so-noi-dung-cua-bo-luat-lao-dong--48298",
     "source_format": "html",
     "source_dataset": "https://huggingface.co/datasets/th1nhng0/vietnamese-legal-documents",
     "source_dataset_id": "48298",
     "scope_tier": "near",
     "note": "Lấy từ bộ dữ liệu HF (crawl vbpl.vn); source_url dựng theo mẫu vbpl.vn, chưa mở kiểm tra.",
-    "document_id": "nd-05-2015-nd-cp-v1"
+    "document_id": "nd-05-2015-nd-cp-v1",
+    "expiry_date": "2021-02-01",
+    "repealed_by": "nd-145-2020-nd-cp-v1__dieu-114__k2__0"
   },
   {
     "document_number": "75/2014/NĐ-CP",
@@ -7158,14 +7216,16 @@
     "issuing_authority": "Chính phủ",
     "issued_date": "2014-07-23",
     "effective_date": "2014-09-15",
-    "legal_status": "con_hieu_luc",
+    "legal_status": "het_hieu_luc",
     "source_url": "https://vbpl.vn/van-ban/chi-tiet/nghi-dinh-so-73-2014-nd-cp-sua-doi-bo-sung-dieu-29-nghi-dinh-so-55-2013-nd-cp-ngay-22-thang-5-nam-2013-cua-chinh-phu-quy-dinh-chi-tiet-thi-hanh-khoan-3-dieu-54-cua-bo-luat-lao-dong-ve-viec-cap-phep-hoat-dong-cho-thue-lai-lao-dong-viec-ky-quy-va-danh-muc-cong-viec-duoc-thuc-hien-cho-thue-lai-lao-dong--36843",
     "source_format": "html",
     "source_dataset": "https://huggingface.co/datasets/th1nhng0/vietnamese-legal-documents",
     "source_dataset_id": "36843",
     "scope_tier": "near",
     "note": "Lấy từ bộ dữ liệu HF (crawl vbpl.vn); source_url dựng theo mẫu vbpl.vn, chưa mở kiểm tra.",
-    "document_id": "nd-73-2014-nd-cp-v1"
+    "document_id": "nd-73-2014-nd-cp-v1",
+    "expiry_date": "2019-05-05",
+    "repealed_by": "nd-29-2019-nd-cp-v1__dieu-28__k2__0"
   },
   {
     "document_number": "71/2014/NĐ-CP",
@@ -7190,14 +7250,16 @@
     "issuing_authority": "Chính phủ",
     "issued_date": "2014-07-09",
     "effective_date": "2014-08-25",
-    "legal_status": "con_hieu_luc",
+    "legal_status": "het_hieu_luc",
     "source_url": "https://vbpl.vn/van-ban/chi-tiet/nghi-dinh-so-68-2014-nd-cp-sua-doi-bo-sung-mot-so-dieu-cua-nghi-dinh-so-45-2007-nd-cp-ngay-27-thang-3-nam-2007-cua-chinh-phu-quy-dinh-chi-tiet-thi-hanh-mot-so-dieu-cua-luat-kinh-doanh-bao-hiem--36771",
     "source_format": "html",
     "source_dataset": "https://huggingface.co/datasets/th1nhng0/vietnamese-legal-documents",
     "source_dataset_id": "36771",
     "scope_tier": "near",
     "note": "Lấy từ bộ dữ liệu HF (crawl vbpl.vn); source_url dựng theo mẫu vbpl.vn, chưa mở kiểm tra.",
-    "document_id": "nd-68-2014-nd-cp-v1"
+    "document_id": "nd-68-2014-nd-cp-v1",
+    "expiry_date": "2016-07-01",
+    "repealed_by": "nd-73-2016-nd-cp-v1__dieu-115__k2__0"
   },
   {
     "document_number": "27/2014/NĐ-CP",
@@ -7206,14 +7268,16 @@
     "issuing_authority": "Chính phủ",
     "issued_date": "2014-04-07",
     "effective_date": "2014-05-25",
-    "legal_status": "con_hieu_luc",
+    "legal_status": "het_hieu_luc",
     "source_url": "https://vbpl.vn/van-ban/chi-tiet/nghi-dinh-so-27-2014-nd-cp-quy-dinh-chi-tiet-thi-hanh-mot-so-dieu-cua-bo-luat-lao-dong-ve-lao-dong-la-nguoi-giup-viec-gia-dinh--34095",
     "source_format": "html",
     "source_dataset": "https://huggingface.co/datasets/th1nhng0/vietnamese-legal-documents",
     "source_dataset_id": "34095",
     "scope_tier": "near",
     "note": "Lấy từ bộ dữ liệu HF (crawl vbpl.vn); source_url dựng theo mẫu vbpl.vn, chưa mở kiểm tra.",
-    "document_id": "nd-27-2014-nd-cp-v1"
+    "document_id": "nd-27-2014-nd-cp-v1",
+    "expiry_date": "2021-02-01",
+    "repealed_by": "nd-145-2020-nd-cp-v1__dieu-114__k2__0"
   },
   {
     "document_number": "03/2014/NĐ-CP",
@@ -7222,14 +7286,16 @@
     "issuing_authority": "Chính phủ",
     "issued_date": "2014-01-16",
     "effective_date": "2014-03-15",
-    "legal_status": "het_hieu_luc_mot_phan",
+    "legal_status": "het_hieu_luc",
     "source_url": "https://vbpl.vn/van-ban/chi-tiet/nghi-dinh-so-03-2014-nd-cp-quy-dinh-chi-tiet-thi-hanh-mot-so-dieu-cua-bo-luat-lao-dong-ve-viec-lam--33381",
     "source_format": "html",
     "source_dataset": "https://huggingface.co/datasets/th1nhng0/vietnamese-legal-documents",
     "source_dataset_id": "33381",
     "scope_tier": "near",
     "note": "Lấy từ bộ dữ liệu HF (crawl vbpl.vn); source_url dựng theo mẫu vbpl.vn, chưa mở kiểm tra.",
-    "document_id": "nd-03-2014-nd-cp-v1"
+    "document_id": "nd-03-2014-nd-cp-v1",
+    "expiry_date": "2021-02-01",
+    "repealed_by": "nd-145-2020-nd-cp-v1__dieu-114__k2__0"
   },
   {
     "document_number": "01/2014/NĐ-CP",
@@ -7270,14 +7336,16 @@
     "issuing_authority": "Chính phủ",
     "issued_date": "2013-05-14",
     "effective_date": "2013-07-01",
-    "legal_status": "het_hieu_luc_mot_phan",
+    "legal_status": "het_hieu_luc",
     "source_url": "https://vbpl.vn/van-ban/chi-tiet/nghi-dinh-so-49-2013-nd-cp-huong-dan-bo-luat-lao-dong-ve-tien-luong--30466",
     "source_format": "html",
     "source_dataset": "https://huggingface.co/datasets/th1nhng0/vietnamese-legal-documents",
     "source_dataset_id": "30466",
     "scope_tier": "near",
     "note": "Lấy từ bộ dữ liệu HF (crawl vbpl.vn); source_url dựng theo mẫu vbpl.vn, chưa mở kiểm tra.",
-    "document_id": "nd-49-2013-nd-cp-v1"
+    "document_id": "nd-49-2013-nd-cp-v1",
+    "expiry_date": "2021-02-01",
+    "repealed_by": "nd-145-2020-nd-cp-v1__dieu-114__k2__0"
   },
   {
     "document_number": "45/2013/NĐ-CP",
@@ -7286,14 +7354,16 @@
     "issuing_authority": "Chính phủ",
     "issued_date": "2013-05-10",
     "effective_date": "2013-07-01",
-    "legal_status": "het_hieu_luc_mot_phan",
+    "legal_status": "het_hieu_luc",
     "source_url": "https://vbpl.vn/van-ban/chi-tiet/nghi-dinh-so-45-2013-nd-cp-quy-dinh-chi-tiet-mot-so-dieu-cua-bo-luat-lao-dong-ve-thoi-gio-lam-viec-thoi-gio-nghi-ngoi-va-an-toan-lao-dong-ve-sinh-lao-dong--30460",
     "source_format": "html",
     "source_dataset": "https://huggingface.co/datasets/th1nhng0/vietnamese-legal-documents",
     "source_dataset_id": "30460",
     "scope_tier": "near",
     "note": "Lấy từ bộ dữ liệu HF (crawl vbpl.vn); source_url dựng theo mẫu vbpl.vn, chưa mở kiểm tra.",
-    "document_id": "nd-45-2013-nd-cp-v1"
+    "document_id": "nd-45-2013-nd-cp-v1",
+    "expiry_date": "2021-02-01",
+    "repealed_by": "nd-145-2020-nd-cp-v1__dieu-114__k2__0"
   },
   {
     "document_number": "46/2013/NĐ-CP",
@@ -7302,14 +7372,16 @@
     "issuing_authority": "Chính phủ",
     "issued_date": "2013-05-10",
     "effective_date": "2013-07-01",
-    "legal_status": "het_hieu_luc_mot_phan",
+    "legal_status": "het_hieu_luc",
     "source_url": "https://vbpl.vn/van-ban/chi-tiet/nghi-dinh-so-46-2013-nd-cp-huong-dan-bo-luat-lao-dong-ve-tranh-chap-lao-dong--30467",
     "source_format": "html",
     "source_dataset": "https://huggingface.co/datasets/th1nhng0/vietnamese-legal-documents",
     "source_dataset_id": "30467",
     "scope_tier": "near",
     "note": "Lấy từ bộ dữ liệu HF (crawl vbpl.vn); source_url dựng theo mẫu vbpl.vn, chưa mở kiểm tra.",
-    "document_id": "nd-46-2013-nd-cp-v1"
+    "document_id": "nd-46-2013-nd-cp-v1",
+    "expiry_date": "2021-02-01",
+    "repealed_by": "nd-145-2020-nd-cp-v1__dieu-114__k2__0"
   },
   {
     "document_number": "44/2013/NĐ-CP",
@@ -7318,14 +7390,16 @@
     "issuing_authority": "Chính phủ",
     "issued_date": "2013-05-10",
     "effective_date": "2013-07-01",
-    "legal_status": "con_hieu_luc",
+    "legal_status": "het_hieu_luc",
     "source_url": "https://vbpl.vn/van-ban/chi-tiet/nghi-dinh-so-44-2013-nd-cp-quy-dinh-chi-tiet-thi-hanh-mot-so-dieu-cua-bo-luat-lao-dong-ve-hop-dong-lao-dong--32526",
     "source_format": "html",
     "source_dataset": "https://huggingface.co/datasets/th1nhng0/vietnamese-legal-documents",
     "source_dataset_id": "32526",
     "scope_tier": "near",
     "note": "Lấy từ bộ dữ liệu HF (crawl vbpl.vn); source_url dựng theo mẫu vbpl.vn, chưa mở kiểm tra.",
-    "document_id": "nd-44-2013-nd-cp-v1"
+    "document_id": "nd-44-2013-nd-cp-v1",
+    "expiry_date": "2021-02-01",
+    "repealed_by": "nd-145-2020-nd-cp-v1__dieu-114__k2__0"
   },
   {
     "document_number": "41/2013/NĐ-CP",
@@ -7334,14 +7408,16 @@
     "issuing_authority": "Chính phủ",
     "issued_date": "2013-05-08",
     "effective_date": "2013-06-23",
-    "legal_status": "con_hieu_luc",
+    "legal_status": "het_hieu_luc",
     "source_url": "https://vbpl.vn/van-ban/chi-tiet/nghi-dinh-so-41-2013-nd-cp-quy-dinh-chi-tiet-thi-hanh-dieu-220-cua-bo-luat-lao-dong-ve-danh-muc-don-vi-su-dung-lao-dong-khong-duoc-dinh-cong-va-giai-quyet-yeu-cau-cua-tap-the-lao-dong-o-don-vi-su-dung-lao-dong-khong-duoc-dinh-cong--30472",
     "source_format": "html",
     "source_dataset": "https://huggingface.co/datasets/th1nhng0/vietnamese-legal-documents",
     "source_dataset_id": "30472",
     "scope_tier": "near",
     "note": "Lấy từ bộ dữ liệu HF (crawl vbpl.vn); source_url dựng theo mẫu vbpl.vn, chưa mở kiểm tra.",
-    "document_id": "nd-41-2013-nd-cp-v1"
+    "document_id": "nd-41-2013-nd-cp-v1",
+    "expiry_date": "2021-02-01",
+    "repealed_by": "nd-145-2020-nd-cp-v1__dieu-114__k2__0"
   },
   {
     "document_number": "81/2012/NĐ-CP",
@@ -7398,14 +7474,16 @@
     "issuing_authority": "Chính phủ",
     "issued_date": "2011-12-28",
     "effective_date": "2012-02-15",
-    "legal_status": "het_hieu_luc_mot_phan",
+    "legal_status": "het_hieu_luc",
     "source_url": "https://vbpl.vn/van-ban/chi-tiet/nghi-dinh-so-123-2011-nd-cp-quy-dinh-chi-tiet-thi-hanh-mot-so-dieu-cua-luat-sua-doi-bo-sung-mot-so-dieu-cua-luat-kinh-doanh-bao-hiem-va-sua-doi-bo-sung-mot-so-dieu-cua-nghi-dinh-so-45-2007-nd-cp-ngay-27-thang-3-nam-2007-cua-chinh-phu-quy-dinh-chi-tiet-thi-hanh-mot-so-dieu-cua-luat-kinh-doanh-bao-hiem--27262",
     "source_format": "html",
     "source_dataset": "https://huggingface.co/datasets/th1nhng0/vietnamese-legal-documents",
     "source_dataset_id": "27262",
     "scope_tier": "near",
     "note": "Lấy từ bộ dữ liệu HF (crawl vbpl.vn); source_url dựng theo mẫu vbpl.vn, chưa mở kiểm tra.",
-    "document_id": "nd-123-2011-nd-cp-v1"
+    "document_id": "nd-123-2011-nd-cp-v1",
+    "expiry_date": "2016-07-01",
+    "repealed_by": "nd-73-2016-nd-cp-v1__dieu-115__k2__0"
   },
   {
     "document_number": "119/2011/NĐ-CP",
@@ -7462,14 +7540,16 @@
     "issuing_authority": "Chính phủ",
     "issued_date": "2010-08-16",
     "effective_date": "2010-10-01",
-    "legal_status": "con_hieu_luc",
+    "legal_status": "het_hieu_luc",
     "source_url": "https://vbpl.vn/van-ban/chi-tiet/nghi-dinh-so-88-2010-nd-cp-quy-dinh-chi-tiet-huong-dan-thi-hanh-mot-so-dieu-cua-luat-so-huu-tri-tue-va-luat-sua-doi-bo-sung-mot-so-dieu-cua-luat-so-huu-tri-tue-ve-quyen-doi-voi-giong-cay-trong--25653",
     "source_format": "html",
     "source_dataset": "https://huggingface.co/datasets/th1nhng0/vietnamese-legal-documents",
     "source_dataset_id": "25653",
     "scope_tier": "near",
     "note": "Lấy từ bộ dữ liệu HF (crawl vbpl.vn); source_url dựng theo mẫu vbpl.vn, chưa mở kiểm tra.",
-    "document_id": "nd-88-2010-nd-cp-v1"
+    "document_id": "nd-88-2010-nd-cp-v1",
+    "expiry_date": "2023-11-15",
+    "repealed_by": "nd-79-2023-nd-cp-v1__dieu-36__k2__0"
   },
   {
     "document_number": "68/2009/NĐ-CP",
@@ -7510,14 +7590,16 @@
     "issuing_authority": "Chính phủ",
     "issued_date": "2007-03-27",
     "effective_date": "2007-04-30",
-    "legal_status": "het_hieu_luc_mot_phan",
+    "legal_status": "het_hieu_luc",
     "source_url": "https://vbpl.vn/van-ban/chi-tiet/nghi-dinh-so-45-2007-nd-cp-quy-dinh-chi-tiet-thi-hanh-mot-so-dieu-cua-luat-kinh-doanh-bao-hiem--14392",
     "source_format": "html",
     "source_dataset": "https://huggingface.co/datasets/th1nhng0/vietnamese-legal-documents",
     "source_dataset_id": "14392",
     "scope_tier": "near",
     "note": "Lấy từ bộ dữ liệu HF (crawl vbpl.vn); source_url dựng theo mẫu vbpl.vn, chưa mở kiểm tra.",
-    "document_id": "nd-45-2007-nd-cp-v1"
+    "document_id": "nd-45-2007-nd-cp-v1",
+    "expiry_date": "2016-07-01",
+    "repealed_by": "nd-73-2016-nd-cp-v1__dieu-115__k2__0"
   },
   {
     "document_number": "158/2006/NĐ-CP",
@@ -10342,14 +10424,16 @@
     "issuing_authority": "Bộ Tài chính",
     "issued_date": "2015-12-31",
     "effective_date": "2016-02-14",
-    "legal_status": "con_hieu_luc",
+    "legal_status": "het_hieu_luc",
     "source_url": "https://vbpl.vn/van-ban/chi-tiet/thong-tu-so-217-2015-tt-btc-huong-dan-thu-tuc-hai-quan-quan-ly-thue-doi-voi-hoat-dong-thuong-mai-bien-gioi-cua-thuong-nhan-va-cu-dan-bien-gioi-theo-quyet-dinh-so-52-2015-qd-ttg-ngay-20-10-2015-cua-thu-tuong-chinh-phu--110934",
     "source_format": "html",
     "source_dataset": "https://huggingface.co/datasets/th1nhng0/vietnamese-legal-documents",
     "source_dataset_id": "110934",
     "scope_tier": "near",
     "note": "Lấy từ bộ dữ liệu HF (crawl vbpl.vn); source_url dựng theo mẫu vbpl.vn, chưa mở kiểm tra.",
-    "document_id": "tt-217-2015-tt-btc-v1"
+    "document_id": "tt-217-2015-tt-btc-v1",
+    "expiry_date": "2020-01-01",
+    "repealed_by": "tt-80-2019-tt-btc-v1__dieu-12__k2__0"
   },
   {
     "document_number": "218/2015/TT-BTC",
@@ -10838,14 +10922,16 @@
     "issuing_authority": "Bộ Tài chính",
     "issued_date": "2014-11-14",
     "effective_date": "2015-01-01",
-    "legal_status": "con_hieu_luc",
+    "legal_status": "het_hieu_luc",
     "source_url": "https://vbpl.vn/van-ban/chi-tiet/thong-tu-so-170-2014-tt-btc-huong-dan-ke-toan-ap-dung-cho-quy-tich-luy-tra-no--38279",
     "source_format": "html",
     "source_dataset": "https://huggingface.co/datasets/th1nhng0/vietnamese-legal-documents",
     "source_dataset_id": "38279",
     "scope_tier": "near",
     "note": "Lấy từ bộ dữ liệu HF (crawl vbpl.vn); source_url dựng theo mẫu vbpl.vn, chưa mở kiểm tra.",
-    "document_id": "tt-170-2014-tt-btc-v1"
+    "document_id": "tt-170-2014-tt-btc-v1",
+    "expiry_date": "2019-01-01",
+    "repealed_by": "tt-109-2018-tt-btc-v1__dieu-22__k2__0"
   },
   {
     "document_number": "146/2014/TT-BTC",
@@ -10854,14 +10940,16 @@
     "issuing_authority": "Bộ Tài chính",
     "issued_date": "2014-10-06",
     "effective_date": "2014-11-21",
-    "legal_status": "con_hieu_luc",
+    "legal_status": "het_hieu_luc",
     "source_url": "https://vbpl.vn/van-ban/chi-tiet/thong-tu-so-146-2014-tt-btc-huong-dan-che-do-tai-chinh-doi-voi-cong-ty-chung-khoan-cong-ty-quan-ly-quy--67995",
     "source_format": "html",
     "source_dataset": "https://huggingface.co/datasets/th1nhng0/vietnamese-legal-documents",
     "source_dataset_id": "67995",
     "scope_tier": "near",
     "note": "Lấy từ bộ dữ liệu HF (crawl vbpl.vn); source_url dựng theo mẫu vbpl.vn, chưa mở kiểm tra.",
-    "document_id": "tt-146-2014-tt-btc-v1"
+    "document_id": "tt-146-2014-tt-btc-v1",
+    "expiry_date": "2022-02-01",
+    "repealed_by": "tt-114-2021-tt-btc-v1__dieu-1__k0__0"
   },
   {
     "document_number": "134/2014/TT-BTC",
@@ -10870,14 +10958,16 @@
     "issuing_authority": "Bộ Tài chính",
     "issued_date": "2014-09-12",
     "effective_date": "2014-10-27",
-    "legal_status": "con_hieu_luc",
+    "legal_status": "het_hieu_luc",
     "source_url": "https://vbpl.vn/van-ban/chi-tiet/thong-tu-so-134-2014-tt-btc-huong-dan-thu-tuc-gia-han-thoi-han-nop-thue-va-hoan-thue-gia-tri-gia-tang-doi-voi-may-moc-thiet-bi-nhap-khau-de-tao-tai-san-co-dinh-cua-du-an-dau-tu--45750",
     "source_format": "html",
     "source_dataset": "https://huggingface.co/datasets/th1nhng0/vietnamese-legal-documents",
     "source_dataset_id": "45750",
     "scope_tier": "near",
     "note": "Lấy từ bộ dữ liệu HF (crawl vbpl.vn); source_url dựng theo mẫu vbpl.vn, chưa mở kiểm tra.",
-    "document_id": "tt-134-2014-tt-btc-v1"
+    "document_id": "tt-134-2014-tt-btc-v1",
+    "expiry_date": "2019-05-20",
+    "repealed_by": "tt-18-2019-tt-btc-v1__dieu-1__k0__0"
   },
   {
     "document_number": "23/2014/TT-BLĐTBXH",
@@ -11014,14 +11104,16 @@
     "issuing_authority": "Bộ Lao động - Thương binh và Xã hội",
     "issued_date": "2014-01-08",
     "effective_date": "2014-03-01",
-    "legal_status": "con_hieu_luc",
+    "legal_status": "het_hieu_luc",
     "source_url": "https://vbpl.vn/van-ban/chi-tiet/thong-tu-so-01-2014-tt-bldtbxh-quy-dinh-chi-tiet-va-huong-dan-thuc-hien-mot-so-dieu-cua-nghi-dinh-so-55-2013-nd-cp-ngay-22-5-2013-cua-chinh-phu-quy-dinh-chi-tiet-thi-hanh-khoan-3-dieu-54-cua-bo-luat-lao-dong-ve-viec-cap-phep-hoat-dong-cho-thue-lai-lao-dong-viec-ky-quy-va-danh-muc-cong-viec-duoc-thuc-hien-cho-thue-lai-lao-dong--37502",
     "source_format": "html",
     "source_dataset": "https://huggingface.co/datasets/th1nhng0/vietnamese-legal-documents",
     "source_dataset_id": "37502",
     "scope_tier": "near",
     "note": "Lấy từ bộ dữ liệu HF (crawl vbpl.vn); source_url dựng theo mẫu vbpl.vn, chưa mở kiểm tra.",
-    "document_id": "tt-01-2014-tt-bldtbxh-v1"
+    "document_id": "tt-01-2014-tt-bldtbxh-v1",
+    "expiry_date": "2019-05-05",
+    "repealed_by": "nd-29-2019-nd-cp-v1__dieu-28__k2__0"
   },
   {
     "document_number": "217/2013/TT-BTC",
@@ -11030,14 +11122,16 @@
     "issuing_authority": "Bộ Tài chính",
     "issued_date": "2013-12-31",
     "effective_date": "2014-03-01",
-    "legal_status": "con_hieu_luc",
+    "legal_status": "het_hieu_luc",
     "source_url": "https://vbpl.vn/van-ban/chi-tiet/thong-tu-so-217-2013-tt-btc-huong-dan-thuc-hien-xu-phat-vi-pham-hanh-chinh-trong-linh-vuc-chung-khoan-va-thi-truong-chung-khoan--38012",
     "source_format": "html",
     "source_dataset": "https://huggingface.co/datasets/th1nhng0/vietnamese-legal-documents",
     "source_dataset_id": "38012",
     "scope_tier": "near",
     "note": "Lấy từ bộ dữ liệu HF (crawl vbpl.vn); source_url dựng theo mẫu vbpl.vn, chưa mở kiểm tra.",
-    "document_id": "tt-217-2013-tt-btc-v1"
+    "document_id": "tt-217-2013-tt-btc-v1",
+    "expiry_date": "2021-02-15",
+    "repealed_by": "tt-117-2020-tt-btc-v1__dieu-5__k2__0"
   },
   {
     "document_number": "38/2013/TT-NHNN",
@@ -11062,14 +11156,16 @@
     "issuing_authority": "Bộ Tài chính",
     "issued_date": "2013-12-31",
     "effective_date": "2014-01-01",
-    "legal_status": "het_hieu_luc_mot_phan",
+    "legal_status": "het_hieu_luc",
     "source_url": "https://vbpl.vn/van-ban/chi-tiet/thong-tu-so-219-2013-tt-btc-huong-dan-thi-hanh-luat-thue-gia-tri-gia-tang-va-nghi-dinh-so-209-2013-nd-cp-ngay-18-12-2013-cua-chinh-phu-quy-dinh-chi-tiet-va-huong-dan-thi-hanh-mot-so-dieu-luat-thue-gia-tri-gia-tang--44778",
     "source_format": "html",
     "source_dataset": "https://huggingface.co/datasets/th1nhng0/vietnamese-legal-documents",
     "source_dataset_id": "44778",
     "scope_tier": "near",
     "note": "Lấy từ bộ dữ liệu HF (crawl vbpl.vn); source_url dựng theo mẫu vbpl.vn, chưa mở kiểm tra.",
-    "document_id": "tt-219-2013-tt-btc-v1"
+    "document_id": "tt-219-2013-tt-btc-v1",
+    "expiry_date": "2025-07-01",
+    "repealed_by": "tt-69-2025-tt-btc-v1__dieu-10__k2__0"
   },
   {
     "document_number": "33/2013/TT-NHNN",
@@ -11238,14 +11334,16 @@
     "issuing_authority": "Bộ Tài chính",
     "issued_date": "2012-10-23",
     "effective_date": "2013-01-01",
-    "legal_status": "con_hieu_luc",
+    "legal_status": "het_hieu_luc",
     "source_url": "https://vbpl.vn/van-ban/chi-tiet/thong-tu-so-178-2012-tt-btc-huong-dan-ke-toan-ap-dung-cho-bao-hiem-xa-hoi-viet-nam--28013",
     "source_format": "html",
     "source_dataset": "https://huggingface.co/datasets/th1nhng0/vietnamese-legal-documents",
     "source_dataset_id": "28013",
     "scope_tier": "near",
     "note": "Lấy từ bộ dữ liệu HF (crawl vbpl.vn); source_url dựng theo mẫu vbpl.vn, chưa mở kiểm tra.",
-    "document_id": "tt-178-2012-tt-btc-v1"
+    "document_id": "tt-178-2012-tt-btc-v1",
+    "expiry_date": "2019-01-01",
+    "repealed_by": "tt-102-2018-tt-btc-v1__dieu-8__k2__0"
   },
   {
     "document_number": "175/2012/TT-BTC",
@@ -11350,14 +11448,16 @@
     "issuing_authority": "Bộ Tài chính",
     "issued_date": "2011-12-20",
     "effective_date": "2012-03-01",
-    "legal_status": "con_hieu_luc",
+    "legal_status": "het_hieu_luc",
     "source_url": "https://vbpl.vn/van-ban/chi-tiet/thong-tu-so-190-2011-tt-btc-quy-dinh-mau-to-khai-phu-luc-to-khai-hang-hoa-xuat-khau-nhap-khau-phi-mau-dich-va-che-do-in-phat-hanh-quan-ly-su-dung-to-khai-phu-luc-to-khai-hang-hoa-xuat-khau-nhap-khau-phi-mau-dich--110142",
     "source_format": "html",
     "source_dataset": "https://huggingface.co/datasets/th1nhng0/vietnamese-legal-documents",
     "source_dataset_id": "110142",
     "scope_tier": "near",
     "note": "Lấy từ bộ dữ liệu HF (crawl vbpl.vn); source_url dựng theo mẫu vbpl.vn, chưa mở kiểm tra.",
-    "document_id": "tt-190-2011-tt-btc-v1"
+    "document_id": "tt-190-2011-tt-btc-v1",
+    "expiry_date": "2015-04-01",
+    "repealed_by": "tt-38-2015-tt-btc-v1__dieu-149__k2__0"
   },
   {
     "document_number": "169/2011/TT-BTC",
@@ -11382,14 +11482,16 @@
     "issuing_authority": "Bộ Tài chính",
     "issued_date": "2011-11-21",
     "effective_date": "2012-01-15",
-    "legal_status": "con_hieu_luc",
+    "legal_status": "het_hieu_luc",
     "source_url": "https://vbpl.vn/van-ban/chi-tiet/thong-tu-so-168-2011-tt-btc-huong-dan-thong-ke-nha-nuoc-ve-hai-quan-doi-voi-hang-hoa-xuat-khau-nhap-khau--27112",
     "source_format": "html",
     "source_dataset": "https://huggingface.co/datasets/th1nhng0/vietnamese-legal-documents",
     "source_dataset_id": "27112",
     "scope_tier": "near",
     "note": "Lấy từ bộ dữ liệu HF (crawl vbpl.vn); source_url dựng theo mẫu vbpl.vn, chưa mở kiểm tra.",
-    "document_id": "tt-168-2011-tt-btc-v1"
+    "document_id": "tt-168-2011-tt-btc-v1",
+    "expiry_date": "2020-08-01",
+    "repealed_by": "tt-52-2020-tt-btc-v1__dieu-33__k2__0"
   },
   {
     "document_number": "125/2011/TT-BTC",
@@ -11558,14 +11660,16 @@
     "issuing_authority": "Bộ Tài chính",
     "issued_date": "2010-09-28",
     "effective_date": "2011-01-01",
-    "legal_status": "con_hieu_luc",
+    "legal_status": "het_hieu_luc",
     "source_url": "https://vbpl.vn/van-ban/chi-tiet/thong-tu-so-152-2010-tt-btc-huong-dan-ke-toan-ap-dung-doi-voi-trung-tam-luu-ky-chung-khoan-viet-nam--25714",
     "source_format": "html",
     "source_dataset": "https://huggingface.co/datasets/th1nhng0/vietnamese-legal-documents",
     "source_dataset_id": "25714",
     "scope_tier": "near",
     "note": "Lấy từ bộ dữ liệu HF (crawl vbpl.vn); source_url dựng theo mẫu vbpl.vn, chưa mở kiểm tra.",
-    "document_id": "tt-152-2010-tt-btc-v1"
+    "document_id": "tt-152-2010-tt-btc-v1",
+    "expiry_date": "2020-02-10",
+    "repealed_by": "tt-89-2019-tt-btc-v1__dieu-7__k1__0"
   },
   {
     "document_number": "149/2010/TT-BTC",
@@ -13190,14 +13294,16 @@
     "issuing_authority": "Chính phủ",
     "issued_date": "2020-12-18",
     "effective_date": "2021-01-04",
-    "legal_status": "con_hieu_luc",
+    "legal_status": "het_hieu_luc",
     "source_url": "https://vbpl.vn/van-ban/chi-tiet/nghi-dinh-so-146-2020-nd-cp-sua-doi-bo-sung-dieu-5-nghi-dinh-so-20-2011-nd-cp-ngay-23-thang-3-nam-2011-cua-chinh-phu-quy-dinh-chi-tiet-va-huong-dan-thi-hanh-nghi-quyet-so-55-2010-qh12-ngay-24-thang-11-nam-2010-cua-quoc-hoi-ve-mien-giam-thue-su-dung-dat-nong-nghiep--149233",
     "source_format": "html",
     "source_dataset": "https://huggingface.co/datasets/th1nhng0/vietnamese-legal-documents",
     "source_dataset_id": "149233",
     "scope_tier": "related",
     "note": "Lấy từ bộ dữ liệu HF (crawl vbpl.vn); source_url dựng theo mẫu vbpl.vn, chưa mở kiểm tra.",
-    "document_id": "nd-146-2020-nd-cp-v1"
+    "document_id": "nd-146-2020-nd-cp-v1",
+    "expiry_date": "2026-01-01",
+    "repealed_by": "nd-292-2025-nd-cp-v1__dieu-5__k1__0"
   },
   {
     "document_number": "103/2020/NĐ-CP",
@@ -13318,14 +13424,16 @@
     "issuing_authority": "Chính phủ",
     "issued_date": "2020-03-01",
     "effective_date": "2020-04-15",
-    "legal_status": "con_hieu_luc",
+    "legal_status": "het_hieu_luc",
     "source_url": "https://vbpl.vn/van-ban/chi-tiet/nghi-dinh-so-28-2020-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-trong-linh-vuc-lao-dong-bao-hiem-xa-hoi-dua-nguoi-lao-dong-viet-nam-di-lam-viec-o-nuoc-ngoai-theo-hop-dong--141147",
     "source_format": "html",
     "source_dataset": "https://huggingface.co/datasets/th1nhng0/vietnamese-legal-documents",
     "source_dataset_id": "141147",
     "scope_tier": "related",
     "note": "Lấy từ bộ dữ liệu HF (crawl vbpl.vn); source_url dựng theo mẫu vbpl.vn, chưa mở kiểm tra.",
-    "document_id": "nd-28-2020-nd-cp-v1"
+    "document_id": "nd-28-2020-nd-cp-v1",
+    "expiry_date": "2022-01-17",
+    "repealed_by": "nd-12-2022-nd-cp-v1__dieu-62__k2__0"
   },
   {
     "document_number": "22/2020/NĐ-CP",
@@ -13414,14 +13522,16 @@
     "issuing_authority": "Chính phủ",
     "issued_date": "2019-05-20",
     "effective_date": "2019-07-01",
-    "legal_status": "con_hieu_luc",
+    "legal_status": "het_hieu_luc",
     "source_url": "https://vbpl.vn/van-ban/chi-tiet/nghi-dinh-so-44-2019-nd-cp-dieu-chinh-luong-huu-tro-cap-bao-hiem-xa-hoi-va-tro-cap-hang-thang--135400",
     "source_format": "html",
     "source_dataset": "https://huggingface.co/datasets/th1nhng0/vietnamese-legal-documents",
     "source_dataset_id": "135400",
     "scope_tier": "related",
     "note": "Lấy từ bộ dữ liệu HF (crawl vbpl.vn); source_url dựng theo mẫu vbpl.vn, chưa mở kiểm tra.",
-    "document_id": "nd-44-2019-nd-cp-v1"
+    "document_id": "nd-44-2019-nd-cp-v1",
+    "expiry_date": "2022-01-20",
+    "repealed_by": "nd-108-2021-nd-cp-v1__dieu-5__k2__0"
   },
   {
     "document_number": "153/2018/NĐ-CP",
@@ -13542,14 +13652,16 @@
     "issuing_authority": "Chính phủ",
     "issued_date": "2017-02-24",
     "effective_date": "2017-02-24",
-    "legal_status": "con_hieu_luc",
+    "legal_status": "het_hieu_luc",
     "source_url": "https://vbpl.vn/van-ban/chi-tiet/nghi-dinh-so-21-2017-nd-cp-sua-doi-bo-sung-mot-so-dieu-cua-nghi-dinh-so-20-2011-nd-cp-ngay-23-thang-3-nam-2011-cua-chinh-phu-quy-dinh-chi-tiet-va-huong-dan-thi-hanh-nghi-quyet-so-55-2010-qh12-ngay-24-thang-11-nam-2010-cua-quoc-hoi-ve-mien-giam-thue-su-dung-dat-nong-nghiep--120218",
     "source_format": "html",
     "source_dataset": "https://huggingface.co/datasets/th1nhng0/vietnamese-legal-documents",
     "source_dataset_id": "120218",
     "scope_tier": "related",
     "note": "Lấy từ bộ dữ liệu HF (crawl vbpl.vn); source_url dựng theo mẫu vbpl.vn, chưa mở kiểm tra.",
-    "document_id": "nd-21-2017-nd-cp-v1"
+    "document_id": "nd-21-2017-nd-cp-v1",
+    "expiry_date": "2026-01-01",
+    "repealed_by": "nd-292-2025-nd-cp-v1__dieu-5__k1__0"
   },
   {
     "document_number": "19/2017/NĐ-CP",
@@ -13606,14 +13718,16 @@
     "issuing_authority": "Chính phủ",
     "issued_date": "2016-10-04",
     "effective_date": "2017-01-01",
-    "legal_status": "het_hieu_luc_mot_phan",
+    "legal_status": "het_hieu_luc",
     "source_url": "https://vbpl.vn/van-ban/chi-tiet/nghi-dinh-so-139-2016-nd-cp-quy-dinh-ve-le-phi-mon-bai--114261",
     "source_format": "html",
     "source_dataset": "https://huggingface.co/datasets/th1nhng0/vietnamese-legal-documents",
     "source_dataset_id": "114261",
     "scope_tier": "related",
     "note": "Lấy từ bộ dữ liệu HF (crawl vbpl.vn); source_url dựng theo mẫu vbpl.vn, chưa mở kiểm tra.",
-    "document_id": "nd-139-2016-nd-cp-v1"
+    "document_id": "nd-139-2016-nd-cp-v1",
+    "expiry_date": "2026-01-01",
+    "repealed_by": "nd-362-2025-nd-cp-v1__dieu-6__k4__0"
   },
   {
     "document_number": "133/2016/NĐ-CP",
@@ -13846,14 +13960,16 @@
     "issuing_authority": "Chính phủ",
     "issued_date": "2015-07-22",
     "effective_date": "2015-09-15",
-    "legal_status": "con_hieu_luc",
+    "legal_status": "het_hieu_luc",
     "source_url": "https://vbpl.vn/van-ban/chi-tiet/nghi-dinh-so-63-2015-nd-cp-quy-dinh-chinh-sach-doi-voi-nguoi-lao-dong-doi-du-khi-sap-xep-lai-cong-ty-trach-nhiem-huu-han-mot-thanh-vien-do-nha-nuoc-lam-chu-so-huu--72046",
     "source_format": "html",
     "source_dataset": "https://huggingface.co/datasets/th1nhng0/vietnamese-legal-documents",
     "source_dataset_id": "72046",
     "scope_tier": "related",
     "note": "Lấy từ bộ dữ liệu HF (crawl vbpl.vn); source_url dựng theo mẫu vbpl.vn, chưa mở kiểm tra.",
-    "document_id": "nd-63-2015-nd-cp-v1"
+    "document_id": "nd-63-2015-nd-cp-v1",
+    "expiry_date": "2023-01-15",
+    "repealed_by": "nd-97-2022-nd-cp-v1__dieu-14__k2__0"
   },
   {
     "document_number": "34/2015/NĐ-CP",
@@ -14070,14 +14186,16 @@
     "issuing_authority": "Chính phủ",
     "issued_date": "2013-05-14",
     "effective_date": "2013-07-01",
-    "legal_status": "het_hieu_luc_mot_phan",
+    "legal_status": "het_hieu_luc",
     "source_url": "https://vbpl.vn/van-ban/chi-tiet/nghi-dinh-so-50-2013-nd-cp-quy-dinh-quan-ly-lao-dong-tien-luong-va-tien-thuong-doi-voi-nguoi-lao-dong-lam-viec-trong-cong-ty-trach-nhiem-huu-han-mot-thanh-vien-do-nha-nuoc-lam-chu-so-huu--30468",
     "source_format": "html",
     "source_dataset": "https://huggingface.co/datasets/th1nhng0/vietnamese-legal-documents",
     "source_dataset_id": "30468",
     "scope_tier": "related",
     "note": "Lấy từ bộ dữ liệu HF (crawl vbpl.vn); source_url dựng theo mẫu vbpl.vn, chưa mở kiểm tra.",
-    "document_id": "nd-50-2013-nd-cp-v1"
+    "document_id": "nd-50-2013-nd-cp-v1",
+    "expiry_date": "2016-08-01",
+    "repealed_by": "nd-51-2016-nd-cp-v1__dieu-10__k2__0"
   },
   {
     "document_number": "43/2013/NĐ-CP",
@@ -14278,14 +14396,16 @@
     "issuing_authority": "Chính phủ",
     "issued_date": "2011-03-23",
     "effective_date": "2011-05-15",
-    "legal_status": "het_hieu_luc_mot_phan",
+    "legal_status": "het_hieu_luc",
     "source_url": "https://vbpl.vn/van-ban/chi-tiet/nghi-dinh-so-20-2011-nd-cp-quy-dinh-chi-tiet-va-huong-dan-thi-hanh-nghi-quyet-so-55-2010-qh12-ngay-24-thang-11-nam-2010-cua-quoc-hoi-ve-mien-giam-thue-su-dung-dat-nong-nghiep--26225",
     "source_format": "html",
     "source_dataset": "https://huggingface.co/datasets/th1nhng0/vietnamese-legal-documents",
     "source_dataset_id": "26225",
     "scope_tier": "related",
     "note": "Lấy từ bộ dữ liệu HF (crawl vbpl.vn); source_url dựng theo mẫu vbpl.vn, chưa mở kiểm tra.",
-    "document_id": "nd-20-2011-nd-cp-v1"
+    "document_id": "nd-20-2011-nd-cp-v1",
+    "expiry_date": "2026-01-01",
+    "repealed_by": "nd-292-2025-nd-cp-v1__dieu-5__k1__0"
   },
   {
     "document_number": "10/2011/NĐ-CP",
@@ -14374,14 +14494,16 @@
     "issuing_authority": "Chính phủ",
     "issued_date": "2009-01-19",
     "effective_date": "2009-01-19",
-    "legal_status": "con_hieu_luc",
+    "legal_status": "het_hieu_luc",
     "source_url": "https://vbpl.vn/van-ban/chi-tiet/nghi-dinh-so-05-2009-nd-cp-quy-dinh-chi-tiet-thi-hanh-phap-lenh-thue-tai-nguyen-va-phap-lenh-sua-doi-bo-sung-dieu-6-phap-lenh-thue-tai-nguyen--34224",
     "source_format": "html",
     "source_dataset": "https://huggingface.co/datasets/th1nhng0/vietnamese-legal-documents",
     "source_dataset_id": "34224",
     "scope_tier": "related",
     "note": "Lấy từ bộ dữ liệu HF (crawl vbpl.vn); source_url dựng theo mẫu vbpl.vn, chưa mở kiểm tra.",
-    "document_id": "nd-05-2009-nd-cp-v1"
+    "document_id": "nd-05-2009-nd-cp-v1",
+    "expiry_date": "2010-07-01",
+    "repealed_by": "nd-50-2010-nd-cp-v1__dieu-7__k0__0"
   },
   {
     "document_number": "101/2008/NĐ-CP",
@@ -14422,14 +14544,16 @@
     "issuing_authority": "Chính phủ",
     "issued_date": "2007-08-01",
     "effective_date": "2007-08-29",
-    "legal_status": "con_hieu_luc",
+    "legal_status": "het_hieu_luc",
     "source_url": "https://vbpl.vn/van-ban/chi-tiet/nghi-dinh-so-126-2007-nd-cp-quy-dinh-chi-tiet-va-huong-dan-thi-hanh-mot-so-dieu-cua-luat-nguoi-lao-dong-viet-nam-di-lam-viec-o-nuoc-ngoai-theo-hop-dong--13759",
     "source_format": "html",
     "source_dataset": "https://huggingface.co/datasets/th1nhng0/vietnamese-legal-documents",
     "source_dataset_id": "13759",
     "scope_tier": "related",
     "note": "Lấy từ bộ dữ liệu HF (crawl vbpl.vn); source_url dựng theo mẫu vbpl.vn, chưa mở kiểm tra.",
-    "document_id": "nd-126-2007-nd-cp-v1"
+    "document_id": "nd-126-2007-nd-cp-v1",
+    "expiry_date": "2020-05-20",
+    "repealed_by": "nd-38-2020-nd-cp-v1__dieu-35__k2__0"
   },
   {
     "document_number": "110/2007/NĐ-CP",
@@ -15158,14 +15282,16 @@
     "issuing_authority": "Chính phủ",
     "issued_date": "1993-03-23",
     "effective_date": "1993-04-01",
-    "legal_status": "con_hieu_luc",
+    "legal_status": "het_hieu_luc",
     "source_url": "https://vbpl.vn/van-ban/chi-tiet/nghi-dinh-so-23-cp-quy-dinh-chi-tiet-thi-hanh-nghi-quyet-so-32-nq-ubtvqh9-ngay-10-3-93-cua-uy-ban-thuong-vu-quoc-hoi-ve-viec-bo-sung-phap-lenh-thue-thu-nhap-doi-voi-nguoi-co-thu-nhap-cao--10485",
     "source_format": "html",
     "source_dataset": "https://huggingface.co/datasets/th1nhng0/vietnamese-legal-documents",
     "source_dataset_id": "10485",
     "scope_tier": "related",
     "note": "Lấy từ bộ dữ liệu HF (crawl vbpl.vn); source_url dựng theo mẫu vbpl.vn, chưa mở kiểm tra.",
-    "document_id": "nd-23-cp-v1"
+    "document_id": "nd-23-cp-v1",
+    "expiry_date": "2015-11-15",
+    "repealed_by": "nd-85-2015-nd-cp-v1__dieu-13__k2__0"
   },
   {
     "document_number": "10-CP",

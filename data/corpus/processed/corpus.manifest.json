@@ -3,8 +3,8 @@
   "sources": {
     "data/doanh-nghiep/processed/chunks.jsonl": "e49f5cbe167c85f4fb3c47a9bf7c68dd614289ef4fc7e21b23b084334c4ee18b",
     "data/doanh-nghiep/processed/articles.jsonl": "8b3c60b3ead21cffb4fe226b0d03f752b28f339b0d060a8a18efe5c48cf6ce56",
-    "data/doanh-nghiep-mo-rong/processed/chunks.jsonl.gz": "56f608d1b304ea6a570813c34349ac87f542f98b7915424ea5cb01b0b963bf90",
-    "data/doanh-nghiep-mo-rong/registry/documents.json": "d9186dd2c3ac61d68ce659c40eb756d40463894b8ecaa7e26eea53b0078e1964"
+    "data/doanh-nghiep-mo-rong/processed/chunks.jsonl.gz": "a8bea47ebc485d049a633cc7a4d2b0cdca738adb86404452ea3bfde084d0114e",
+    "data/doanh-nghiep-mo-rong/registry/documents.json": "7ca51491f6b98ebe70f2a71a681771f87b7f0dc737efd7ecacb1295d70eefc98"
   },
   "document_count": 1008,
   "document_count_main": 8,
@@ -17,7 +17,7 @@
   "article_count_expanded": 18034,
   "chunks": {
     "file": "chunks.jsonl.gz",
-    "sha256_uncompressed": "ab2158fa830b3e4b5617795b62c3f9395c83e066e656c02d6d668960d0c70237"
+    "sha256_uncompressed": "84eca6f46a3cf189f043b2c7ee780c631e15ee357155f5b1454a4dbbc2e0534a"
   },
   "articles": {
     "file": "articles.jsonl.gz",

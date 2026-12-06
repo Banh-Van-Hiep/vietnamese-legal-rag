@@ -67,8 +67,8 @@ cần thêm gói tùy chọn `tiktoken` để đếm token; gói này chưa cài
 | --- | --- | --- |
 | `RAG_CHUNKS` | `data/corpus/processed/chunks.jsonl.gz` | Corpus gộp 1.008 văn bản (chính + mở rộng), đọc được `.jsonl` hoặc `.jsonl.gz`; đường dẫn tương đối tính từ gốc repo. |
 | `RAG_BM25_ONLY` | `false` | `true`: dựng BM25 từ chunks khi khởi động, bỏ Dense và rerank. |
-| `RAG_BM25_INDEX` | Không có | Bắt buộc với Hybrid; mẫu: `data/index/bm25/2026-12-06-01`. |
-| `RAG_DENSE_INDEX` | Không có | Bắt buộc với Hybrid; mẫu: `data/index/dense/2026-12-06-01`. |
+| `RAG_BM25_INDEX` | Không có | Bắt buộc với Hybrid; mẫu: `data/index/bm25/2026-12-06-02`. |
+| `RAG_DENSE_INDEX` | Không có | Bắt buộc với Hybrid; mẫu: `data/index/dense/2026-12-06-02`. |
 | `RAG_QDRANT_URL` | `http://localhost:6333` | Qdrant server cho Hybrid. |
 | `RAG_QDRANT_PATH` | Không đặt | Qdrant lưu cục bộ; nếu đặt sẽ ưu tiên hơn URL. |
 | `RAG_TOP_K` | `10` | Số kết quả truy xuất chuyển vào pipeline. |

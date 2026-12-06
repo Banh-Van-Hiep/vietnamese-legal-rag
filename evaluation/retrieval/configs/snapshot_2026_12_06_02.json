@@ -1,0 +1,23 @@
+[
+  {
+    "name": "bm25_k1.2_b0.75_priors",
+    "method": "bm25",
+    "priors": true
+  },
+  {
+    "name": "hybrid_k60_aiteamvn_w0.5-1_priors",
+    "method": "hybrid_rrf",
+    "rrf_k": 60,
+    "weights": [
+      0.5,
+      1.0
+    ],
+    "embedder": {
+      "type": "sentence_transformers",
+      "name": "AITeamVN/Vietnamese_Embedding",
+      "revision": "dea33aa1ab339f38d66ae0a40e6c40e0a9249568"
+    },
+    "embedding_cache": "data/index/cache/2026-12-06-02",
+    "priors": true
+  }
+]
