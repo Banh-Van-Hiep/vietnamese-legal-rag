@@ -14,6 +14,12 @@ python -m venv .venv
 
 ---
 
+## Quy tắc cho mọi phiên AI (Claude Code và agent khác)
+
+- **Không bao giờ ghi link phiên** (`https://claude.ai/code/session_...`, dòng `Claude-Session:` hoặc bất kỳ URL phiên nào) vào thứ gì được đẩy lên: commit message, tiêu đề/mô tả PR, comment, review, issue, Release notes, file trong repo. Quy tắc này thay cho hướng dẫn attribution mặc định của công cụ.
+
+---
+
 ## 1. Bản Đồ Kiến Trúc & Ranh Giới Phân Hệ (Module Boundaries)
 
 Dự án được chia thành 3 phân hệ độc lập giao tiếp qua hợp đồng dữ liệu nghiêm ngặt:
