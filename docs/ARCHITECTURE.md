@@ -144,12 +144,15 @@ Thiết kế mục tiêu: Team 1 duy trì file `unit_applicability.jsonl` kiểm
 | :--- | :--- | :--- |
 | `data/doanh-nghiep/raw/`, `interim/` | Văn bản gốc và text đã làm sạch của corpus P0 (8 văn bản) | Pipeline Team 1 |
 | `data/doanh-nghiep/registry/documents.json` | Metadata văn bản: số hiệu, ngày ban hành, `effective_date`, `legal_status`, `source_url` | Team 1, Team 2 |
-| `data/doanh-nghiep/processed/chunks.jsonl` | 2.576 chunk kèm metadata (mô tả ở `docs/team1_data/metadata-specification.md`) | Retrieval Team 1 |
-| `data/doanh-nghiep/processed/articles.jsonl` | Article Store: 635 Điều nguyên văn, khóa `(document_id, article_id)`, 6 trường của `contracts/v0.1/internal_article.schema.json` | `get_article`, Viewer |
-| `data/doanh-nghiep-mo-rong/` | Corpus mở rộng 1.000 văn bản (chunk nén `.jsonl.gz`); chưa dùng trong runtime | Thử nghiệm Team 1 |
+| `data/doanh-nghiep/processed/chunks.jsonl` | 2.576 chunk của corpus chính (mô tả ở `docs/team1_data/metadata-specification.md`) | Nguồn của corpus gộp |
+| `data/doanh-nghiep/processed/articles.jsonl` | 635 Điều nguyên văn của corpus chính, 6 trường của `contracts/v0.1/internal_article.schema.json` | Nguồn của corpus gộp |
+| `data/doanh-nghiep-mo-rong/` | Corpus mở rộng 1.000 văn bản: interim, registry, chunk nén `.jsonl.gz` | Nguồn của corpus gộp |
+| `data/corpus/processed/chunks.jsonl.gz` | **Corpus chạy thật**: 62.958 chunk của 1.008 văn bản (chính + mở rộng); mặc định của `RAG_CHUNKS`, BM25, Dense, đánh giá | Retrieval Team 1, runtime Team 2 |
+| `data/corpus/processed/articles.jsonl.gz` | **Article Store chạy thật**: 18.669 Điều, khóa `(document_id, article_id)` | `get_article`, Viewer |
+| `data/corpus/processed/corpus.manifest.json` | sha256 nguồn và đầu ra; `scripts/build_combined_corpus.py --check` kiểm lại | Team 1, CI |
 | `data/index/`, `data/qdrant_storage/` | Index BM25 và vector, sinh lại bằng lệnh build, không commit | Runtime |
 
-`data/doanh-nghiep/chunk_documents.py` sinh cả `chunks.jsonl` và `articles.jsonl` từ cùng một lần tách, nên hai file luôn cùng snapshot.
+`data/doanh-nghiep/chunk_documents.py` sinh cả `chunks.jsonl` và `articles.jsonl` từ cùng một lần tách, nên hai file luôn cùng snapshot. `scripts/build_combined_corpus.py` gộp corpus chính với corpus mở rộng (Article Store mở rộng dựng lại từ interim bằng cùng Parser) thành `data/corpus/processed/`; sửa nguồn nào thì chạy lại `--write`.
 
 ---
 

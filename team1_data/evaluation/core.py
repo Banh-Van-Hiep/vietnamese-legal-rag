@@ -32,7 +32,8 @@ from scripts.eval_retrieval import environment, percentile, validate_cases, vali
 from team1_data.retrieval.common import DEFAULT_LEGAL_STATUS, load_chunks, search_text  # noqa: E402
 
 DEV_SET = ROOT / "team1_data/golden/golden_phase1.json"
-CHUNKS = ROOT / "data/doanh-nghiep/processed/chunks.jsonl"
+# Corpus chạy thật: 8 văn bản chính + 1.000 văn bản mở rộng (scripts/build_combined_corpus.py).
+CHUNKS = ROOT / "data/corpus/processed/chunks.jsonl.gz"
 TOP_K = 20
 KS = (5, 10, 20)
 
@@ -205,7 +206,8 @@ def make_embedder(spec: Mapping):
         from team1_data.retrieval.embedding import SentenceTransformerEmbedder
         return SentenceTransformerEmbedder(spec["name"], revision=spec.get("revision"),
                                            query_prefix=spec.get("query_prefix", ""),
-                                           passage_prefix=spec.get("passage_prefix", ""))
+                                           passage_prefix=spec.get("passage_prefix", ""),
+                                           passage_precision=spec.get("passage_precision", "float32"))
     raise ValueError(f"unknown embedder type {kind}")
 
 
@@ -243,8 +245,21 @@ def build_retriever(cfg: Mapping, chunks: list[dict], cache: _Cache, client):
     def dense():
         key = f"dense|{ckey}|{json.dumps(emb_cfg, sort_keys=True)}"
         version = hashlib.sha1(key.encode()).hexdigest()[:12]
-        r, ms = cache.get(key, lambda: DenseRetriever(chunks, make_embedder(emb_cfg), client=client,
-                                                      index_version=version))
+        def build():
+            embedder = make_embedder(emb_cfg)
+            embeddings = None
+            if cfg.get("embedding_cache"):
+                # Embedding đã encode sẵn bằng `dense-encode` (corpus gộp ~63.000 chunk mất nhiều giờ trên CPU).
+                if ch.get("size") is not None:
+                    raise ValueError("embedding_cache only works without rechunking")
+                from team1_data.retrieval.embedding_cache import encode_cached
+
+                embeddings = encode_cached(chunks, embedder, ROOT / cfg["embedding_cache"], deadline=0.0)
+                if embeddings is None:
+                    raise ValueError(f"embedding cache {cfg['embedding_cache']} is incomplete")
+            return DenseRetriever(chunks, embedder, client=client, index_version=version, embeddings=embeddings)
+
+        r, ms = cache.get(key, build)
         setup["dense_build_ms"] = ms
         return r
 

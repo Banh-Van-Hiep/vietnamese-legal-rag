@@ -65,10 +65,10 @@ cần thêm gói tùy chọn `tiktoken` để đếm token; gói này chưa cài
 
 | Biến | Mặc định | Ý nghĩa |
 | --- | --- | --- |
-| `RAG_CHUNKS` | `data/doanh-nghiep/processed/chunks.jsonl` | Dữ liệu chunk; đường dẫn tương đối tính từ gốc repo. |
+| `RAG_CHUNKS` | `data/corpus/processed/chunks.jsonl.gz` | Corpus gộp 1.008 văn bản (chính + mở rộng), đọc được `.jsonl` hoặc `.jsonl.gz`; đường dẫn tương đối tính từ gốc repo. |
 | `RAG_BM25_ONLY` | `false` | `true`: dựng BM25 từ chunks khi khởi động, bỏ Dense và rerank. |
-| `RAG_BM25_INDEX` | Không có | Bắt buộc với Hybrid; mẫu: `data/index/bm25/2026-11-27-01`. |
-| `RAG_DENSE_INDEX` | Không có | Bắt buộc với Hybrid; mẫu: `data/index/dense/2026-11-27-01`. |
+| `RAG_BM25_INDEX` | Không có | Bắt buộc với Hybrid; mẫu: `data/index/bm25/2026-12-06-01`. |
+| `RAG_DENSE_INDEX` | Không có | Bắt buộc với Hybrid; mẫu: `data/index/dense/2026-12-06-01`. |
 | `RAG_QDRANT_URL` | `http://localhost:6333` | Qdrant server cho Hybrid. |
 | `RAG_QDRANT_PATH` | Không đặt | Qdrant lưu cục bộ; nếu đặt sẽ ưu tiên hơn URL. |
 | `RAG_TOP_K` | `10` | Số kết quả truy xuất chuyển vào pipeline. |
@@ -109,7 +109,7 @@ Với Hybrid, đặt `RAG_BM25_INDEX`, `RAG_DENSE_INDEX`, `RAG_QDRANT_PATH` tron
 | `POST /internal/v1/query` | JSON đúng hai khóa `{question, history}`; câu hỏi 1–2000 ký tự, lịch sử là mảng. Trả `{status, answer, citations}`. |
 | `GET /internal/v1/ready` | 200 `{"status":"ready"}` khi pipeline khởi tạo xong; lỗi khởi tạo trả 503 `LLM_UNAVAILABLE`. |
 | `GET /internal/v1/health` | 200 `{"status":"up"}`; chỉ kiểm tra process đang phục vụ. |
-| `GET /internal/v1/documents/{document_id}/articles/{article_id}` | Toàn văn Điều luật; cần `data/doanh-nghiep/processed/articles.jsonl` cho dữ liệu thật. |
+| `GET /internal/v1/documents/{document_id}/articles/{article_id}` | Toàn văn Điều luật; cần `data/corpus/processed/articles.jsonl.gz` (Article Store gộp, 18.669 Điều) cho dữ liệu thật. |
 
 Với server đang chạy, dùng một lệnh để kiểm readiness, hỏi một câu và mở Điều từ citation đầu tiên.
 

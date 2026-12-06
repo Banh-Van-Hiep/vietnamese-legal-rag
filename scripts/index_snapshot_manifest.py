@@ -13,7 +13,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-CHUNKS = "data/doanh-nghiep/processed/chunks.jsonl"
+# Corpus gộp (8 văn bản chính + 1.000 văn bản mở rộng); bản nén gzip tất định nên sha256 ổn định giữa các máy.
+CHUNKS = "data/corpus/processed/chunks.jsonl.gz"
 
 
 def sha256(path: Path) -> str:
@@ -46,9 +47,11 @@ def write(version: str, out: Path) -> dict:
         "env": {"RAG_BM25_INDEX": f"data/index/bm25/{version}", "RAG_DENSE_INDEX": f"data/index/dense/{version}",
                 "RAG_QDRANT_PATH": f"data/qdrant_storage/{version}", "RAG_CHUNKS": CHUNKS},
         "build": [
-            f"python -m team1_data.retrieval build --out data/index/bm25/{version}",
-            f"python -m team1_data.retrieval dense-build --out data/index/dense/{version} "
-            f"--qdrant-path data/qdrant_storage/{version} --revision {dn['embedding_revision']}",
+            f"python -m team1_data.retrieval build --chunks {CHUNKS} --out data/index/bm25/{version}",
+            f"python -m team1_data.retrieval dense-encode --chunks {CHUNKS} --cache data/index/cache/{version} "
+            f"--revision {dn['embedding_revision']} (chạy lại đến khi in [OK] cache complete)",
+            f"python -m team1_data.retrieval dense-build --chunks {CHUNKS} --cache data/index/cache/{version} "
+            f"--out data/index/dense/{version} --qdrant-path data/qdrant_storage/{version} --revision {dn['embedding_revision']}",
         ],
         "files": {**files_of(bm25), **files_of(dense), **files_of(qdrant)},
     }

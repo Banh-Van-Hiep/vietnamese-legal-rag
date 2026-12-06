@@ -2,6 +2,7 @@
 #   copy configs/compose.env.example .env   # then fill in LLM_* and GEMINI_API_KEY
 #   docker compose up -d --build            # open http://localhost:8088
 # Live mode is BM25-only + LLM (Team 2 handoff, docs/team2_rag/ai-service-handoff.md); not Hybrid/Rerank.
+# Corpus: data/corpus/processed (8 main + 1,000 expanded documents, 62,958 chunks), baked into the ai image.
 # Only the web port is published, on localhost. Java, AI and PostgreSQL stay on the internal network.
 
 name: legal-rag
@@ -34,11 +35,12 @@ services:
     environment:
       RAG_BM25_ONLY: "true"
     healthcheck:
-      # Overrides the image healthcheck only to allow more time for the in-memory BM25 build.
+      # Overrides the image healthcheck only to allow more time for the in-memory BM25 build
+      # (combined corpus: 62.958 chunk, about 4 minutes on 4 CPU cores).
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/internal/v1/ready', timeout=4).close()"]
       interval: 10s
       timeout: 5s
-      start_period: 120s
+      start_period: 600s
       retries: 6
     restart: unless-stopped
     # Keep one replica and the image's --workers 1: the query slot and wait queue live in one process (ADR 0004).

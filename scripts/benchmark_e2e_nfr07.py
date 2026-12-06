@@ -225,7 +225,7 @@ def run_e2e_benchmark(golden_path: Path, output_dir: Path, *, limit: int | None 
     if limit is not None:
         golden_data = golden_data[:limit]
 
-    chunks_file = Path(env.get("RAG_CHUNKS", "data/doanh-nghiep/processed/chunks.jsonl"))
+    chunks_file = Path(env.get("RAG_CHUNKS", "data/corpus/processed/chunks.jsonl.gz"))
     bm25 = BM25Retriever.from_jsonl(chunks_file)
     top_k = int(env.get("RAG_TOP_K", "10"))
     rerank_enabled = _flag(env, "RAG_RERANK", "false")

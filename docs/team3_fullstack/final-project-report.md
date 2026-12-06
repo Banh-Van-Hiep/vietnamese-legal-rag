@@ -21,10 +21,10 @@ Test Set chưa được thẩm định pháp lý, hallucination chỉ được �
 
 | Hạng mục | Phạm vi |
 | --- | --- |
-| Lĩnh vực | Luật Doanh nghiệp và văn bản hướng dẫn; corpus chính 8 văn bản, 2.576 đoạn cấp Khoản |
+| Lĩnh vực | Luật Doanh nghiệp và văn bản liên quan; corpus chạy thật 1.008 văn bản (8 văn bản chính + 1.000 văn bản mở rộng), 62.958 đoạn cấp Khoản |
 | Người dùng | Người cần tra cứu nhanh quy định doanh nghiệp, có căn cứ để tự đối chiếu |
 | Chức năng | Hỏi đáp nhiều lượt, trích dẫn mở được nguyên văn, lịch sử hội thoại, từ chối khi thiếu căn cứ |
-| Ngoài phạm vi | Tư vấn pháp lý thay luật sư, lĩnh vực ngoài doanh nghiệp, corpus mở rộng 1.000 văn bản (chưa đưa vào index) |
+| Ngoài phạm vi | Tư vấn pháp lý thay luật sư, lĩnh vực ngoài 1.008 văn bản trong corpus |
 
 Yêu cầu nghiệp vụ BR-01..07 và NFR-01..16: [REQUIREMENTS](../REQUIREMENTS.md); kiến trúc chuẩn:
 [ARCHITECTURE](../ARCHITECTURE.md).
@@ -173,7 +173,8 @@ này không tự đánh dấu đạt khi chưa có lượt chạy trên môi tr�
   định hạn mức provider.
 - **Hạ tầng:** đóng gói Hybrid (Qdrant, index snapshot, model cache) và GPU; HTTPS, xác thực, giới hạn tần suất
   theo người dùng, quan sát tập trung (log theo `X-Request-ID`).
-- **Dữ liệu:** đưa corpus mở rộng 1.000 văn bản vào index sau khi kiểm hiệu lực và provenance.
+- **Dữ liệu:** corpus mở rộng 1.000 văn bản đã vào index (06/12/2026, corpus gộp `data/corpus/processed/`); còn phải mở tay kiểm `source_url` dựng theo mẫu
+  của các văn bản này (vbpl.vn chặn truy cập tự động) và rà hiệu lực cấp Điều/Khoản.
 - **Link nguồn:** Chạy `scripts/check_source_urls.py` định kỳ và sau mỗi lần
   cập nhật corpus. Mở thủ công các link được báo `unverified` và xác minh
   đúng số hiệu văn bản trước khi thay link hỏng của VBHN 7566/VBHN-BKHĐT.

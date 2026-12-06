@@ -61,7 +61,7 @@ def _build_bm25_only(env) -> Runtime:
     settings = load_settings(env=env)
     llm = create_llm_service(settings)
     budget = token_budget_from_settings(settings) if settings.context_window_tokens else None
-    bm25 = BM25Retriever.from_jsonl(env.get("RAG_CHUNKS", "data/doanh-nghiep/processed/chunks.jsonl"))
+    bm25 = BM25Retriever.from_jsonl(env.get("RAG_CHUNKS", "data/corpus/processed/chunks.jsonl.gz"))
     verifier = _verifier(env, llm)
     pipeline = RAGPipeline(bm25, llm, top_k=int(env.get("RAG_TOP_K", "10")), settings=settings, token_budget=budget,
                            strict_rerank=False, rerank_enabled=False, verifier=verifier)
@@ -101,7 +101,7 @@ def build_runtime(env=None) -> Runtime:
             query_prefix=dense.get("query_prefix", ""), passage_prefix=dense.get("passage_prefix", ""),
             device="cpu",
         )
-        chunks = env.get("RAG_CHUNKS", "data/doanh-nghiep/processed/chunks.jsonl")
+        chunks = env.get("RAG_CHUNKS", "data/corpus/processed/chunks.jsonl.gz")
         sparse = BM25Retriever.load(bm_dir, chunks)
         vectors = DenseRetriever.connect(dense_dir, embedder, client=client)
         retrieval_timeout = float(env.get("RAG_RETRIEVAL_TIMEOUT", "10"))

@@ -51,8 +51,9 @@ Phụ trách backend Spring Boot, public API/SSE, frontend React, Document Viewe
 ├── configs/               # File env mẫu (team2-api.env.example, compose.env.example)
 ├── contracts/v0.1/        # Contract JSON Schema giữa các team (xem CONTRACT.md)
 ├── data/
-│   ├── doanh-nghiep/      # Corpus P0: raw, interim, processed (chunks.jsonl, articles.jsonl), registry
-│   └── doanh-nghiep-mo-rong/  # Corpus mở rộng 1.000 văn bản, chưa dùng trong runtime
+│   ├── doanh-nghiep/      # Corpus P0 (8 văn bản): raw, interim, processed (chunks.jsonl, articles.jsonl), registry
+│   ├── doanh-nghiep-mo-rong/  # Corpus mở rộng 1.000 văn bản: interim, registry, chunks.jsonl.gz
+│   └── corpus/processed/  # Corpus chạy thật = chính + mở rộng (62.958 chunk, 18.669 Điều), scripts/build_combined_corpus.py
 ├── docs/
 │   ├── ARCHITECTURE.md    # Đặc tả chuẩn
 │   ├── REQUIREMENTS.md    # BR, NFR-10..16, truy vết, cổng nghiệm thu
