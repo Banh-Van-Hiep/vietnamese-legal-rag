@@ -62,15 +62,19 @@ class DenseRetriever:
         client: QdrantClient | None = None,
         index_version: str = "dev",
         legal_status: Iterable[str] = DEFAULT_LEGAL_STATUS,
+        embeddings: np.ndarray | None = None,
     ) -> None:
-        """Build index: encode chunk và ghi vào collection mới; collection đã tồn tại thì raise."""
+        """Build index: encode chunk (hoặc dùng `embeddings` đã encode sẵn theo đúng thứ tự chunk
+        sau lọc legal_status) và ghi vào collection mới; collection đã tồn tại thì raise."""
         self.chunks = filter_chunks(chunks, legal_status)
         self.embedder = embedder
         self.client = client if client is not None else QdrantClient(":memory:")
         self.index_version = index_version
         self.collection = collection_name(index_version)
         self.legal_status = sorted(set(legal_status))
-        self.embeddings = l2_normalize(embedder.embed_passages([search_text(c) for c in self.chunks]))
+        if embeddings is None:
+            embeddings = embedder.embed_passages([search_text(c) for c in self.chunks])
+        self.embeddings = l2_normalize(embeddings)
         if self.embeddings.shape != (len(self.chunks), embedder.dim):
             raise ValueError(f"embedder returned shape {self.embeddings.shape}, expected "
                              f"({len(self.chunks)}, {embedder.dim})")
@@ -128,6 +132,7 @@ class DenseRetriever:
             "embedding_dim": self.embedder.dim,
             "query_prefix": getattr(self.embedder, "query_prefix", ""),
             "passage_prefix": getattr(self.embedder, "passage_prefix", ""),
+            "passage_precision": getattr(self.embedder, "passage_precision", "float32"),
             "legal_status": self.legal_status,
             "chunk_count": len(self.chunks),
             "chunk_ids_sha256": ids_hash(self.chunk_ids),

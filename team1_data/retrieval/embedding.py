@@ -51,24 +51,36 @@ class SentenceTransformerEmbedder:
         passage_prefix: str = "",
         batch_size: int = 32,
         device: str | None = None,
+        passage_precision: str = "float32",
     ) -> None:
         from sentence_transformers import SentenceTransformer
 
+        if passage_precision not in ("float32", "bfloat16"):
+            raise ValueError("passage_precision must be float32 or bfloat16")
         self.name, self.revision = name, revision
+        # bfloat16 chỉ dùng khi encode chunk lúc dựng index (CPU có AMX/AVX512-BF16 nhanh hơn ~3,4 lần;
+        # cosine với float32 >= 0,9999 trên mẫu đo). Câu hỏi lúc chạy luôn encode float32.
+        self.passage_precision = passage_precision
         self.query_prefix, self.passage_prefix = query_prefix, passage_prefix
         self.batch_size = batch_size
         self._model = SentenceTransformer(name, revision=revision, device=device)
         self.dim = int(self._model.get_sentence_embedding_dimension())
 
-    def _encode(self, texts: Sequence[str]) -> np.ndarray:
-        vectors = self._model.encode(
-            list(texts), batch_size=self.batch_size, normalize_embeddings=True,
-            convert_to_numpy=True, show_progress_bar=False,
-        )
-        return l2_normalize(vectors)
+    def _encode(self, texts: Sequence[str], precision: str = "float32") -> np.ndarray:
+        import contextlib
+
+        import torch
+
+        ctx = (torch.autocast("cpu", dtype=torch.bfloat16) if precision == "bfloat16" else contextlib.nullcontext())
+        with ctx:
+            vectors = self._model.encode(
+                list(texts), batch_size=self.batch_size, normalize_embeddings=True,
+                convert_to_numpy=True, show_progress_bar=False,
+            )
+        return l2_normalize(np.asarray(vectors, dtype=np.float32))
 
     def embed_passages(self, texts: Sequence[str]) -> np.ndarray:
-        return self._encode([self.passage_prefix + t for t in texts])
+        return self._encode([self.passage_prefix + t for t in texts], self.passage_precision)
 
     def embed_query(self, text: str) -> np.ndarray:
         text = unicodedata.normalize("NFC", text.strip())
