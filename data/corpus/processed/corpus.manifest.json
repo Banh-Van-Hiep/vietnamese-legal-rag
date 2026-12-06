@@ -1,0 +1,26 @@
+{
+  "description": "Corpus chạy thật: corpus chính + corpus mở rộng (scripts/build_combined_corpus.py)",
+  "sources": {
+    "data/doanh-nghiep/processed/chunks.jsonl": "e49f5cbe167c85f4fb3c47a9bf7c68dd614289ef4fc7e21b23b084334c4ee18b",
+    "data/doanh-nghiep/processed/articles.jsonl": "8b3c60b3ead21cffb4fe226b0d03f752b28f339b0d060a8a18efe5c48cf6ce56",
+    "data/doanh-nghiep-mo-rong/processed/chunks.jsonl.gz": "56f608d1b304ea6a570813c34349ac87f542f98b7915424ea5cb01b0b963bf90",
+    "data/doanh-nghiep-mo-rong/registry/documents.json": "d9186dd2c3ac61d68ce659c40eb756d40463894b8ecaa7e26eea53b0078e1964"
+  },
+  "document_count": 1008,
+  "document_count_main": 8,
+  "document_count_expanded": 1000,
+  "chunk_count": 62958,
+  "chunk_count_main": 2576,
+  "chunk_count_expanded": 60382,
+  "article_count": 18669,
+  "article_count_main": 635,
+  "article_count_expanded": 18034,
+  "chunks": {
+    "file": "chunks.jsonl.gz",
+    "sha256_uncompressed": "ab2158fa830b3e4b5617795b62c3f9395c83e066e656c02d6d668960d0c70237"
+  },
+  "articles": {
+    "file": "articles.jsonl.gz",
+    "sha256_uncompressed": "cffe14dcd35d600a234a236e306ba7d0cce43c0e111b3e27a769ebb8597fda89"
+  }
+}
