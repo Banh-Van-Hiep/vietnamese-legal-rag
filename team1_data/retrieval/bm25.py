@@ -128,9 +128,16 @@ class BM25Retriever:
 
         return results
 
+    # team1_data.retrieval.priors.RetrievalPriors; None = xếp hạng BM25 thuần. Chỉ áp ở retrieve():
+    # Hybrid gọi _search() lấy ứng viên thô rồi tự áp priors sau RRF.
+    priors = None
+
     def retrieve(self, question: str, top_k: int = 20) -> dict:
         """Trả {question, results}; results rỗng khi không chunk nào trùng từ."""
         question = validate_query(question, top_k)
-        results = self._search(question, limit=top_k)
+        if self.priors is None:
+            results = self._search(question, limit=top_k)
+        else:
+            results = self.priors.rescore(question, self._search(question, limit=100))[:top_k]
         return {"question": question, "results": results}
 

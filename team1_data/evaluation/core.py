@@ -263,14 +263,30 @@ def build_retriever(cfg: Mapping, chunks: list[dict], cache: _Cache, client):
         setup["dense_build_ms"] = ms
         return r
 
+    priors = None
+    if cfg.get("priors"):
+        # True = cấu hình retrieval_v2.json; object = ghi đè hệ số (xem team1_data/retrieval/priors.py).
+        from team1_data.retrieval.priors import CONFIG, RetrievalPriors
+        pcfg = json.loads(CONFIG.read_text(encoding="utf-8"))["priors"]
+        if isinstance(cfg["priors"], Mapping):
+            pcfg = {**pcfg, **cfg["priors"]}
+        priors = RetrievalPriors.from_chunks(chunks, pcfg)
+
     method = cfg["method"]
     if method == "bm25":
-        return bm25(), setup
+        r = bm25()
+        if priors is None:
+            return r, setup
+        import copy
+        r = copy.copy(r)  # không đổi bản cache dùng chung giữa các cấu hình
+        r.priors = priors
+        return r, setup
     if method == "dense":
         return dense(), setup
     if method == "hybrid_rrf":
         w = cfg.get("weights", [1.0, 1.0])
-        return HybridRetriever(bm25(), dense(), rrf_k=cfg.get("rrf_k", 60), weights=w, timeout=30), setup
+        return HybridRetriever(bm25(), dense(), rrf_k=cfg.get("rrf_k", 60), weights=w, timeout=30,
+                               priors=priors), setup
     raise ValueError(f"unknown method {method}")
 
 

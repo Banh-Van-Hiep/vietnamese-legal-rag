@@ -13,9 +13,10 @@ _LAZY = {
     "DenseRetriever": ".dense",
     "SentenceTransformerEmbedder": ".embedding",
     "HybridRetriever": ".hybrid",
+    "RetrievalPriors": ".priors",
 }
 
-__all__ = ["BM25Retriever", "DenseRetriever", "HybridRetriever", "RetrievalUnavailableError",
+__all__ = ["BM25Retriever", "DenseRetriever", "HybridRetriever", "RetrievalPriors", "RetrievalUnavailableError",
            "SentenceTransformerEmbedder", "tokenize_vi"]
 
 

@@ -101,3 +101,18 @@ Yêu cầu của chủ repo: 1.000 văn bản mở rộng phải được dùng 
 
 Giới hạn: gold của Dev/Test chỉ nằm ở 8 văn bản chính, nên các số trên đo phần nhiễu do corpus mở rộng thêm vào, chưa đo được lợi ích; `source_url` của 1.000 văn bản mở rộng dựng theo mẫu, chưa mở kiểm được.
 
+## 8. Lỗi edge case corpus mở rộng và ưu tiên khi xếp hạng (06/12/2026)
+
+Triệu chứng: sau khi gộp corpus, 4 edge case hỏi về văn bản mở rộng chỉ đạt Hybrid R@5 0,25. Từng nguyên nhân và cách sửa (`team1_data/retrieval/priors.py`):
+
+- **Dense không "đọc" số hiệu văn bản.** `edge_019` hỏi đích danh "Nghị định 64/2026/NĐ-CP": BM25 xếp Điều 1 của văn bản đó hạng 1, Dense hạng 96, nên sau RRF bị đẩy xuống. Sửa: nhận diện số hiệu trong câu hỏi, chunk của văn bản đó nhân điểm ×2.
+- **Đúng văn bản nhưng sai Điều.** `edge_021` hỏi "Điều 1 Thông tư 15/2026/TT-BQP": top 5 toàn chunk của Thông tư đó nhưng là Điều 7, 3, 4; Điều 1 đứng hạng 8 BM25. Sửa: câu hỏi nêu "Điều Y" kèm số hiệu thì chunk đúng Điều nhân thêm ×2.
+- **Sai Khoản.** `edge_014`, `edge_015` hỏi "khoản 1/khoản 4 Điều 217 Luật 59/2020/QH14": chỉ ưu tiên Điều thì Khoản 2 vẫn đứng trước. Sửa: thêm ×2 khi đúng Khoản; mọi "khoản X Điều Y" trong câu được ghép với mọi số hiệu được nêu (kể cả khi số hiệu đứng trước chữ "Điều").
+- **Một nhánh không thấy thì RRF dìm.** `edge_024`: Điều 1 TT 27/2024/TT-NHNN hạng 2 bên BM25 nhưng không có trong top 100 Dense, thua các chunk cả hai nhánh cùng chấm. Quy tắc số hiệu ×2 kéo lên sát top 5 nhưng câu này vẫn chỉ đạt 0,5 (Điều 1 đứng hạng 6); không tăng thêm hệ số chỉ để sửa một câu.
+- **Nhiễu từ 1.000 văn bản mở rộng.** Văn bản lao động, kế toán, hợp tác xã chen vào top 5 câu hỏi về doanh nghiệp (`test_012`, `test_054`, `test_059`). Sửa: chunk văn bản mở rộng nhân ×0,8.
+- **Số hiệu viết lệch trong nguồn.** Có khoảng trắng ("158/2013/ TT-BTC") và chữ Kirin giống Latin ("152/2025/TT-BTС"). Sửa: chuẩn hóa NFC, chữ hoa, bỏ khoảng trắng, đổi chữ Kirin trước khi so khớp.
+
+Kết quả chính thức: bảng ở `docs/team1_data/README.md` mục 5. Test Set Hybrid R@5 0,992 → 1,000; Dev Set 0,906 → 0,915 (MRR 0,900 → 0,920); edge cases Hybrid 0,765 → 0,971 (4 câu mở rộng 0,25 → 0,875).
+
+Giới hạn: hệ số chọn trên Dev Set (110 câu, gold đều ở corpus chính); chỉ 4 edge case đo phía mở rộng và chính các câu này đã dùng để tìm ra lỗi, nên 0,875 chưa phải bằng chứng tổng quát. Cần bộ đề có gold ở corpus mở rộng (đã soát pháp lý) để đo lại.
+

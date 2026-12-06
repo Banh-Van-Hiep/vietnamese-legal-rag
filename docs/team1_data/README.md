@@ -146,7 +146,22 @@ Cùng cấu hình `retrieval_v2` (BM25 k1=1,2 b=0,75; Hybrid RRF k=60, BM25:Dens
 | Dev Set | Hybrid | 0,921 / 0,946 / 0,901 | 0,906 / 0,900 / 0,857 |
 | Edge cases (17 câu có gold) | Hybrid | không chạy được (4 câu cần corpus mở rộng) | 0,765 / 0,646 / 0,735 |
 
-Latency Retrieval p95 của Hybrid trên Test Set: 254 ms (corpus chính) và 858 ms (corpus gộp), cùng máy CPU 4 nhân, Qdrant trong RAM. Nhận xét:
+Latency Retrieval p95 của Hybrid trên Test Set: 254 ms (corpus chính) và 858 ms (corpus gộp), cùng máy CPU 4 nhân, Qdrant trong RAM.
+
+**Ưu tiên khi xếp hạng (`team1_data/retrieval/priors.py`, bật mặc định qua `retrieval_v2.json` "priors"; tắt bằng `RAG_RETRIEVAL_PRIORS=false`):** văn bản mở rộng ×0,8; văn bản có số hiệu được nêu trong câu hỏi ×2; thêm ×2 nếu đúng Điều được nêu, thêm ×2 nếu đúng Khoản được nêu. Hệ số chọn trên Dev Set. Nguồn: `evaluation/retrieval/runs/combined-corpus-priors-{test,dev,edge}/`.
+
+| Bộ đề (corpus gộp) | Cấu hình | Không ưu tiên R@5 / MRR@20 | Có ưu tiên R@5 / MRR@20 |
+|---|---|---|---|
+| Test Set (62) | BM25 | 0,911 / 0,827 | 0,944 / 0,858 |
+| Test Set | Hybrid | 0,992 / 0,957 | **1,000 / 0,957** |
+| Dev Set (110) | BM25 | 0,784 / 0,778 | 0,853 / 0,827 |
+| Dev Set | Hybrid | 0,906 / 0,900 | **0,915 / 0,920** |
+| Edge cases (17) | BM25 | 0,647 / 0,539 | 0,882 / 0,847 |
+| Edge cases | Hybrid | 0,765 / 0,646 | **0,971 / 0,902** |
+| Edge — 13 câu corpus chính | Hybrid | 0,923 / 0,776 | 1,000 / 0,910 |
+| Edge — 4 câu corpus mở rộng | Hybrid | 0,250 / 0,225 | 0,875 / 0,875 |
+
+Hybrid có ưu tiên p95 1.073 ms trên Test Set (cùng máy). Nhận xét:
 
 - Mọi gold của Dev/Test nằm ở 8 văn bản chính, nên bộ đề chỉ đo được phần "nhiễu" mà corpus mở rộng thêm vào, không đo được lợi ích. Hybrid giữ gần nguyên (Test R@5 1,000 → 0,992); BM25 giảm rõ hơn (0,960 → 0,911) vì văn bản lao động, kế toán, hợp tác xã chen vào top 5.
 - 4 edge case hỏi về văn bản mở rộng: Hybrid chỉ đạt R@5 0,25 (13 câu corpus chính đạt 0,923). Các câu này nêu số hiệu văn bản; Dense không bắt được số hiệu. Mẫu quá nhỏ để kết luận.

@@ -34,5 +34,14 @@
  "legal_status": [
   "con_hieu_luc",
   "het_hieu_luc_mot_phan"
- ]
+ ],
+ "priors": {
+  "enabled": true,
+  "expanded_registry": "data/doanh-nghiep-mo-rong/registry/documents.json",
+  "expanded_weight": 0.8,
+  "mentioned_document": 2.0,
+  "mentioned_article": 2.0,
+  "mentioned_clause": 2.0,
+  "evidence": "team1_data/docs_1/week13/tasks.md mục 8; evaluation/retrieval/runs/combined-corpus-priors-*"
+ }
 }
