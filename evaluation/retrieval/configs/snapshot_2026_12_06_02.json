@@ -15,7 +15,8 @@
     "embedder": {
       "type": "sentence_transformers",
       "name": "AITeamVN/Vietnamese_Embedding",
-      "revision": "dea33aa1ab339f38d66ae0a40e6c40e0a9249568"
+      "revision": "dea33aa1ab339f38d66ae0a40e6c40e0a9249568",
+      "passage_precision": "bfloat16"
     },
     "embedding_cache": "data/index/cache/2026-12-06-02",
     "priors": true
