@@ -54,9 +54,9 @@ BM25-only bỏ Dense và reranker. Việc sinh câu trả lời và từ chối 
 
 ## 4. Cách 2 — Hybrid từ index snapshot
 
-Snapshot `2026-12-06-02` dựng trên corpus gộp (62.958 chunk; index 59.516 chunk, bỏ 3.442 chunk của 63 văn bản `het_hieu_luc` theo bộ lọc `legal_status`) chứa BM25, Dense và Qdrant local (11 file, 1.033.062.058 byte). Manifest: [`2026-12-06-02.json`](../../team1_data/retrieval/index_snapshots/2026-12-06-02.json). Bản nén `index-snapshot-2026-12-06-02.tar.gz` 553 MB, sha256 `9ef975409d3bccbe7e33bfa6c7208c4075ace48ce2d5b5948ee713c3e0b29a1a`, tải từ GitHub Release tag `index-2026-12-06-02` của fork velvetforest: https://github.com/velvetforest/vietnamese-legal-rag/releases/download/index-2026-12-06-02/index-snapshot-2026-12-06-02.tar.gz. Snapshot này thay `2026-12-06-01` (dựng trước khi đánh dấu văn bản hết hiệu lực toàn bộ, nên còn trả NĐ 05/2015/NĐ-CP). Không commit bản nén hoặc dữ liệu index vào Git.
+Snapshot `2026-12-06-02` dựng trên corpus gộp (62.958 chunk; index 59.516 chunk, bỏ 3.442 chunk của 63 văn bản `het_hieu_luc` theo bộ lọc `legal_status`) chứa BM25, Dense và Qdrant local (11 file, 1.033.062.059 byte). Manifest: [`2026-12-06-02.json`](../../team1_data/retrieval/index_snapshots/2026-12-06-02.json). Bản nén `index-snapshot-2026-12-06-02.tar.gz` 553 MB, sha256 `30e797905e5ea0cc0ac19074985d9b1e4f2da0a30607a88fcf85998d1ba4b5b0`, tải từ GitHub Release tag `index-2026-12-06-02` của fork velvetforest: https://github.com/velvetforest/vietnamese-legal-rag/releases/download/index-2026-12-06-02/index-snapshot-2026-12-06-02.tar.gz. Snapshot này thay `2026-12-06-01` (dựng trước khi đánh dấu văn bản hết hiệu lực toàn bộ, nên còn trả NĐ 05/2015/NĐ-CP). Không commit bản nén hoặc dữ liệu index vào Git.
 
-Embedding chunk: dùng lại toàn bộ vector của `2026-12-06-01` (`dense-encode --reuse`, kiểm 32 mẫu đạt ngưỡng cosine 0,999, 0 chunk encode mới). Ở snapshot đó, 2.576 vector corpus chính lấy từ `2026-12-04-01`, 60.382 chunk mở rộng encode bằng `--passage-precision bfloat16` (cosine với float32 thấp nhất 0,99993 trên mẫu đo). Câu hỏi lúc chạy vẫn encode float32.
+Embedding chunk: dùng lại toàn bộ vector của `2026-12-06-01` (`dense-encode --passage-precision bfloat16 --reuse`, kiểm 32 mẫu đạt ngưỡng cosine 0,999, 0 chunk encode mới; manifest ghi `passage_precision: bfloat16` như snapshot nguồn). Ở snapshot đó, 2.576 vector corpus chính lấy từ `2026-12-04-01`, 60.382 chunk mở rộng encode bằng `--passage-precision bfloat16` (cosine với float32 thấp nhất 0,99993 trên mẫu đo). Câu hỏi lúc chạy vẫn encode float32.
 
 Đặt bản nén ở gốc repo, kiểm tra SHA-256:
 
@@ -64,7 +64,7 @@ Embedding chunk: dùng lại toàn bộ vector của `2026-12-06-01` (`dense-enc
 Get-FileHash index-snapshot-2026-12-06-02.tar.gz -Algorithm SHA256
 ```
 
-Hash bản nén: `9ef975409d3bccbe7e33bfa6c7208c4075ace48ce2d5b5948ee713c3e0b29a1a`. Chỉ giải nén khi hash khớp, tránh ghi đè index đang sử dụng.
+Hash bản nén: `30e797905e5ea0cc0ac19074985d9b1e4f2da0a30607a88fcf85998d1ba4b5b0`. Chỉ giải nén khi hash khớp, tránh ghi đè index đang sử dụng.
 
 ```powershell
 tar -xzf index-snapshot-2026-12-06-02.tar.gz

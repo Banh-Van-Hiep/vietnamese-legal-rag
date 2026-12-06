@@ -54,12 +54,12 @@
    "sha256": "36790ccb7cac06df8fd0a093a1ae70900281b7982c6842c2385a7cd97ee8a2ab"
   },
   "data/index/dense/2026-12-06-02/index_manifest.json": {
-   "bytes": 2482190,
-   "sha256": "b0cc573e78fd4f559351efca909f6c413538e74509f2ca79b9ab5355b3f1d318"
+   "bytes": 2482191,
+   "sha256": "746f1b44a6dc8a5975632a98935110cc3fe9423eca7283e5536f0d474fc2fd88"
   },
   "data/qdrant_storage/2026-12-06-02/collection/legal_chunks_2026-12-06-02/storage.sqlite": {
    "bytes": 754958336,
-   "sha256": "eda565c3d07b566f57ebb68218845b2ba4a0b4dbec78c133c2163ba553bbe849"
+   "sha256": "bb3d35dddf8b84c83e72d03c3d2a6f7cdaacb4515425ca0a11be0fabeb386a49"
   },
   "data/qdrant_storage/2026-12-06-02/meta.json": {
    "bytes": 655,
