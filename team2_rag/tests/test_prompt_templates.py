@@ -12,7 +12,7 @@ class PromptTests(unittest.TestCase):
     def test_refusal_wording_separates_missing_facts_from_out_of_scope(self):
         self.assertIn("hỏi lại", SYSTEM_INSTRUCTION)
         self.assertIn("loại hình doanh nghiệp", SYSTEM_INSTRUCTION)
-        self.assertIn("nằm ngoài phạm vi pháp luật doanh nghiệp", SYSTEM_INSTRUCTION)
+        self.assertIn("nằm ngoài lĩnh vực doanh nghiệp", SYSTEM_INSTRUCTION)
         self.assertIn("không như thông báo lỗi", SYSTEM_INSTRUCTION)
         self.assertIn("Hãy cho mình biết thêm", SYSTEM_INSTRUCTION)
     def test_output_contract_is_v12(self):

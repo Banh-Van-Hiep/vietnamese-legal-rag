@@ -122,12 +122,12 @@ class PipelineTests(unittest.TestCase):
                 self.retriever.retrieve.assert_called_once_with(question, top_k=20)
 
     def test_out_of_scope_question_reaches_llm_and_keeps_its_scope_refusal(self):
-        question = "Doanh nghiệp được chậm trả lương bao lâu?"
+        question = "Tội trộm cắp tài sản bị phạt tù bao nhiêu năm?"
         refusal = {"status": "insufficient_context", "citations": [],
-                   "answer": "Câu hỏi thuộc lĩnh vực lao động, nằm ngoài phạm vi pháp luật doanh nghiệp mà mình hỗ trợ."}
+                   "answer": "Câu hỏi này thuộc pháp luật hình sự, nằm ngoài lĩnh vực doanh nghiệp mà mình hỗ trợ."}
         pipeline = self.make({**SAMPLE, "question": question}, response=refusal)
         self.assertEqual(pipeline.query(question), refusal)
-        self.assertIn("nằm ngoài phạm vi pháp luật doanh nghiệp", self.provider.calls[0][0].system)
+        self.assertIn("nằm ngoài lĩnh vực doanh nghiệp", self.provider.calls[0][0].system)
 
     def test_http_input_limits_are_also_checked_for_direct_calls(self):
         pipeline = self.make()
