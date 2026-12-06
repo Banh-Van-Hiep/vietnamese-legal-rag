@@ -116,3 +116,20 @@ Kết quả chính thức: bảng ở `docs/team1_data/README.md` mục 5. Test 
 
 Giới hạn: hệ số chọn trên Dev Set (110 câu, gold đều ở corpus chính); chỉ 4 edge case đo phía mở rộng và chính các câu này đã dùng để tìm ra lỗi, nên 0,875 chưa phải bằng chứng tổng quát. Cần bộ đề có gold ở corpus mở rộng (đã soát pháp lý) để đo lại.
 
+
+## 9. Văn bản hết hiệu lực toàn bộ còn ghi "còn hiệu lực" (06/12/2026)
+
+Triệu chứng: câu "Doanh nghiệp được chậm trả lương bao lâu?" (chạy BM25) trích C1 = NĐ 05/2015/NĐ-CP Điều 24 khoản 2 ("không được trả chậm quá 01 tháng") cạnh C2 = BLLĐ 45/2019/QH14 Điều 97 khoản 4 ("không được chậm quá 30 ngày"). Registry ghi NĐ 05/2015 là `het_hieu_luc_mot_phan`, `expiry_date: null`, trong khi NĐ 145/2020/NĐ-CP Điều 114 khoản 2 (có trong corpus) cho NĐ 05/2015 hết hiệu lực từ 01/02/2021. Nguyên nhân: tình trạng lấy nguyên từ bộ dữ liệu HF, chưa đối chiếu với điều khoản bãi bỏ trong corpus.
+
+| Việc | Kết quả |
+| :--- | :--- |
+| Dò bãi bỏ toàn bộ | `team1_data/repeals.py` đọc điều khoản "hết hiệu lực", "bãi bỏ", "thay thế" trong 62.958 chunk: 63 văn bản mở rộng bị văn bản mới hơn trong corpus bãi bỏ toàn bộ (vd NĐ 145/2020 bãi bỏ 15 văn bản lao động; TT 60/2020/TT-BTC bãi bỏ 4 thông tư tài chính doanh nghiệp). Chỉ tính khi số hiệu đứng đầu mục; bỏ qua bãi bỏ một phần ("Điều 5 của…", "các nội dung… tại:"), văn bản chỉ được nêu trong tên văn bản khác ("NĐ Y sửa đổi NĐ X"), và mục có "trừ". |
+| Ngày hết hiệu lực | Ngày ghi sau động từ; không có thì ngày "có hiệu lực … từ ngày …" trong cùng Điều của văn bản bãi bỏ; không có nữa thì `effective_date` của văn bản đó. NĐ 05/2015 → 2021-02-01. |
+| Sửa registry, chunk | `data/doanh-nghiep-mo-rong/apply_repeals.py --write` ghi `legal_status: het_hieu_luc`, `expiry_date`, `repealed_by` (chunk_id điều khoản bãi bỏ). `chunk_documents.py` lấy `expiry_date` từ registry (corpus chính không đổi). `build_combined_corpus.py --write` sinh lại 3.442 chunk (chỉ đổi `legal_status`, `expiry_date`); Article Store không đổi. Registry mở rộng: 706 còn hiệu lực, 231 hết hiệu lực một phần, 63 hết hiệu lực. |
+| Retrieval | Chủ repo chốt: văn bản hết hiệu lực toàn bộ bị loại khỏi retrieval. Bộ lọc `DEFAULT_LEGAL_STATUS` sẵn có tự loại khi dựng index; không đổi `priors.py`, không đổi `contracts/v0.1/`. Viewer vẫn mở được các Điều này. |
+| Test | `tests/test_repeals.py`: các dạng câu bãi bỏ/một phần, và kiểm mọi văn bản bị bãi bỏ toàn bộ (ngày ≤ hôm nay) đều mang `het_hieu_luc` + đúng `expiry_date` ở registry và chunk. `scripts/harness_verify.py` đạt 4/4 gate. |
+
+Giới hạn:
+- Snapshot index `2026-12-06-01` dựng trên corpus cũ (`index_snapshot_manifest.py check` sẽ báo "corpus changed") nên vẫn còn 3.442 chunk này; cần dựng snapshot mới để thay đổi có hiệu lực khi chạy thật.
+- Bộ dò chỉ thấy văn bản bãi bỏ nằm trong corpus và các dạng câu ở trên; văn bản bị bãi bỏ bởi văn bản ngoài corpus vẫn theo tình trạng của nguồn HF. Giữ nguyên `het_hieu_luc_mot_phan` cho Luật KDBH 24/2000/QH10 (một số Điều còn hiệu lực đến 31/12/2027) và Luật 69/2014/QH13 (còn áp dụng chuyển tiếp theo Điều 59 Luật 68/2025/QH15).
+- Bãi bỏ có ngày trong tương lai không được ghi; test dùng ngày chạy nên sẽ báo lỗi khi tới ngày đó mà registry chưa cập nhật.

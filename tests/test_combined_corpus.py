@@ -63,8 +63,9 @@ class CombinedCorpusTest(unittest.TestCase):
             (build.EXPANDED / "registry/documents.json").read_text(encoding="utf-8"))}
         for c in self.chunks[self.manifest["chunk_count_main"]:]:
             meta = registry[c["document_id"]]
-            self.assertEqual((c["effective_date"], c["legal_status"], c["source_url"]),
-                             (meta["effective_date"], meta["legal_status"], meta["source_url"]), c["chunk_id"])
+            self.assertEqual((c["effective_date"], c["legal_status"], c["expiry_date"], c["source_url"]),
+                             (meta["effective_date"], meta["legal_status"], meta.get("expiry_date"), meta["source_url"]),
+                             c["chunk_id"])
 
 
 if __name__ == "__main__":

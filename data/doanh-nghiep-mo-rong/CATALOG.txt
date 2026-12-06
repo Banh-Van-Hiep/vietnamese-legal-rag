@@ -32,17 +32,20 @@ Tiêu chí chọn (build_from_hf.py)
 
 Kết quả
 - 1.000 văn bản: 534 Thông tư, 397 Nghị định, 42 Luật, 26 Nghị quyết, 1 Bộ luật.
-  753 còn hiệu lực, 247 hết hiệu lực một phần. Ban hành từ 1958 đến 2026.
+  Theo nguồn: 753 còn hiệu lực, 247 hết hiệu lực một phần. Sau apply_repeals.py (06/12/2026): 706 còn hiệu lực,
+  231 hết hiệu lực một phần, 63 hết hiệu lực (văn bản khác trong corpus đã bãi bỏ toàn bộ). Ban hành từ 1958 đến 2026.
   4 văn bản không có ngày hiệu lực trong nguồn.
 - 60.382 chunk, chunker và pipeline giống corpus chính (scripts/preprocess_legal_data.run), 0 lỗi.
   Mọi chunk đều qua docs/team1_data/schemas/chunk_metadata.schema.json.
 
 File
-- registry/documents.json, interim/{document_id}.txt
+- registry/documents.json, interim/{document_id}.txt, apply_repeals.py
 - processed/chunks.jsonl.gz (bản commit), processed/processing_report.json
 - processed/chunks.jsonl (~136MB) không commit vì vượt giới hạn file của GitHub. Giải nén từ .gz hoặc chạy lại script.
 
 Giới hạn
 - Chưa đưa vào index hay Retrieval. Chưa có Golden cho phần mở rộng.
-- Tình trạng hiệu lực lấy từ bộ dữ liệu (bản 08/2026) và chưa đối chiếu trực tiếp với vbpl.vn.
+- Tình trạng hiệu lực lấy từ bộ dữ liệu (bản 08/2026) và chưa đối chiếu trực tiếp với vbpl.vn. Riêng văn bản bị
+  một văn bản khác trong corpus bãi bỏ toàn bộ thì apply_repeals.py ghi het_hieu_luc, expiry_date, repealed_by
+  (chạy lại sau build_from_hf.py, rồi scripts/build_combined_corpus.py --write). Retrieval không index het_hieu_luc.
 - amended_by và amendment_notes đang rỗng. Bộ dữ liệu có bảng quan hệ sửa đổi (relationships.parquet) nhưng chưa dùng.
