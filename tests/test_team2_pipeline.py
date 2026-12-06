@@ -89,6 +89,45 @@ class PipelineTests(unittest.TestCase):
         self.retriever.retrieve.assert_not_called()
         self.assertEqual(self.provider.calls, [])
 
+    def test_reference_to_previous_action_asks_politely(self):
+        pipeline = self.make()
+        result = pipeline.query("Công ty tôi có được làm vậy không?")
+        self.assertEqual((result["status"], result["citations"]), ("insufficient_context", []))
+        self.assertIn("Bạn vui lòng nêu lại đầy đủ tình huống", result["answer"])
+        self.retriever.retrieve.assert_not_called()
+
+    def test_underspecified_question_asks_what_to_add_without_retrieval_or_llm(self):
+        cases = {"Thủ tục thế nào?": "loại hình doanh nghiệp", "Phạt bao nhiêu?": "hành vi vi phạm cụ thể",
+                 "Thời hạn là bao lâu?": "loại hình doanh nghiệp", "Như thế nào?": "thủ tục gì",
+                 "Cần bao nhiêu vốn để mở công ty?": "ngành nghề kinh doanh"}
+        for question, missing in cases.items():
+            with self.subTest(question=question):
+                pipeline = self.make()
+                result = pipeline.query(question)
+                self.assertEqual((result["status"], result["citations"]), ("insufficient_context", []))
+                self.assertIn("Bạn vui lòng cho biết thêm", result["answer"])
+                self.assertIn(missing, result["answer"])
+                self.assertNotRegex(result["answer"], r"\[C\d+\]")
+                self.retriever.retrieve.assert_not_called()
+                self.assertEqual(self.provider.calls, [])
+
+    def test_specific_questions_are_not_blocked_by_clarification_gate(self):
+        for question in ("Thời hạn góp vốn khi thành lập công ty trách nhiệm hữu hạn hai thành viên trở lên là bao lâu?",
+                         "Cổ tức là gì?", "Điều kiện của chi nhánh?", "Doanh nghiệp là gì?",
+                         "Thành lập công ty cổ phần cần bao nhiêu vốn?"):
+            with self.subTest(question=question):
+                pipeline = self.make({**SAMPLE, "question": question})
+                self.assertEqual(pipeline.query(question)["status"], "answered")
+                self.retriever.retrieve.assert_called_once_with(question, top_k=20)
+
+    def test_out_of_scope_question_reaches_llm_and_keeps_its_scope_refusal(self):
+        question = "Doanh nghiệp được chậm trả lương bao lâu?"
+        refusal = {"status": "insufficient_context", "citations": [],
+                   "answer": "Câu hỏi thuộc lĩnh vực lao động, nằm ngoài phạm vi pháp luật doanh nghiệp mà mình hỗ trợ."}
+        pipeline = self.make({**SAMPLE, "question": question}, response=refusal)
+        self.assertEqual(pipeline.query(question), refusal)
+        self.assertIn("nằm ngoài phạm vi pháp luật doanh nghiệp", self.provider.calls[0][0].system)
+
     def test_http_input_limits_are_also_checked_for_direct_calls(self):
         pipeline = self.make()
         bad = [None, "", " " * 4, 12, "a" * 2001]

@@ -1,4 +1,5 @@
 // Một tin nhắn. Phân biệt rõ: câu trả lời có căn cứ, thiếu căn cứ (không phải lỗi) và lỗi hệ thống.
+// Thiếu căn cứ gồm cả câu cần hỏi lại lẫn câu ngoài phạm vi: lý do nằm trong `content` do AI Service viết.
 import { useState } from "react";
 import type { Citation, UiMessage } from "../../types";
 import { answerWithSources } from "../../utils/legalCitation";
@@ -60,8 +61,7 @@ export default function MessageBubble({ message, isLast, activeCitationId = null
           <Notice
             variant="info"
             testId="notice-info"
-            title="Chưa đủ căn cứ để trả lời"
-            meta="Thử nêu cụ thể hơn, ví dụ tên loại hình doanh nghiệp hoặc điều khoản cần hỏi."
+            title="Cần thêm thông tin hoặc ngoài phạm vi"
           >
             <p>{message.content}</p>
           </Notice>

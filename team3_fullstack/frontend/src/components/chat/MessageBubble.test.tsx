@@ -38,6 +38,14 @@ describe("MessageBubble", () => {
     expect(html).not.toContain('data-testid="notice-error"');
     expect(html).not.toContain('role="alert"');
   });
+  it("insufficient_context: tiêu đề trung tính, không gắn gợi ý cố định đè lên lý do do AI Service viết", () => {
+    const outOfScope = "Câu hỏi thuộc lĩnh vực lao động, nằm ngoài phạm vi pháp luật doanh nghiệp.";
+    const html = render({ ...base, answerStatus: "insufficient_context", content: outOfScope, citations: [] });
+    expect(html).toContain("Cần thêm thông tin hoặc ngoài phạm vi");
+    expect(html).toContain(outOfScope);
+    expect(html).not.toContain("Chưa đủ căn cứ để trả lời");
+    expect(html).not.toContain("loại hình doanh nghiệp");
+  });
   it("lỗi retryable ở lượt cuối mới có nút Thử lại; lỗi không retryable thì không", () => {
     const failed = (retryable: boolean): UiMessage => ({ ...base, state: "failed", content: null, answerStatus: null, citations: [],
       failure: { code: retryable ? "SERVICE_UNAVAILABLE" : "UPSTREAM_INVALID_RESPONSE", message: "Câu an toàn.", requestId: "trace-1", retryable } });

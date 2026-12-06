@@ -9,6 +9,10 @@ class PromptTests(unittest.TestCase):
         self.assertIn("Không bịa điều/khoản/điểm", SYSTEM_INSTRUCTION)
         self.assertIn('status="answered"', SYSTEM_INSTRUCTION)
         self.assertIn('status="insufficient_context"', SYSTEM_INSTRUCTION)
+    def test_refusal_wording_separates_missing_facts_from_out_of_scope(self):
+        self.assertIn("hỏi lại người dùng", SYSTEM_INSTRUCTION)
+        self.assertIn("loại hình doanh nghiệp", SYSTEM_INSTRUCTION)
+        self.assertIn("nằm ngoài phạm vi pháp luật doanh nghiệp", SYSTEM_INSTRUCTION)
     def test_output_contract_is_v12(self):
         for field in ("citation_id", "chunk_id", "document_id", "article_id", "document_title", "article", "clause", "point", "source_url"):
             self.assertIn(field, OUTPUT_INSTRUCTION)

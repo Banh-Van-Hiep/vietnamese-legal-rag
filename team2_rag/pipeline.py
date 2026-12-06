@@ -22,8 +22,44 @@ from .verification import LLMOutputV2, VerificationResult
 log = logging.getLogger(__name__)
 _REFERENCE = re.compile(
     r"\b(vừa nêu|vừa nói|nói trên|trường hợp (đó|trên)|công ty (đó|này)|"
-    r"doanh nghiệp (đó|này)|như vậy|việc đó|nêu trên|như trên|ở trên|ban nãy|lúc nãy)\b", re.IGNORECASE,
+    r"doanh nghiệp (đó|này)|như vậy|làm vậy|việc đó|điều đó|nêu trên|như trên|ở trên|ban nãy|lúc nãy)\b", re.IGNORECASE,
 )
+_REFERENCE_ANSWER = ("Mình chưa rõ câu hỏi đang nhắc đến doanh nghiệp hay tình huống nào, vì hệ thống chỉ tra cứu theo "
+                     "nội dung của câu hỏi hiện tại. Bạn vui lòng nêu lại đầy đủ tình huống (ví dụ loại hình doanh "
+                     "nghiệp và việc cần làm) để mình tra cứu đúng quy định.")
+# Câu chỉ có từ hỏi/từ đệm và tối đa vài chủ đề chung chung ("Thủ tục thế nào?", "Phạt bao nhiêu?"): chưa có đối
+# tượng để tra cứu, nên hỏi lại trước retrieval thay vì để LLM đoán. So theo âm tiết; chỉ cần một âm tiết khác hai
+# tập dưới (ví dụ "cổ tức", "điều lệ", "47") là câu hỏi đi tiếp như bình thường.
+_FILLER = frozenset(
+    "thế nào như ra sao bao nhiêu lâu là gì không chưa có được phải cần ai đâu khi thì và của cho để tôi mình em "
+    "anh chị bị làm vậy mất những các ạ nhé ơi hỏi xin giúp gồm nộp đóng".split())
+# "mở/thành lập công ty/doanh nghiệp" chưa đủ làm đối tượng khi đi cùng chủ đề chung ("Cần bao nhiêu vốn để mở công ty?").
+_GENERIC_SUBJECT = frozenset("mở thành lập công ty doanh nghiệp".split())
+_VAGUE_TOPICS = (  # (âm tiết chủ đề, điều cần bổ sung, ví dụ câu hỏi đầy đủ)
+    (frozenset("thủ tục hồ sơ giấy tờ điều kiện".split()),
+     "đó là thủ tục gì (ví dụ đăng ký thành lập, thay đổi người đại diện theo pháp luật, giải thể) và áp dụng cho "
+     "loại hình doanh nghiệp nào (công ty TNHH, công ty cổ phần, doanh nghiệp tư nhân…)",
+     "Hồ sơ đăng ký thành lập công ty cổ phần gồm những gì?"),
+    (frozenset("phạt mức xử".split()),
+     "hành vi vi phạm cụ thể mà bạn muốn biết mức xử phạt",
+     "Không thông báo thay đổi nội dung đăng ký doanh nghiệp thì bị phạt bao nhiêu?"),
+    (frozenset("vốn tiền phí lệ chi thời hạn gian".split()),
+     "bạn đang hỏi về việc gì, cho loại hình doanh nghiệp nào và ngành nghề kinh doanh dự định (nếu có)",
+     "Thành lập công ty cổ phần cần bao nhiêu vốn?"),
+)
+
+
+def clarification_for(question: str) -> str | None:
+    """Lời hỏi lại lịch sự nếu câu hỏi chưa nêu đối tượng cụ thể; None nếu đủ để tra cứu."""
+    content = set(re.findall(r"\w+", question.lower())) - _FILLER
+    vague = frozenset().union(*(topic[0] for topic in _VAGUE_TOPICS))
+    if content & _GENERIC_SUBJECT and content & vague:
+        content -= _GENERIC_SUBJECT
+    if not content <= vague:
+        return None
+    _, hint, example = next((t for t in _VAGUE_TOPICS if content & t[0]), _VAGUE_TOPICS[0])
+    return (f"Câu hỏi của bạn còn khá chung nên mình chưa tra cứu chính xác được. Bạn vui lòng cho biết thêm {hint}. "
+            f"Ví dụ: “{example}”")
 
 
 def validate_generated_response(response, *, response_model=None):
@@ -146,8 +182,11 @@ class RAGPipeline:
         # referent or treating a previous assistant answer as legal evidence.
         if _REFERENCE.search(question):
             log.info("rag_refused request_id=%s reason=ambiguous_reference", request_id)
-            return {"status": "insufficient_context", "citations": [],
-                    "answer": "Bạn hãy nêu rõ doanh nghiệp hoặc tình huống pháp lý cần hỏi để tra cứu đúng nguồn."}
+            return {"status": "insufficient_context", "citations": [], "answer": _REFERENCE_ANSWER}
+        clarification = clarification_for(question)
+        if clarification is not None:
+            log.info("rag_refused request_id=%s reason=underspecified_question", request_id)
+            return {"status": "insufficient_context", "citations": [], "answer": clarification}
 
         # 1. Retrieval
         retrieved = self.retriever.retrieve(question, top_k=self.top_k)

@@ -203,7 +203,7 @@ try {
     await startRag("insufficient_context");
     await open("/");
     await ask(`E2E thiếu căn cứ ${suffix}`);
-    await until("(document.querySelector('[data-testid=notice-info]')?.textContent||'').includes('Chưa đủ căn cứ')");
+    await until("(document.querySelector('[data-testid=notice-info]')?.textContent||'').includes('Cần thêm thông tin hoặc ngoài phạm vi')");
     assert.equal(await count("[data-testid=citation]"), 0);
     assert.equal(await count("[data-testid=cite-ref]"), 0);
     const id = await until("(location.pathname.match(/^\\/c\\/(\\d+)$/)||[])[1]||null");
