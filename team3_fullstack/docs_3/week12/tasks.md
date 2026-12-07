@@ -63,10 +63,16 @@ Lỗi phát hiện khi chạy:
 
 - **Giao diện (đã sửa, `2f40f45`):** nhãn ẩn `sr-only` của link "Nguồn chính thức" được định vị theo `<body>`, làm trang
   dài 1.654 px trên viewport 682 px và cả ứng dụng cuộn lên. Đã thêm `relative` cho link và một test. Sau `docker compose up -d --build web`, trang
-  `/c/4` (20 link nguồn) cao đúng 682 px bằng viewport; chưa chạy lại `npm test` sau sửa (CI chạy khi mở PR).
-- **Dữ liệu (chờ Team 1):** `source_url` của Luật 59/2020 (`luat-59-2020-qh14-v1`, 218/635 Điều) dùng link vbpl.vn kiểu cũ
+  `/c/4` (20 link nguồn) cao đúng 682 px bằng viewport; CI `verify` (gồm `npm test`) đạt trên commit merge PR #81 `98e0c99`.
+- **Dữ liệu (Team 1 đã sửa ở PR #82, 05/12/2026):** `source_url` của Luật 59/2020 (`luat-59-2020-qh14-v1`, 218/635 Điều) dùng link vbpl.vn kiểu cũ
   `vbpq-toanvan.aspx?ItemID=142881`, nay chỉ mở trang chủ. Link mới của cùng văn bản:
   `https://vbpl.vn/van-ban/chi-tiet/luat-doanh-nghiep-so-59-2020-qh14--142881`. Sửa cần sinh lại `chunks.jsonl`,
-  `articles.jsonl`, manifest và kiểm lại snapshot `2026-11-27-01`; Team 3 không tự đổi nguồn.
+  `articles.jsonl`, manifest và kiểm lại snapshot `2026-11-27-01`; Team 3 không tự đổi nguồn. Kiểm ngày 07/12/2026
+  trên `develop` `b025ad5`: 18.669 Điều của Article Store không còn link `vbpq-toanvan.aspx`, Luật 59/2020 trỏ link mới.
 
-Còn mở: AC-04 (giữ dữ liệu qua `down`/`up`), slide (AC-06), xác nhận của người phụ trách VLRA-84 trước khi đóng ticket.
+Thay đổi sau lượt chạy (PR #84, 06/12/2026): image `ai` nay chứa corpus gộp 1.008 văn bản (62.958 chunk), AI mất
+khoảng 4 phút dựng index BM25 khi khởi động; Team 1 đã đổi `start_period` của `ai` thành 600 s. Kết quả AC-01..04 ở
+trên là trên corpus chính 8 văn bản; cần chạy lại `docker compose up -d --build` và `check_stack.py` với corpus gộp.
+
+Còn mở: chạy lại AC-01..04 với corpus gộp, AC-04 (giữ dữ liệu qua `down`/`up`), slide (AC-06), xác nhận của người
+phụ trách VLRA-84 trước khi đóng ticket.

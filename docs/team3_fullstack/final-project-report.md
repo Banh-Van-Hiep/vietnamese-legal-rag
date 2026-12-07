@@ -1,7 +1,7 @@
 # Final Project Report — Vietnamese Legal RAG Assistant
 
 **Loại:** báo cáo cuối kỳ chung, Team 3 tổng hợp (VLRA-84; phần đánh giá G5 là VLRA-81).
-**Đối chiếu:** `develop` tại `fbdbe7d` (30/11/2026). Mọi số liệu lấy từ file đã lưu trong repo, ghi nguồn ở từng
+**Đối chiếu:** `develop` tại `b025ad5` (06/12/2026). Mọi số liệu lấy từ file đã lưu trong repo, ghi nguồn ở từng
 bảng; báo cáo không đo lại. Phần Data & Retrieval và AI/RAG tóm tắt từ nội dung Team 1 và Team 2 bàn giao;
 bản đầy đủ nằm ở nguồn được dẫn.
 
@@ -14,8 +14,9 @@ thành lỗi, không bị biến thành "thiếu căn cứ".
 
 Trên Test Set độc lập 77 câu, cổng G5 đạt cả ba ngưỡng định lượng: Recall@5 của Retrieval, citation correctness
 và điểm chấm mù của cấu hình target so với baseline (mục 7). Kết quả là **nghiệm thu kỹ thuật có giới hạn**:
-Test Set chưa được thẩm định pháp lý, hallucination chỉ được ước lượng bằng đối chiếu từ vựng, và chế độ chạy demo
-(BM25-only) khác cấu hình target của G5 (Hybrid + BGE Rerank).
+Test Set chưa được thẩm định pháp lý, hallucination chỉ được ước lượng bằng đối chiếu từ vựng, chế độ chạy demo
+(BM25-only) khác cấu hình target của G5 (Hybrid + BGE Rerank), và **G5 đo trên corpus chính 8 văn bản** trong khi
+hệ thống hiện chạy corpus gộp 1.008 văn bản (mục 7).
 
 ## 2. Bài toán và phạm vi
 
@@ -56,8 +57,14 @@ Nguồn: `team1_data/docs_1/week12/tasks.md` mục 6.1 (VLRA-82), [README Team 1
   Document Viewer.
 - **BM25:** tách từ tiếng Việt bằng Underthesea. **Dense:** model `AITeamVN/Vietnamese_Embedding` + Qdrant.
   **Hybrid:** Reciprocal Rank Fusion, k = 60, trọng số BM25 : Dense = 0,5 : 1.
-- **Index snapshot** `2026-11-27-01` (2.576 chunk) có manifest và SHA-256 để tái lập Hybrid mà không dựng lại
-  embedding: `team1_data/retrieval/index_snapshots/2026-11-27-01.json`.
+- **Corpus gộp (06/12/2026):** 8 văn bản chính + 1.000 văn bản mở rộng = 1.008 văn bản, 62.958 chunk, Article Store
+  18.669 Điều (`data/corpus/processed/`). 63 văn bản bị văn bản mới hơn trong corpus bãi bỏ toàn bộ được ghi
+  `het_hieu_luc` và loại khỏi index (3.442 chunk); Viewer vẫn mở được các Điều này.
+- **Index snapshot:** số liệu VLRA-77 và G5 dưới đây đo trên corpus chính 2.576 chunk (snapshot tái lập
+  `2026-11-27-01`); `2026-12-06-02` (59.516 chunk, corpus gộp) là bản hiện hành, có manifest và SHA-256 trong
+  `team1_data/retrieval/index_snapshots/`. Trên `2026-12-06-02`, Dev/Test/Edge giữ nguyên số của `2026-12-06-01`
+  (riêng Edge Hybrid MRR@20 0,902 → 0,892); gold của các bộ đề đều thuộc 8 văn bản chính nên chỉ cho thấy
+  không tụt, không đo được lợi ích của corpus mở rộng (`team1_data/docs_1/week13/tasks.md`).
 
 | Chỉ số Retrieval trên Test Set (Hybrid, VLRA-77) | Kết quả |
 | --- | ---: |
@@ -140,6 +147,11 @@ thuận hai giám khảo: chênh lệch tuyệt đối trung bình 0,088 điểm
 - B0/T0 đổi cả Retrieval lẫn Rerank nên chưa tách được đóng góp riêng của BGE; 3 câu T0 thực chất chạy Hybrid.
 - Hệ thống triển khai demo chạy **BM25-only** (B0) vì Hybrid + BGE cần GPU và index snapshot; điểm của T0 không
   áp dụng nguyên cho bản demo.
+- **G5 đo trên corpus chính 8 văn bản (2.576 chunk)**, trước khi corpus gộp 1.008 văn bản
+  được dùng (06/12/2026). Team 1 đã chạy lại Retrieval trên corpus gộp (không tụt), nhưng đánh giá end-to-end B0/T0
+  chưa chạy lại. Một số câu `insufficient_context` của Test Set có thể nay có căn cứ: ví dụ `test_063` (`out_of_domain`,
+  sáng chế) thuộc Luật Sở hữu trí tuệ 50/2005, văn bản đã có trong corpus mở rộng; số liệu từ chối (Precision/Recall) ở trên
+  vì vậy chỉ đúng với corpus cũ.
 
 ## 8. Hiệu năng và vận hành (NFR-06..09)
 
@@ -162,7 +174,9 @@ nghiệm". Hướng dẫn: [deployment-guide.md](deployment-guide.md); kiểm tr
 `team3_fullstack/deploy/check_stack.py`; kịch bản demo: [demo-script.md](demo-script.md).
 
 Kết quả chạy thật của từng tiêu chí AC-01..06 được ghi trong `team3_fullstack/docs_3/week12/tasks.md`; báo cáo
-này không tự đánh dấu đạt khi chưa có lượt chạy trên môi trường sạch.
+này không tự đánh dấu đạt khi chưa có lượt chạy trên môi trường sạch. Lượt chạy đó (01/12/2026) dùng corpus
+chính 8 văn bản; với corpus gộp, AI cần khoảng 4 phút để dựng index BM25 khi khởi động và cần chạy lại
+`check_stack.py` để xác nhận.
 
 ## 10. Giới hạn và hướng phát triển
 
