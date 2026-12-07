@@ -19,10 +19,25 @@ khởi tạo idempotent, không phải migration versioned bằng Flyway/Liquiba
 
 ```mermaid
 erDiagram
+    app_users ||--o{ app_sessions : signs_in
+    app_users ||--o{ chat_conversations : owns
     chat_conversations ||--o{ chat_messages : contains
     chat_messages ||--o{ chat_citations : owns
+    app_users {
+        bigint id PK
+        varchar email UK
+        varchar password_hash
+        timestamptz created_at
+    }
+    app_sessions {
+        varchar token_hash PK
+        bigint user_id FK
+        timestamptz created_at
+        timestamptz expires_at
+    }
     chat_conversations {
         bigint id PK
+        bigint user_id FK
         varchar title
         timestamptz created_at
         timestamptz updated_at
@@ -73,11 +88,23 @@ message qua ID; **không có FK** để giữ tombstone khi các row nội dung 
 
 ## 3. Từ điển dữ liệu
 
+### 3.0. app_users và app_sessions ([ADR 0006](../decisions/0006-accounts-and-sessions.md))
+
+| Bảng.field | SQL / nullability | Ý nghĩa |
+| --- | --- | --- |
+| app_users.id |BIGINT identity PK |ID nội bộ, không trả ra API |
+| app_users.email |VARCHAR(254) NOT NULL UNIQUE |Đã cắt khoảng trắng, chữ thường |
+| app_users.password_hash |VARCHAR(100) NOT NULL |BCrypt; không bao giờ lưu mật khẩu gốc |
+| app_sessions.token_hash |VARCHAR(64) PK |SHA-256 hex của token trong cookie; không lưu token gốc |
+| app_sessions.user_id |BIGINT NOT NULL FK app_users ON DELETE CASCADE |Chủ phiên; index `app_sessions_user` |
+| app_sessions.expires_at |TIMESTAMP WITH TIME ZONE NOT NULL |Hết hạn sau 7 ngày; phiên hết hạn bị xóa khi có người đăng nhập |
+
 ### 3.1. chat_conversations
 
 | Field | SQL / nullability | Ý nghĩa |
 | --- | --- | --- |
 | id |BIGINT identity PK, CHECK1..9007199254740991 |ID public do DB cấp |
+| user_id |BIGINT NOT NULL FK app_users ON DELETE CASCADE |Chủ hội thoại; mọi truy vấn lọc theo cột này; index `chat_conversations_user(user_id,updated_at)` |
 | title |VARCHAR(400) NOT NULL |API/title builder giới hạn100 code point; column rộng hơn, không tự là giới hạn public400 |
 | created_at |TIMESTAMP WITH TIME ZONE NOT NULL |Thời điểm tạo |
 | updated_at |TIMESTAMP WITH TIME ZONE NOT NULL |Chạm khi nhận/chốt lượt; dùng sắp xếp sidebar |
@@ -133,9 +160,15 @@ của cùng document_id/article_id. Truy vấn citation order theo độ dài ci
 | logical_status |INTEGER nullable |HTTP lỗi logic, không lưu200transport thay status lỗi |
 | created_at |TIMESTAMP WITH TIME ZONE NOT NULL |Mốc nhận lượt/recovery |
 | deleted_at |TIMESTAMP WITH TIME ZONE nullable |Mốc chuyển tombstone |
+| user_id |BIGINT nullable, không FK |Tài khoản đã gửi lượt; UUID của tài khoản khác bị từ chối (409) thay vì phát lại. NULL ở dòng cũ trước khi có tài khoản |
 
 Snapshot là **TEXT chứa JSON**, không phải JSONB. Index thực tế:
-`chat_receipts_pending(state,created_at)` cho recovery. Không tự thêm index khác vào tài liệu
+`chat_receipts_pending(state,created_at)` cho recovery, `chat_conversations_user(user_id,updated_at)` cho sidebar,
+`app_sessions_user(user_id)`.
+
+**Nâng cấp DB có sẵn (07/12/2026):** cuối `chat-schema.sql` thêm cột `user_id` cho DB tạo trước khi có tài khoản, xóa
+một lần các hội thoại không có chủ cùng receipt của chúng, rồi đặt `chat_conversations.user_id` NOT NULL. Các lệnh này
+chạy lại mỗi lần Java khởi động nhưng không đổi gì khi đã nâng cấp (đã thử trên PostgreSQL 16). Không tự thêm index khác vào tài liệu
 như thể đã có trong DDL; PK/UNIQUE tạo các index ràng buộc tương ứng ở PostgreSQL.
 
 ## 4. Transaction và xóa dữ liệu

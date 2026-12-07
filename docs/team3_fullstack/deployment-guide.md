@@ -67,6 +67,36 @@ docker compose start ai
 Biến cho Compose (`WEB_PORT`, `POSTGRES_PASSWORD`, `CORPUS_SNAPSHOT`) xem trong
 [compose.env.example](../../configs/compose.env.example).
 
+## 3a. Tài khoản người dùng
+
+Từ ADR 0006, web yêu cầu đăng nhập: người dùng tự tạo tài khoản bằng email + mật khẩu ở `/register`, và chỉ thấy
+hội thoại của mình. Không cần cấu hình gì thêm; tùy chọn trong `.env`:
+
+| Biến | Mặc định | Ý nghĩa |
+| --- | --- | --- |
+| `CHAT_PER_MINUTE` | 10 | Số câu hỏi tối đa mỗi phút của một tài khoản (quá thì 429 `RATE_LIMITED`) |
+| `AUTH_SESSION_DAYS` | 7 | Thời gian sống của phiên đăng nhập |
+| `AUTH_COOKIE_SECURE` | auto | `auto`: cookie `Secure` khi truy cập qua HTTPS; `true`/`false` để ép |
+
+Compose chuyển ba biến này cho riêng service `backend`. `check_stack.py` tạo hai tài khoản thử dạng
+`check-…@example.invalid` mỗi lần chạy.
+
+Lần đầu chạy bản có tài khoản trên một volume `pgdata` cũ, Java **xóa các hội thoại tạo trước đó** (chúng không thuộc
+tài khoản nào).
+
+## 3b. Chia sẻ tạm cho người khác (Cloudflare Tunnel)
+
+Web chỉ mở trên `127.0.0.1`. Để người khác vào được trong lúc demo mà không mở cổng router:
+
+```powershell
+winget install --id Cloudflare.cloudflared
+cloudflared tunnel --url http://localhost:8088
+```
+
+Lệnh in ra một link `https://<tên-ngẫu-nhiên>.trycloudflare.com`; ai có link sẽ thấy trang đăng nhập. Máy chạy Docker
+phải bật và giữ cửa sổ này mở; mỗi lần chạy lại ra link mới. Nginx giữ header `X-Forwarded-Proto: https` từ tunnel nên
+cookie phiên có cờ `Secure`. Sức chứa vẫn là 1 câu chạy + 4 câu chờ cho toàn hệ thống (ADR 0004).
+
 ## 4. Chạy mock (không cần key)
 
 Dùng HTTP mock của Team 2 thay pipeline thật, để kiểm đóng gói và nối dây FE → Java → AI → DB.
@@ -120,4 +150,4 @@ là UTC theo [API public](public-api-specification.md).
 
 - Hybrid + Rerank trong container: cần index snapshot `2026-12-06-02` của Team 1 (GitHub Release, khoảng 1 GB), Qdrant và model cache
   (xem [bàn giao Team 2](../team2_rag/ai-service-handoff.md#dữ-liệu-và-volume)); chưa đóng gói ở đây.
-- HTTPS, đăng nhập, triển khai cloud và nhiều replica.
+- HTTPS trực tiếp (ngoài Cloudflare Tunnel), xác minh email, quên mật khẩu, triển khai cloud và nhiều replica.

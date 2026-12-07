@@ -4,6 +4,7 @@
 - **Java Spring Boot Backend (`team3_fullstack/backend/`):** Quản lý hội thoại, gọi Python AI Service (`/internal/v1/*`) qua `HttpAiClient` duy nhất, không retry. Timeout: truy vấn RAG `app.rag.timeout-ms=50000`, Article Viewer `app.rag.article-timeout-ms=10000` (NFR-08, NFR-09; giá trị viewer không được vượt 10000).
 - **React + Vite Frontend (`team3_fullstack/frontend/`):** Chat Panel, render câu trả lời qua `src/utils/answerFormat.ts` (chỉ heading, in đậm, danh sách, đoạn văn và marker `[C1]`…`[Cn]`; chưa hỗ trợ bảng GFM), bấm marker để mở Document Viewer (timeout 15 s ở `src/api/publicApi.ts`), nút dừng stream và retry khi lỗi có `retryable: true` (`src/api/errorText.ts`).
 
+- **Tài khoản ([ADR 0006](../docs/decisions/0006-accounts-and-sessions.md)):** email + mật khẩu (BCrypt), phiên cookie `legal_session` HttpOnly/SameSite=Strict lưu hash trong `app_sessions`. Mọi API trừ `/api/v1/auth/*` và `/api/v1/health` cần phiên (`AuthInterceptor`); mọi hàm `ChatStore` nhận `owner` và lọc theo tài khoản, hội thoại người khác trả 404. Không đọc ID tài khoản từ request, chỉ từ `AuthUser.of(request)`.
 - **Triển khai (`docker-compose.yml`, `team3_fullstack/deploy/`):** 4 service `web`/`backend`/`ai`/`db`, chỉ mở cổng web trên localhost, key LLM chỉ cấp cho `ai`, AI giữ 1 worker. Hướng dẫn: `docs/team3_fullstack/deployment-guide.md`. Sửa contract thì chạy lại `python team3_fullstack/deploy/build_openapi.py`.
 
 ## 2. Hợp Đồng Tích Hợp Với Team 2

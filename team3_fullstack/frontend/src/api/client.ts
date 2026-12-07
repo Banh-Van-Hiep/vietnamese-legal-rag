@@ -1,6 +1,12 @@
 // Cấu hình base URL và xử lý lỗi. Nơi duy nhất gọi backend.
 const BASE_URL = import.meta.env.VITE_API_URL ?? "http://localhost:8080";
 
+/** Phát sự kiện "expired" khi Backend báo phiên đăng nhập không còn (401 UNAUTHENTICATED, ADR 0006). */
+export const authEvents = new EventTarget();
+export function reportAuthFailure(status: number, code: string) {
+  if (status === 401 && code === "UNAUTHENTICATED") authEvents.dispatchEvent(new Event("expired"));
+}
+
 /** Lỗi từ backend (envelope { error: { code, message, retryable } }) hoặc lỗi kết nối. */
 export class ApiError extends Error {
   constructor(
@@ -47,6 +53,8 @@ export async function request<T>(path: string, options: RequestOptions = {}): Pr
           : { Accept: "application/json", "Content-Type": "application/json" },
         body: json === undefined ? undefined : JSON.stringify(json),
         signal: controller.signal,
+        // Cookie phiên HttpOnly; cùng origin qua Nginx, hoặc khác cổng khi chạy Vite dev (Backend cho phép credentials).
+        credentials: "include",
       });
     } catch (error) {
       if (signal?.aborted) throw error; // người gọi chủ động hủy
@@ -63,6 +71,7 @@ export async function request<T>(path: string, options: RequestOptions = {}): Pr
     if (!res.ok) {
       const body = await res.json().catch(() => null);
       const detail = body?.error;
+      reportAuthFailure(res.status, detail?.code ?? "");
       throw new ApiError(
         detail?.message ?? `Yêu cầu thất bại (HTTP ${res.status}).`,
         res.status,

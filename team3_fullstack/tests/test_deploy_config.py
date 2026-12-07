@@ -113,4 +113,20 @@ def test_openapi_paths_match_the_rag_profile_controllers():
     found = set(re.findall(r'"(/api/v1/[^"]*)"', sources))
     base = "/api/v1/conversations"
     found |= {base + sub for sub in re.findall(r'Mapping\("(/\{id\}[^"]*)"\)', sources)}
+    auth = (JAVA / "auth/AuthController.java").read_text(encoding="utf-8")
+    assert '@RequestMapping("/api/v1/auth")' in auth
+    found |= {"/api/v1/auth" + sub for sub in re.findall(r'Mapping\((?:value = )?"(/[a-z]+)"', auth)}
     assert set(doc["paths"]) <= found, set(doc["paths"]) - found
+
+
+def test_openapi_marks_every_api_except_auth_and_health_as_needing_a_session():
+    doc = json.loads(OPENAPI_FILE.read_text(encoding="utf-8"))
+    assert doc["security"] == [{"sessionCookie": []}]
+    for path, item in doc["paths"].items():
+        for method, operation in item.items():
+            if method == "parameters":
+                continue
+            public = path.startswith("/api/v1/auth/") or path == "/api/v1/health"
+            assert (operation.get("security") == []) == public, (method, path)
+            if not public:
+                assert "401" in operation["responses"], (method, path)

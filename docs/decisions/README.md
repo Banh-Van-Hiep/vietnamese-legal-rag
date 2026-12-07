@@ -16,6 +16,7 @@ Quy tắc:
 | [0003](0003-retrieval-v2-hybrid-aiteamvn.md) | Retrieval v2: Hybrid RRF k=60, BM25:Dense 0.5:1, AITeamVN embedding | Accepted, cần đo lại |
 | [0004](0004-single-llm-slot.md) | Mỗi lúc chỉ một lượt gọi LLM trong AI service | Proposed |
 | [0005](0005-article-store-articles-jsonl.md) | Viewer đọc Article Store `articles.jsonl` thay vì dựng Điều từ chunk | Accepted |
+| [0006](0006-accounts-and-sessions.md) | Tài khoản email + mật khẩu, phiên bằng cookie phía server, hội thoại theo tài khoản | Proposed |
 
 Mẫu cho ADR mới:
 

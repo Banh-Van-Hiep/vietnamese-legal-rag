@@ -30,7 +30,11 @@ import org.springframework.boot.context.event.ApplicationReadyEvent;
 import org.springframework.context.event.EventListener;
 import tools.jackson.databind.json.JsonMapper;
 
-/** Database-owned turn state. Every network call happens outside these short transactions. */
+/**
+ * Database-owned turn state. Every network call happens outside these short transactions.
+ * Every public read/write is scoped to the signed-in owner; another owner's conversation is reported as not found
+ * (ADR 0006), so IDs cannot be probed.
+ */
 @Repository
 @Profile("rag")
 public class ChatStore {
@@ -39,24 +43,28 @@ public class ChatStore {
     private final JsonMapper json = JsonMapper.builder().build();
     public record Turn(Meta meta, String question, List<HistoryMessage> history, Complete replay) { }
     private record Receipt(UUID id, Long conversation, Long user, Long assistant, String fingerprint,
-            String state, String response, String error, Integer status, Instant created) { }
+            String state, String response, String error, Integer status, Instant created, Long owner) { }
 
     public ChatStore(JdbcTemplate jdbc, PlatformTransactionManager manager) {
         this.jdbc = jdbc;
         this.tx = new TransactionTemplate(manager);
         this.tx.setTimeout(5);
     }
-    public Turn accept(Request input) {
+    public Turn accept(long owner, Request input) {
         recover();
-        try { return tx.execute(s -> acceptInTransaction(input)); }
+        try { return tx.execute(s -> acceptInTransaction(owner, input)); }
         catch (DuplicateKeyException race) {
             // First transaction rolled back, including its new conversation/messages.
             // Concurrent unique UUID winner is now visible; replay or pending, never another AI call.
-            return tx.execute(s -> acceptInTransaction(input));
+            return tx.execute(s -> acceptInTransaction(owner, input));
         }
     }
-    private Turn acceptInTransaction(Request input) {
+    private Turn acceptInTransaction(long owner, Request input) {
         Receipt old = receipt(input.clientRequestId());
+        if (old != null && !Objects.equals(old.owner(), owner)) {
+            // Another account (or a pre-account row) used this UUID: refuse without revealing anything about it.
+            throw error(409, "REQUEST_ID_CONFLICT", false);
+        }
         if (old != null) {
             if ("deleted".equals(old.state())) { throw error(404, "REQUEST_NOT_FOUND", false); }
             // Replay and delete must serialize on the same row, just like new query/delete.
@@ -75,10 +83,11 @@ public class ChatStore {
             return new Turn(meta(old), input.question(), List.of(), response);
         }
         Instant now = Instant.now().truncatedTo(java.time.temporal.ChronoUnit.MICROS);
-        jdbc.update("INSERT INTO chat_receipts(client_request_id,fingerprint,state,created_at) VALUES(?,?,'pending',?)",
-                input.clientRequestId(), hash(input.question()), Timestamp.from(now));
-        long conversation = input.conversationId() == null ? createInTransaction(questionTitle(input.question()), now).id() : input.conversationId();
-        lock(conversation);
+        jdbc.update("INSERT INTO chat_receipts(client_request_id,fingerprint,state,created_at,user_id) VALUES(?,?,'pending',?,?)",
+                input.clientRequestId(), hash(input.question()), Timestamp.from(now), owner);
+        long conversation = input.conversationId() == null
+                ? createInTransaction(owner, questionTitle(input.question()), now).id() : input.conversationId();
+        lockOwned(owner, conversation);
         checkBusy(conversation);
         int sequence = jdbc.queryForObject("SELECT COALESCE(MAX(sequence_no),0)+1 FROM chat_messages WHERE conversation_id=?",
                 Integer.class, conversation);
@@ -141,18 +150,18 @@ public class ChatStore {
                     error(503, "PROCESSING_INTERRUPTED", true))); }
         }
     }
-    public List<Conversation> conversations() {
+    public List<Conversation> conversations(long owner) {
         recover();
-        return jdbc.query("SELECT * FROM chat_conversations ORDER BY updated_at DESC,id ASC", this::conversationRow);
+        return jdbc.query("SELECT * FROM chat_conversations WHERE user_id=? ORDER BY updated_at DESC,id ASC", this::conversationRow, owner);
     }
-    public Conversation conversation(long id) {
+    public Conversation conversation(long owner, long id) {
         recover();
-        var rows = jdbc.query("SELECT * FROM chat_conversations WHERE id=?", this::conversationRow, id);
+        var rows = jdbc.query("SELECT * FROM chat_conversations WHERE id=? AND user_id=?", this::conversationRow, id, owner);
         if (rows.isEmpty()) { throw error(404, "CONVERSATION_NOT_FOUND", false); }
         return rows.getFirst();
     }
-    public Conversation create(String title) {
-        return tx.execute(s -> createInTransaction(title, Instant.now().truncatedTo(java.time.temporal.ChronoUnit.MICROS)));
+    public Conversation create(long owner, String title) {
+        return tx.execute(s -> createInTransaction(owner, title, Instant.now().truncatedTo(java.time.temporal.ChronoUnit.MICROS)));
     }
     private static String questionTitle(String question) {
         String text = question.replaceAll("(?U)\\s+", " ").strip();
@@ -160,24 +169,24 @@ public class ChatStore {
         int count = text.codePointCount(0, text.length());
         return text.substring(0, text.offsetByCodePoints(0, Math.min(count, 100))).stripTrailing();
     }
-    private Conversation createInTransaction(String title, Instant now) {
-        return new Conversation(insert("INSERT INTO chat_conversations(title,created_at,updated_at) VALUES(?,?,?)",
-                title, Timestamp.from(now), Timestamp.from(now)), title, now, now);
+    private Conversation createInTransaction(long owner, String title, Instant now) {
+        return new Conversation(insert("INSERT INTO chat_conversations(user_id,title,created_at,updated_at) VALUES(?,?,?,?)",
+                owner, title, Timestamp.from(now), Timestamp.from(now)), title, now, now);
     }
-    public List<Message> messages(long id) {
+    public List<Message> messages(long owner, long id) {
         recover();
         return tx.execute(s -> {
-            lock(id);
+            lockOwned(owner, id);
             return jdbc.query("SELECT * FROM chat_messages WHERE conversation_id=? ORDER BY sequence_no", (r, n) ->
                     new Message(r.getLong("id"), id, r.getObject("client_request_id", UUID.class), r.getInt("sequence_no"),
                         r.getString("role"), r.getString("state"), r.getString("content"), r.getString("answer_status"),
                         citations(r.getLong("id")), r.getString("error_code"), r.getTimestamp("created_at").toInstant()), id);
         });
     }
-    public void delete(long id) {
+    public void delete(long owner, long id) {
         recover();
         tx.executeWithoutResult(s -> {
-            lock(id); checkBusy(id);
+            lockOwned(owner, id); checkBusy(id);
             jdbc.update("UPDATE chat_receipts SET state='deleted',fingerprint=NULL,response_snapshot=NULL,error_snapshot=NULL,logical_status=NULL,deleted_at=? WHERE conversation_id=?",
                     Timestamp.from(Instant.now()), id);
             jdbc.update("DELETE FROM chat_conversations WHERE id=?", id);
@@ -214,7 +223,8 @@ public class ChatStore {
         return new Receipt(r.getObject("client_request_id", UUID.class), r.getObject("conversation_id", Long.class),
                 r.getObject("user_message_id", Long.class), r.getObject("assistant_message_id", Long.class),
                 r.getString("fingerprint"), r.getString("state"), r.getString("response_snapshot"),
-                r.getString("error_snapshot"), r.getObject("logical_status", Integer.class), r.getTimestamp("created_at").toInstant());
+                r.getString("error_snapshot"), r.getObject("logical_status", Integer.class), r.getTimestamp("created_at").toInstant(),
+                r.getObject("user_id", Long.class));
     }
     private Conversation conversationRow(ResultSet r, int n) throws SQLException {
         return new Conversation(r.getLong("id"), r.getString("title"), r.getTimestamp("created_at").toInstant(),
@@ -227,8 +237,10 @@ public class ChatStore {
         ApiError e = json.readValue(r.error(), ApiError.class);
         return new ApiException(r.status(), e.error().code(), e.error().message(), e.error().retryable()).inNumericConversation(r.conversation());
     }
-    private void lock(long id) {
-        if (!lockIfPresent(id)) { throw error(404, "CONVERSATION_NOT_FOUND", false); }
+    private void lockOwned(long owner, long id) {
+        if (jdbc.query("SELECT id FROM chat_conversations WHERE id=? AND user_id=? FOR UPDATE", (r, n) -> r.getLong(1), id, owner).isEmpty()) {
+            throw error(404, "CONVERSATION_NOT_FOUND", false);
+        }
     }
     private boolean lockIfPresent(long id) {
         return !jdbc.query("SELECT id FROM chat_conversations WHERE id=? FOR UPDATE", (r, n) -> r.getLong(1), id).isEmpty();

@@ -1,4 +1,4 @@
-import { ApiError, BASE_URL } from "./client";
+import { ApiError, BASE_URL, reportAuthFailure } from "./client";
 import { errorDetail, object, parseComplete, parseMeta, requireValue, safeId, text, uuid } from "./publicContract";
 import { SseParser } from "./sse";
 import type { ChatComplete, ChatMeta, ChatRequestV2 } from "../types/publicApi";
@@ -34,7 +34,7 @@ export async function streamChat(input: ChatRequestV2, options: StreamOptions = 
   try {
     if (controller.signal.aborted) throw new DOMException("Stopped receiving", "AbortError");
     const res = await abortable(fetch(`${BASE_URL}/api/v1/chat/stream`, {
-      method: "POST", headers: { "Content-Type": "application/json", Accept: "text/event-stream" },
+      method: "POST", headers: { "Content-Type": "application/json", Accept: "text/event-stream" }, credentials: "include",
       body: JSON.stringify({ question: input.question.trim(), clientRequestId: input.clientRequestId,
         ...(input.conversationId == null ? {} : { conversationId: input.conversationId }) }), signal: controller.signal,
     }), controller.signal);
@@ -43,6 +43,7 @@ export async function streamChat(input: ChatRequestV2, options: StreamOptions = 
       let detail;
       try { detail = errorDetail(await abortable(res.json(), controller.signal)); }
       catch { throw new ApiError("Không đọc được phản hồi lỗi. Hãy kiểm tra lại lượt hỏi.", res.status, "INVALID_RESPONSE_BODY", true, requestId, conversationId, true); }
+      reportAuthFailure(res.status, detail.code);
       throw new ApiError(detail.message, res.status, detail.code, detail.retryable, requestId, conversationId,
         detail.code === "PERSISTENCE_UNAVAILABLE");
     }

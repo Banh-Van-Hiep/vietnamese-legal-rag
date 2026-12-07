@@ -9,6 +9,7 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.RejectedExecutionException;
 import com.legalai.backend.ai.AiClient;
 import com.legalai.backend.ai.AiResponseValidator;
+import com.legalai.backend.auth.RateLimiter;
 import com.legalai.backend.chat.stream.StreamDtos.*;
 import com.legalai.backend.common.exception.ApiException;
 import com.legalai.backend.conversation.persistence.ChatStore;
@@ -36,17 +37,20 @@ public class StreamService {
     private final long heartbeatMs;
     private final boolean latencyEnabled;
     private final String upstreamOrigin;
+    private final RateLimiter perUser;
     private final JsonMapper json = JsonMapper.builder().build();
     public record Accepted(Turn turn, SseEmitter emitter) { }
     public StreamService(ChatStore store, AiClient ai, @Qualifier("chatWorkers") ThreadPoolExecutor workers,
             @Qualifier("chatHeartbeats") ScheduledThreadPoolExecutor scheduler, @Value("${app.chat.workers:8}") int count,
             @Value("${app.chat.heartbeat-ms:10000}") long heartbeatMs,
             @Value("${app.chat.latency-enabled:false}") boolean latencyEnabled,
-            @Value("${app.rag.base-url}") String upstreamUrl) {
+            @Value("${app.rag.base-url}") String upstreamUrl,
+            @Value("${app.auth.chat-per-minute:10}") int chatPerMinute) {
         this.store = store; this.ai = ai; this.workers = workers; this.scheduler = scheduler;
         this.slots = new Semaphore(count); this.heartbeatMs = heartbeatMs;
         if (heartbeatMs < 1) { throw new IllegalArgumentException("Invalid heartbeat interval"); }
         this.latencyEnabled = latencyEnabled;
+        this.perUser = new RateLimiter(chatPerMinute, TimeUnit.MINUTES.toNanos(1), System::nanoTime);
         var uri = java.net.URI.create(upstreamUrl);
         int port = uri.getPort();
         this.upstreamOrigin = uri.getScheme().toLowerCase(java.util.Locale.ROOT) + "://"
@@ -54,10 +58,12 @@ public class StreamService {
                 + (port < 0 || ("http".equalsIgnoreCase(uri.getScheme()) && port == 80)
                     || ("https".equalsIgnoreCase(uri.getScheme()) && port == 443) ? "" : ":" + port);
     }
-    public Accepted open(Request request, String trace) {
+    public Accepted open(long owner, Request request, String trace) {
+        // Shared AI capacity is one turn at a time (ADR 0004): cap each account before touching the database.
+        if (!perUser.tryAcquire(Long.toString(owner))) { throw RateLimiter.limited(); }
         // Resolve idempotency/busy before admission so pool saturation cannot bypass their contract.
         var timing = new TurnTimings();
-        Turn turn = timing.measure("backend_init", () -> store.accept(request));
+        Turn turn = timing.measure("backend_init", () -> store.accept(owner, request));
         if (!slots.tryAcquire()) {
             if (turn.replay() == null) { store.fail(turn, unavailable()); }
             throw unavailable().inNumericConversation(turn.meta().conversationId());

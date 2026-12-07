@@ -36,6 +36,8 @@ public class CorsConfig implements WebMvcConfigurer {
                 .allowedOrigins(origins)
                 .allowedMethods("GET", "POST", "DELETE", "OPTIONS")
                 .allowedHeaders("Content-Type", "Accept", "X-Request-ID")
+                // Session cookie for the Vite dev origin; origins stay an explicit list (no wildcard with credentials).
+                .allowCredentials(true)
                 .exposedHeaders("X-Request-ID", "X-Conversation-ID", "Location")
                 .maxAge(3600);
     }

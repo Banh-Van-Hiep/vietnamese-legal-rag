@@ -118,6 +118,23 @@ def request_sample(client, case, contract, timeout, warmup=False, *, capture_res
     return row
 
 
+def sign_in(client):
+    """Accounts (ADR 0006): each Locust user registers its own throwaway account; the cookie stays in its client.
+
+    One account per virtual user also keeps each user under the per-account question limit (app.auth.chat-per-minute).
+    The legacy mock profile has no account API (404), so the run continues without a session there.
+    """
+    email = f'latency-{uuid.uuid4().hex[:12]}@example.invalid'
+    with client.post('/api/v1/auth/register', json={'email': email, 'password': uuid.uuid4().hex},
+                     catch_response=True, name='auth register') as response:
+        if response.status_code == 404:
+            response.success(); return
+        if response.status_code != 201:
+            response.failure(f'HTTP {response.status_code}')
+            raise BenchmarkError('AUTH_UNAVAILABLE')
+        response.success()
+
+
 def run_jobs(cases, base_url, users, timeout, contract, warmup=False, *, capture_response=False):
     import gevent
     from gevent.event import Event
@@ -132,6 +149,8 @@ def run_jobs(cases, base_url, users, timeout, contract, warmup=False, *, capture
 
     class FiniteUser(HttpUser):
         wait_time=constant(0)
+        def on_start(self):
+            sign_in(self.client)
         @task
         def consume(self):
             try: index,case=queue.get_nowait()
