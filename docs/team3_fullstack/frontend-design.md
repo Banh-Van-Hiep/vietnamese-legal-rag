@@ -108,7 +108,7 @@ Mở nguồn trên màn hình 360px:
 | Tải history |Loading; lỗi404 có nút bắt đầu mới, lỗi khác có retry |
 | Đang gửi/nhận |Khóa gửi trùng; pending/indicator; delta tạm render như text |
 | Completed answered |Complete thay buffer bằng answer/citation chuẩn; marker mở nguồn |
-| Completed insufficient |Thông báo thiếu căn cứ riêng, không tạo thẻ citation giả |
+| Completed insufficient |Hiện như tin nhắn trả lời bình thường: nội dung do AI Service viết (nói rõ cần thêm thông tin gì hoặc vì sao chưa đủ căn cứ); không có thẻ citation, không hiện như lỗi (PR #85) |
 | Failed đã rõ |Thông báo code/trace an toàn; nếu retryable và là lượt cuối thì retry với UUID mới |
 | Mạng lỗi/dừng nhận, outcomeUnknown |Giữ UUID và receipt; retry/reconcile đúng lượt, không tự gửi lượt khác |
 | History còn pending |Chặn gửi mới; có nút tải lại trạng thái, không query AI lại chỉ vì reload |

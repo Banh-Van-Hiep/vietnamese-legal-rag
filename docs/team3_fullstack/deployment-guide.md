@@ -1,6 +1,6 @@
 # Hướng dẫn triển khai bằng Docker Compose (VLRA-84)
 
-**Loại:** hướng dẫn vận hành Team 3. **Đối chiếu source:** `develop` tại `fbdbe7d` (30/11/2026).
+**Loại:** hướng dẫn vận hành Team 3. **Đối chiếu source:** `develop` tại `b025ad5` (06/12/2026).
 Chạy toàn hệ thống trên một máy bằng một lệnh, không cần cài Java, Node hay Python trên máy chủ.
 
 ## 1. Thành phần
@@ -22,8 +22,10 @@ Trình duyệt ── http://localhost:8088 ──> web (Nginx + React build)
 | `ai` | `team2_rag/Dockerfile` (bàn giao Team 2) | 8001, chỉ trong mạng Compose | `GET /internal/v1/ready` |
 | `db` | `postgres:16-alpine`, volume `pgdata` | 5432, chỉ trong mạng Compose | `pg_isready` |
 
-Thứ tự khởi động: `db` và `ai` healthy → `backend` healthy → `web`. AI dựng index BM25 trong RAM khi khởi động
-nên có thể mất 1–2 phút trước khi healthy.
+Thứ tự khởi động: `db` và `ai` healthy → `backend` healthy → `web`. Image `ai` chứa corpus gộp
+`data/corpus/processed/` (1.008 văn bản, 62.958 đoạn); khi khởi động AI dựng index BM25 trong RAM từ các đoạn còn
+hiệu lực (bỏ 3.442 đoạn của văn bản đã hết hiệu lực toàn bộ), mất khoảng 4 phút trên CPU 4 nhân theo bàn giao
+Team 2. Compose cho `ai` tối đa 600 s để healthy; trong lúc đó `backend` và `web` chưa chạy.
 
 Chế độ live là **BM25-only + LLM** theo [bàn giao Team 2](../team2_rag/ai-service-handoff.md); không phải Hybrid
 hay Rerank. AI giữ **một worker, một replica** (1 lượt chạy + tối đa 4 lượt chờ, [ADR 0004](../decisions/0004-single-llm-slot.md));
@@ -107,6 +109,7 @@ là UTC theo [API public](public-api-specification.md).
 
 | Hiện tượng | Nguyên nhân thường gặp | Cách xử lý |
 | --- | --- | --- |
+| `docker compose ps` báo `ai` "health: starting" vài phút | AI đang dựng index BM25 cho 62.958 đoạn | Chờ tối đa 10 phút; `docker compose logs -f ai` để theo dõi. Nếu container bị dừng giữa chừng, tăng bộ nhớ cho Docker Desktop (Settings → Resources) |
 | `ai` không healthy, log báo thiếu provider/model/key | `.env` chưa có hoặc thiếu `LLM_PROVIDER`, `LLM_MODEL`, key | Điền `.env`, `docker compose up -d ai` |
 | Câu hỏi trả "Dịch vụ tạm thời không sẵn sàng" | Provider lỗi/quá hạn mức, hoặc hàng chờ AI đầy (1 chạy + 4 chờ) | Xem `docker compose logs ai`; thử lại sau |
 | Cổng 8088 bị chiếm | Ứng dụng khác dùng cổng | Đặt `WEB_PORT=8090` trong `.env`, chạy lại |
@@ -115,6 +118,6 @@ là UTC theo [API public](public-api-specification.md).
 
 ## 8. Ngoài phạm vi
 
-- Hybrid + Rerank trong container: cần index snapshot `2026-11-27-01` của Team 1, Qdrant và model cache
+- Hybrid + Rerank trong container: cần index snapshot `2026-12-06-02` của Team 1 (GitHub Release, khoảng 1 GB), Qdrant và model cache
   (xem [bàn giao Team 2](../team2_rag/ai-service-handoff.md#dữ-liệu-và-volume)); chưa đóng gói ở đây.
 - HTTPS, đăng nhập, triển khai cloud và nhiều replica.
