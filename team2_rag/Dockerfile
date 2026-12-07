@@ -11,6 +11,8 @@ COPY team1_data ./team1_data
 COPY team2_rag ./team2_rag
 COPY contracts ./contracts
 COPY data/corpus/processed ./data/corpus/processed
+# Retrieval priors (team1_data/retrieval/retrieval_v2.json "expanded_registry") read this at startup.
+COPY data/doanh-nghiep-mo-rong/registry/documents.json ./data/doanh-nghiep-mo-rong/registry/documents.json
 RUN pip install --no-cache-dir --no-deps . && useradd --create-home rag
 USER rag
 EXPOSE 8001
