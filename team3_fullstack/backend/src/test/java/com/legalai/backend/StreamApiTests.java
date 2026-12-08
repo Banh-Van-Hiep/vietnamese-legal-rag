@@ -46,6 +46,8 @@ class StreamApiTests {
     private static volatile CountDownLatch gate;
     @Value("${local.server.port}") private int port;
     @MockitoSpyBean private ChatStore store;
+    @Autowired private org.springframework.jdbc.core.JdbcTemplate jdbc;
+    private static volatile String session;
     private final HttpClient client = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(2)).build();
     private record Frame(String event, JsonNode data) { }
     @DynamicPropertySource static void properties(DynamicPropertyRegistry r) {
@@ -95,8 +97,21 @@ class StreamApiTests {
         if (conv != null) { map.put("conversationId", conv); }
         return JSON.writeValueAsString(map);
     }
+    /** Every public API except auth/health needs a session (ADR 0006): one account for this class. */
+    private synchronized String cookie() {
+        if (session == null) { session = AuthApiTests.register(client, port, "stream-tests@example.com"); }
+        return session;
+    }
+    private long owner() {
+        cookie();
+        return jdbc.queryForObject("SELECT id FROM app_users WHERE email=?", Long.class, "stream-tests@example.com");
+    }
+    private HttpRequest get(String path) {
+        return HttpRequest.newBuilder(URI.create("http://localhost:" + port + path)).header("Cookie", cookie()).GET().build();
+    }
     private HttpRequest post(String path, String body) {
         return HttpRequest.newBuilder(URI.create("http://localhost:" + port + path)).timeout(Duration.ofSeconds(8))
+                .header("Cookie", cookie())
                 .header("Content-Type", "application/json").header("Accept", "text/event-stream")
                 .POST(HttpRequest.BodyPublishers.ofString(body, StandardCharsets.UTF_8)).build();
     }
@@ -144,7 +159,7 @@ class StreamApiTests {
         assertNotEquals(trace, replay.headers().firstValue("X-Request-ID").orElseThrow());
         assertEquals(1, CALLS.get(q).get());
         long conv = meta.get("conversationId").asLong();
-        var messages = client.send(HttpRequest.newBuilder(URI.create("http://localhost:" + port + "/api/v1/conversations/" + conv + "/messages")).GET().build(), HttpResponse.BodyHandlers.ofString());
+        var messages = client.send(get("/api/v1/conversations/" + conv + "/messages"), HttpResponse.BodyHandlers.ofString());
         var list = JSON.readTree(messages.body()); assertTrue(list.isArray()); assertEquals(2, list.size()); assertEquals(11, list.get(1).size());
         String next = "follow-" + id;
         assertEquals(200, send(body(next, UUID.randomUUID(), conv)).statusCode());
@@ -178,7 +193,7 @@ class StreamApiTests {
         try (var reader = new BufferedReader(new InputStreamReader(response.body(), StandardCharsets.UTF_8))) {
             String first = readFrame(reader); var meta = frames(first).getFirst().data();
             long conv = meta.get("conversationId").asLong();
-            assertEquals("pending", store.messages(conv).getLast().state());
+            assertEquals("pending", store.messages(owner(), conv).getLast().state());
             var pending = send(body(q,id,null)); assertEquals(409,pending.statusCode());
             assertTrue(pending.body().contains("REQUEST_IN_PROGRESS"));
             var busy = send(body("new",UUID.randomUUID(),conv)); assertEquals(409,busy.statusCode());
@@ -187,7 +202,7 @@ class StreamApiTests {
             gate.countDown();
             String rest = reader.lines().collect(java.util.stream.Collectors.joining("\n"));
             assertTrue(rest.contains("event:complete"));
-            assertEquals("completed",store.messages(conv).getLast().state());
+            assertEquals("completed",store.messages(owner(), conv).getLast().state());
         } finally { gate.countDown(); }
     }
     @Test void disconnectDoesNotCancelWorkAndReplayDoesNotCallAiAgain() throws Exception {
@@ -198,13 +213,13 @@ class StreamApiTests {
             conv = frames(readFrame(reader)).getFirst().data().get("conversationId").asLong();
         } finally { gate.countDown(); }
         long until = System.nanoTime() + TimeUnit.SECONDS.toNanos(5);
-        while (store.messages(conv).getLast().state().equals("pending") && System.nanoTime() < until) { Thread.sleep(20); }
-        assertEquals("completed",store.messages(conv).getLast().state());
+        while (store.messages(owner(), conv).getLast().state().equals("pending") && System.nanoTime() < until) { Thread.sleep(20); }
+        assertEquals("completed",store.messages(owner(), conv).getLast().state());
         assertEquals("complete",frames(send(body(q,id,null)).body()).getLast().event());
         assertEquals(1,CALLS.get(q).get());
     }
     @Test void rejectsInvalidInputBeforeCreatingTurn() throws Exception {
-        int before = store.conversations().size();
+        int before = store.conversations(owner()).size();
         String valid = body("Q",UUID.randomUUID(),null);
         for (String invalid : List.of("{}", valid.replace("\"Q\"","\" \""), valid.replace("\"Q\"","123"),
                 valid.replace("\"question\":", "\"history\":[],\"question\":"),
@@ -215,7 +230,7 @@ class StreamApiTests {
             var response = send(invalid); assertEquals(400,response.statusCode(),response.body());
             assertTrue(response.body().contains("INVALID_REQUEST"));
         }
-        assertEquals(before,store.conversations().size());
+        assertEquals(before,store.conversations(owner()).size());
     }
     @Test void corsAndBodyLimitsAndLegacyRouteAreCorrectForRagProfile() throws Exception {
         var preflight = client.send(HttpRequest.newBuilder(URI.create("http://localhost:"+port+"/api/v1/chat/stream"))
@@ -227,7 +242,7 @@ class StreamApiTests {
                 .POST(HttpRequest.BodyPublishers.ofString("{}")).build(),HttpResponse.BodyHandlers.ofString());
         assertEquals(403,denied.statusCode()); assertTrue(denied.headers().firstValue("Access-Control-Allow-Origin").isEmpty());
         assertEquals(413,send(" ".repeat(16*1024+1)).statusCode());
-        var media = client.send(HttpRequest.newBuilder(URI.create("http://localhost:"+port+"/api/v1/chat/stream"))
+        var media = client.send(HttpRequest.newBuilder(URI.create("http://localhost:"+port+"/api/v1/chat/stream")).header("Cookie", cookie())
                 .header("Content-Type","text/plain").header("Accept","text/event-stream")
                 .POST(HttpRequest.BodyPublishers.ofString("{}")).build(),HttpResponse.BodyHandlers.ofString());
         assertEquals(415,media.statusCode()); assertTrue(media.body().contains("UNSUPPORTED_MEDIA_TYPE"));
@@ -244,7 +259,7 @@ class StreamApiTests {
         assertEquals("PERSISTENCE_UNAVAILABLE",events.getLast().data().get("error").get("code").asString());
         assertFalse(response.body().contains("private-secret"));
         assertEquals(503,send(body(q,id,null)).statusCode());
-        assertEquals("failed",store.messages(events.getFirst().data().get("conversationId").asLong()).getLast().state());
+        assertEquals("failed",store.messages(owner(), events.getFirst().data().get("conversationId").asLong()).getLast().state());
     }
     @Test void unexpectedFailureAfterAcceptanceIsSafe500AndReplayedWithoutAi() throws Exception {
         doThrow(new IllegalStateException("private-secret")).when(store).complete(any(),any());
@@ -255,13 +270,13 @@ class StreamApiTests {
         assertEquals(500,send(body(q,id,null)).statusCode()); assertEquals(1,CALLS.get(q).get());
     }
     @Test void databaseFailureBeforeAcceptanceIsJson503() throws Exception {
-        doThrow(new org.springframework.dao.DataAccessResourceFailureException("private-secret")).when(store).accept(any());
+        doThrow(new org.springframework.dao.DataAccessResourceFailureException("private-secret")).when(store).accept(anyLong(),any());
         var response=send(body("Q",UUID.randomUUID(),null));
         assertEquals(503,response.statusCode()); assertTrue(response.body().contains("PERSISTENCE_UNAVAILABLE"));
         assertFalse(response.body().contains("private-secret")); assertFalse(response.body().contains("event:meta"));
     }
     @Test void publicArticleMapsSixFieldsAndForwardsAttemptTrace() throws Exception {
-        var response=client.send(HttpRequest.newBuilder(URI.create("http://localhost:"+port+"/api/v1/documents/mock_v1?articleId=art1")).GET().build(),HttpResponse.BodyHandlers.ofString(StandardCharsets.UTF_8));
+        var response=client.send(get("/api/v1/documents/mock_v1?articleId=art1"),HttpResponse.BodyHandlers.ofString(StandardCharsets.UTF_8));
         assertEquals(200,response.statusCode(),response.body());var article=JSON.readTree(response.body());
         assertEquals(Set.of("documentId","documentTitle","articleId","article","content","sourceUrl"),Set.copyOf(article.propertyNames()));
         assertEquals("mock_v1",article.get("documentId").asString());assertEquals("Nguyên văn kiểm thử 😀",article.get("content").asString());
@@ -273,7 +288,7 @@ class StreamApiTests {
                 {"/api/v1/documents/mock_v1?articleId=missing","404","ARTICLE_NOT_FOUND"},
                 {"/api/v1/documents/mock_v2?articleId=art1","502","UPSTREAM_INVALID_RESPONSE"}};
         for(var c:cases) {
-            var response=client.send(HttpRequest.newBuilder(URI.create("http://localhost:"+port+c[0])).GET().build(),HttpResponse.BodyHandlers.ofString());
+            var response=client.send(get(c[0]),HttpResponse.BodyHandlers.ofString());
             assertEquals(Integer.parseInt(c[1]),response.statusCode(),response.body());
             assertEquals(c[2],JSON.readTree(response.body()).get("error").get("code").asString());
         }

@@ -45,6 +45,8 @@ class RetrievalV2IntegrationTests {
     private static final HttpServer UPSTREAM = server();
     @Value("${local.server.port}") private int port;
     @Autowired private ChatStore store;
+    @Autowired private org.springframework.jdbc.core.JdbcTemplate jdbc;
+    private static volatile String session;
     private final HttpClient client = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(2)).build();
     private record Frame(String event, JsonNode data) { }
 
@@ -102,17 +104,25 @@ class RetrievalV2IntegrationTests {
         } catch (IOException e) { throw new IllegalStateException(e); }
     }
 
+    private synchronized String cookie() {
+        if (session == null) { session = AuthApiTests.register(client, port, "retrieval-v2@example.com"); }
+        return session;
+    }
+    private long owner() {
+        cookie();
+        return jdbc.queryForObject("SELECT id FROM app_users WHERE email=?", Long.class, "retrieval-v2@example.com");
+    }
     private HttpResponse<String> ask(String question) throws Exception {
         var body = new HashMap<String, Object>();
         body.put("question", question); body.put("clientRequestId", UUID.randomUUID().toString());
         var request = HttpRequest.newBuilder(URI.create("http://localhost:" + port + "/api/v1/chat/stream"))
-                .timeout(Duration.ofSeconds(8)).header("Content-Type", "application/json").header("Accept", "text/event-stream")
+                .timeout(Duration.ofSeconds(8)).header("Cookie", cookie()).header("Content-Type", "application/json").header("Accept", "text/event-stream")
                 .POST(HttpRequest.BodyPublishers.ofString(JSON.writeValueAsString(body), StandardCharsets.UTF_8)).build();
         return client.send(request, HttpResponse.BodyHandlers.ofString(StandardCharsets.UTF_8));
     }
     private HttpResponse<String> article(String documentId, String articleId) throws Exception {
         var uri = URI.create("http://localhost:" + port + "/api/v1/documents/" + documentId + "?articleId=" + articleId);
-        return client.send(HttpRequest.newBuilder(uri).GET().build(), HttpResponse.BodyHandlers.ofString(StandardCharsets.UTF_8));
+        return client.send(HttpRequest.newBuilder(uri).header("Cookie", cookie()).GET().build(), HttpResponse.BodyHandlers.ofString(StandardCharsets.UTF_8));
     }
     private static List<Frame> frames(String text) {
         var result = new ArrayList<Frame>();
@@ -154,7 +164,7 @@ class RetrievalV2IntegrationTests {
         }
 
         long conversation = events.getFirst().data().get("conversationId").asLong();
-        var messages = store.messages(conversation);
+        var messages = store.messages(owner(), conversation);
         assertEquals(2, messages.size());
         assertEquals("completed", messages.getLast().state());
 
@@ -194,7 +204,7 @@ class RetrievalV2IntegrationTests {
             assertEquals(Boolean.parseBoolean(c[2]), error.get("retryable").asBoolean(), c[0]);
             assertFalse(response.body().contains("private-detail"), c[0]);
             long conversation = events.getFirst().data().get("conversationId").asLong();
-            assertEquals("failed", store.messages(conversation).getLast().state(), c[0]);
+            assertEquals("failed", store.messages(owner(), conversation).getLast().state(), c[0]);
         }
     }
 
@@ -212,7 +222,7 @@ class RetrievalV2IntegrationTests {
             assertFalse(response.body().contains("event:complete"), q);
             assertFalse(response.body().contains("event:delta"), q);
             long conversation = events.getFirst().data().get("conversationId").asLong();
-            assertEquals("failed", store.messages(conversation).getLast().state(), q);
+            assertEquals("failed", store.messages(owner(), conversation).getLast().state(), q);
         }
     }
 

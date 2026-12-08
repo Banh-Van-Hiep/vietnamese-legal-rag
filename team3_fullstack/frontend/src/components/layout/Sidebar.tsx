@@ -2,6 +2,7 @@
 import { useMemo } from "react";
 import { Link, NavLink, useMatch, useNavigate } from "react-router-dom";
 import { useApp } from "../../context/AppContext";
+import { useAuth } from "../../context/AuthContext";
 import { groupConversations } from "../../utils/groupConversations";
 import Icon from "../common/Icon";
 import IconButton from "../common/IconButton";
@@ -17,6 +18,7 @@ export default function Sidebar() {
   const current = useMatch("/c/:conversationId")?.params.conversationId;
   const groups = useMemo(() => groupConversations(app.conversations), [app.conversations]);
   const { sidebarOpen, closeSidebar } = app;
+  const { email, signOut } = useAuth();
 
   async function handleDelete(id: string, title: string) {
     if (!window.confirm(`Xóa hội thoại "${title}"? Toàn bộ tin nhắn trong hội thoại sẽ mất.`)) return;
@@ -142,8 +144,16 @@ export default function Sidebar() {
             Tra cứu văn bản luật
           </NavLink>
           <div className="flex items-center gap-2.5 pt-1.5 pr-1 pb-0.5 pl-2.5 text-[14px]">
-            <span className="inline-grid size-[30px] place-items-center rounded-full bg-ink-700 text-[13px] font-semibold text-white">K</span>
-            <span>Khách</span>
+            <span className="inline-grid size-[30px] flex-none place-items-center rounded-full bg-ink-700 text-[13px] font-semibold text-white uppercase">
+              {(email ?? "?").charAt(0)}
+            </span>
+            <span className="min-w-0 flex-1 truncate" title={email ?? undefined} data-testid="account-email">{email}</span>
+            <IconButton tone="dark" size="sm" className="inline-grid flex-none" aria-label="Đăng xuất" title="Đăng xuất"
+              data-testid="logout"
+              // Về /login không kèm next: người đăng nhập sau có thể là tài khoản khác.
+              onClick={() => { closeSidebar(); void signOut().then(() => navigate("/login", { replace: true })); }}>
+              <Icon name="logout" size={16} />
+            </IconButton>
           </div>
         </div>
       </aside>

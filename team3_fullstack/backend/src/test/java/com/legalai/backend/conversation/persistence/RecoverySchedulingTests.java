@@ -23,10 +23,12 @@ class RecoverySchedulingTests {
     @Autowired private ChatStore store;
     @Autowired private JdbcTemplate jdbc;
     @Test void staleTurnRecoversWithoutAnyStoreCallWhileFreshAndCompletedStayUnchanged() throws Exception {
+        jdbc.update("INSERT INTO app_users(email,password_hash,created_at) VALUES(?,?,?)", "recovery@example.com", "unused", Timestamp.from(Instant.now()));
+        long owner = jdbc.queryForObject("SELECT id FROM app_users WHERE email=?", Long.class, "recovery@example.com");
         var input = new Request("Recovery fixture", UUID.randomUUID(), null);
-        var stale = store.accept(input);
-        var fresh = store.accept(new Request("Fresh fixture", UUID.randomUUID(), null));
-        var completed = store.accept(new Request("Completed fixture", UUID.randomUUID(), null));
+        var stale = store.accept(owner, input);
+        var fresh = store.accept(owner, new Request("Fresh fixture", UUID.randomUUID(), null));
+        var completed = store.accept(owner, new Request("Completed fixture", UUID.randomUUID(), null));
         var answer = new MockAiClient("answered").query("Q");
         store.complete(completed, answer);
         jdbc.update("UPDATE chat_receipts SET created_at=? WHERE client_request_id IN (?,?)",
@@ -44,7 +46,7 @@ class RecoverySchedulingTests {
         assertNull(store.complete(stale, answer));
         assertEquals(0, jdbc.queryForObject("SELECT COUNT(*) FROM chat_citations WHERE assistant_message_id=?",
                 Integer.class, stale.meta().assistantMessageId()));
-        var replay = assertThrows(ApiException.class, () -> store.accept(input));
+        var replay = assertThrows(ApiException.class, () -> store.accept(owner, input));
         assertEquals(503, replay.status());
         assertEquals("PROCESSING_INTERRUPTED", replay.body().error().code());
         assertTrue(replay.body().error().retryable());

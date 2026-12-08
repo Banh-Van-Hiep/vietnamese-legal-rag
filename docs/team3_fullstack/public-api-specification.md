@@ -35,6 +35,16 @@ khác `X-Request-ID` trace mới của mỗi HTTP attempt.
 | POST `/api/v1/conversations` | `{}` hoặc title string1–100 code point |201 Conversation và Location |
 | GET `/api/v1/conversations/{id}` | ID số, không query/body |200 Conversation |
 | GET `/api/v1/health` | Không body |200 liveness, không chứng minh RAG ready |
+| POST `/api/v1/auth/register` | `{"email","password"}` |201 `{"email"}` và cookie phiên; 409 EMAIL_TAKEN |
+| POST `/api/v1/auth/login` | `{"email","password"}` |200 `{"email"}` và cookie phiên; 401 INVALID_CREDENTIALS |
+| POST `/api/v1/auth/logout` | Không body |204, xóa phiên và cookie (Max-Age=0) |
+| GET `/api/v1/auth/me` | Không query/body |200 `{"email"}`; 401 UNAUTHENTICATED |
+
+**Tài khoản ([ADR 0006](../decisions/0006-accounts-and-sessions.md)).** Mọi route ở bảng trên trừ `/api/v1/auth/*` và
+`/api/v1/health` cần cookie `legal_session` (HttpOnly, SameSite=Strict, Path=/api/, 7 ngày; Secure khi HTTPS); thiếu
+hoặc hết phiên trả 401 UNAUTHENTICATED. Hội thoại, tin nhắn và receipt thuộc tài khoản đã tạo; hội thoại của tài
+khoản khác trả 404 CONVERSATION_NOT_FOUND. Email được cắt khoảng trắng và đổi chữ thường; mật khẩu 8–64 ký tự, tối đa
+72 byte UTF-8, không cắt khoảng trắng. FE gửi `credentials: "include"`.
 
 Ba route cuối là API phụ trợ hiện có; không bắt buộc phát triển thêm chỉ vì có tên ở đây.
 Danh sách trả array, không PageResponse. Không nhận history/model/scenario từ FE.
@@ -115,7 +125,8 @@ là đúng một terminal complete hoặc error; disconnect không có nghĩa h�
 `X-Request-ID` do [ApiRequestFilter](../../team3_fullstack/backend/src/main/java/com/legalai/backend/common/web/ApiRequestFilter.java)
 tạo mới mỗi attempt; Java chuyển cùng trace sang Python. Stream nhận thêm
 `X-Conversation-ID`; header Cache-Control:no-store và X-Accel-Buffering:no.
-CORS allowlist expose X-Request-ID/X-Conversation-ID/Location, cho phép GET/POST/DELETE/OPTIONS.
+CORS allowlist expose X-Request-ID/X-Conversation-ID/Location, cho phép GET/POST/DELETE/OPTIONS và credentials
+(cookie phiên khi Vite dev chạy khác cổng Java; origin luôn là danh sách cụ thể, không wildcard).
 Origin bị từ chối không bắt buộc có error JSON; không biến response CORS thành contract khác.
 
 ```json
@@ -125,10 +136,14 @@ Origin bị từ chối không bắt buộc có error JSON; không biến respon
 | HTTP/logical status | Code | Tình huống |
 | --- | --- | --- |
 |400|INVALID_REQUEST|Payload/ID/query sai |
-|404|CONVERSATION_NOT_FOUND, REQUEST_NOT_FOUND|Conv không tồn tại hoặc UUID đã tombstone |
+|401|UNAUTHENTICATED|Thiếu, sai hoặc hết phiên đăng nhập |
+|401|INVALID_CREDENTIALS|Sai email hoặc mật khẩu (không nói email có tồn tại hay không) |
+|409|EMAIL_TAKEN|Email đã đăng ký |
+|429|RATE_LIMITED|Quá số câu hỏi/phút của tài khoản hoặc quá số lần đăng nhập sai; retryable |
+|404|CONVERSATION_NOT_FOUND, REQUEST_NOT_FOUND|Conv không tồn tại, thuộc tài khoản khác, hoặc UUID đã tombstone |
 |404|DOCUMENT_NOT_FOUND, ARTICLE_NOT_FOUND|Nguồn không tồn tại, không thay phiên bản |
 |409|REQUEST_IN_PROGRESS, CONVERSATION_BUSY|Lượt/hội thoại pending |
-|409|REQUEST_ID_CONFLICT|Cùng UUID đổi question/conv |
+|409|REQUEST_ID_CONFLICT|Cùng UUID đổi question/conv, hoặc UUID thuộc tài khoản khác |
 |413/415|PAYLOAD_TOO_LARGE, UNSUPPORTED_MEDIA_TYPE|Giới hạn body/media type |
 |502|UPSTREAM_INVALID_RESPONSE, UPSTREAM_CONTRACT_ERROR, UPSTREAM_ERROR|Lỗi boundary AI |
 |503|SERVICE_UNAVAILABLE, PERSISTENCE_UNAVAILABLE, PROCESSING_INTERRUPTED|Upstream/DB/recovery |

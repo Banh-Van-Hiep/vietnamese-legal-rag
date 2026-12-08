@@ -1,6 +1,7 @@
 package com.legalai.backend.chat.stream;
 
 import java.util.Set;
+import com.legalai.backend.auth.AuthUser;
 import com.legalai.backend.common.exception.ApiException;
 import com.legalai.backend.common.web.RequestParser;
 import jakarta.servlet.http.HttpServletRequest;
@@ -33,7 +34,7 @@ public class StreamController {
             conversation = value.asLong();
             if (conversation < 1 || conversation > StreamDtos.MAX_ID) { throw ApiException.invalid(); }
         }
-        var accepted = service.open(new StreamDtos.Request(parser.text(node, "question", 2000), id, conversation),
+        var accepted = service.open(AuthUser.of(request).id(), new StreamDtos.Request(parser.text(node, "question", 2000), id, conversation),
                 response.getHeader("X-Request-ID"));
         return ResponseEntity.ok().contentType(MediaType.TEXT_EVENT_STREAM).header("Cache-Control", "no-store")
                 .header("X-Accel-Buffering", "no").header("X-Conversation-ID", Long.toString(accepted.turn().meta().conversationId()))

@@ -13,6 +13,7 @@ danh tính bổ sung. Đây là baseline hiện tại, không ngăn điều ch�
 | Thành phần | Source và trách nhiệm |
 | --- | --- |
 | App/AppLayout |[Router](../../team3_fullstack/frontend/src/App.tsx), [layout](../../team3_fullstack/frontend/src/components/layout/AppLayout.tsx): sidebar + main |
+| Tài khoản |[AuthContext](../../team3_fullstack/frontend/src/context/AuthContext.tsx), [RequireAuth](../../team3_fullstack/frontend/src/components/auth/RequireAuth.tsx), [AuthPage](../../team3_fullstack/frontend/src/pages/AuthPage.tsx), [AuthForm](../../team3_fullstack/frontend/src/components/auth/AuthForm.tsx), [authApi](../../team3_fullstack/frontend/src/api/authApi.ts): phiên, chặn trang khi chưa đăng nhập, form đăng nhập/đăng ký ([ADR 0006](../decisions/0006-accounts-and-sessions.md)) |
 | ChatPage/useChat |[ChatPage](../../team3_fullstack/frontend/src/pages/ChatPage.tsx), [useChat](../../team3_fullstack/frontend/src/hooks/useChat.ts): gửi/retry/meta binding/history |
 | Sidebar/AppContext |[Sidebar](../../team3_fullstack/frontend/src/components/layout/Sidebar.tsx), [AppContext](../../team3_fullstack/frontend/src/context/AppContext.tsx): list/select/delete, loading/error và stale guard |
 | ChatWindow/Input/MessageBubble |[ChatWindow](../../team3_fullstack/frontend/src/components/chat/ChatWindow.tsx), [ChatInput](../../team3_fullstack/frontend/src/components/chat/ChatInput.tsx), [MessageBubble](../../team3_fullstack/frontend/src/components/chat/MessageBubble.tsx): input và các nhánh thông báo |
@@ -21,6 +22,7 @@ danh tính bổ sung. Đây là baseline hiện tại, không ngăn điều ch�
 
 | Route FE | Hành vi |
 | --- | --- |
+| `/login`, `/register` |Form đăng nhập / tạo tài khoản; thành công thì về `next` (chỉ đường dẫn nội bộ) hoặc `/`; đã đăng nhập thì chuyển thẳng |
 | `/` |Câu hỏi mới; chưa gọi POST create conv trước câu đầu |
 | `/c/:conversationId` |Tải history đã lưu, tiếp tục đúng conv số |
 | `/documents/:documentId?articleId=...` |Viewer độc lập, hỗ trợ optional clause/point/cite để focus |
@@ -165,3 +167,15 @@ Wireframe đã được xác nhận duyệt theo vai trò/ngày ở đầu tài 
 cập nhật phần thiết kế bị ảnh hưởng và kiểm chứng tương ứng. Việc duyệt wireframe
 không tự xác nhận G1 hoặc các khoảng thiếu implementation khác đã hoàn tất.
 Quyết định nghiệm thu và validate từng task được lưu trong hồ sơ tuần tương ứng.
+
+## Tài khoản và phiên (ADR 0006)
+
+- Khi mở app, `AuthContext` gọi `GET /api/v1/auth/me`. Chưa đăng nhập: mọi route trong `RequireAuth` chuyển sang
+  `/login?next=<trang định mở>`.
+- Mọi `fetch` gửi `credentials: "include"`. Response 401 `UNAUTHENTICATED` phát sự kiện `expired` (`authEvents` trong
+  `api/client.ts`): nếu đang dùng app, trang giữ nguyên và hiện hộp "Phiên đăng nhập đã hết hạn" với email cố định, nên
+  câu hỏi đang soạn và hội thoại đang mở không mất. Đăng nhập lại thì danh sách hội thoại tải lại.
+- Thanh bên hiện email và nút Đăng xuất (thay cho "Khách"). Đăng xuất hoặc đổi tài khoản trên cùng tab xóa biên nhận
+  lượt hỏi chưa rõ kết quả trong `sessionStorage`.
+- Lỗi form: `INVALID_CREDENTIALS`, `EMAIL_TAKEN`, `RATE_LIMITED` có câu riêng; kiểm email và độ dài mật khẩu ngay ở FE
+  theo cùng quy tắc với Backend.

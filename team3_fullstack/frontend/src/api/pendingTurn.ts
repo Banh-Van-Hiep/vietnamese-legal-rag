@@ -24,3 +24,5 @@ function write(turns: PendingTurn[]) {
 export function rememberTurn(turn: PendingTurn) { write([...pendingTurns().filter((v) => v.requestId !== turn.requestId), turn]); }
 export function forgetTurn(id: string) { write(pendingTurns().filter((v) => v.requestId !== id)); }
 export function pendingFor(conversationId?: string) { return pendingTurns().find((v) => v.conversationId === conversationId); }
+/** Đăng xuất: bỏ mọi biên nhận chưa rõ kết quả để tài khoản sau trên cùng tab không thấy câu hỏi của tài khoản trước. */
+export function forgetAllTurns() { write([]); }

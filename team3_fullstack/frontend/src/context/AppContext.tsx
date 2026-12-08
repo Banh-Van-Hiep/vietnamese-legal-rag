@@ -2,6 +2,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { ApiError } from "../api/client";
 import { deleteConversation, listConversations } from "../api/conversationApi";
+import { useAuth } from "./AuthContext";
 import type { Conversation } from "../types";
 
 interface AppState {
@@ -27,6 +28,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [actionError, setActionError] = useState<string | null>(null);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [version, setVersion] = useState(0);
+  // Đăng nhập lại (kể cả sau khi phiên hết hạn) thì tải lại danh sách của tài khoản đó.
+  const { sessionVersion } = useAuth();
 
   useEffect(() => {
     const controller = new AbortController();
@@ -43,7 +46,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         setListError(error instanceof ApiError ? error.message : "Không tải được lịch sử hỏi đáp.");
       });
     return () => controller.abort();
-  }, [version]);
+  }, [version, sessionVersion]);
 
   const refresh = useCallback(() => setVersion((v) => v + 1), []);
 

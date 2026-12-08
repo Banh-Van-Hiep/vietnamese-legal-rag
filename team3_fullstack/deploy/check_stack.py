@@ -13,7 +13,8 @@ Without Python on the host, run it in the ai image on the Compose network (Power
     docker run ... same as above ... --ai-down-only     # expects SERVICE_UNAVAILABLE, not insufficient_context
     docker compose start ai
 
-Every request goes through the web container (Nginx -> Java -> AI/DB), as the browser does.
+Every request goes through the web container (Nginx -> Java -> AI/DB), as the browser does. The script registers
+two throwaway accounts (check-<time>-a/b@example.invalid) because every API except auth and health needs a session.
 Evidence is written to .local/vlra84/check_stack-<time>.json (git-ignored). Exit code 1 if a check fails.
 """
 from __future__ import annotations
@@ -34,10 +35,12 @@ IN_SCOPE = "Thời hạn góp vốn khi thành lập công ty trách nhiệm h�
 OUT_OF_SCOPE = "Thủ tục ly hôn đơn phương tại tòa án gồm những bước nào?"
 
 
-def http(method, url, body=None, timeout=20):
+def http(method, url, body=None, timeout=20, cookie=None):
     data = None if body is None else json.dumps(body).encode("utf-8")
-    req = urllib.request.Request(url, data=data, method=method,
-                                 headers={"Content-Type": "application/json", "Accept": "application/json"})
+    headers = {"Content-Type": "application/json", "Accept": "application/json"}
+    if cookie:
+        headers["Cookie"] = cookie
+    req = urllib.request.Request(url, data=data, method=method, headers=headers)
     try:
         with urllib.request.urlopen(req, timeout=timeout) as res:
             raw = res.read()
@@ -46,12 +49,25 @@ def http(method, url, body=None, timeout=20):
         return err.code, dict(err.headers), err.read()
 
 
-def stream(base, question, conversation_id=None, timeout=70):
+def account(base, name):
+    """Register a throwaway account and return its "legal_session=..." cookie (ADR 0006)."""
+    email = f"check-{datetime.now():%Y%m%d%H%M%S}-{name}@example.invalid"
+    status, headers, raw = http("POST", f"{base}/api/v1/auth/register",
+                                {"email": email, "password": f"check-{uuid.uuid4().hex[:16]}"})
+    if status != 201:
+        sys.exit(f"Cannot register a check account: HTTP {status} {raw[:200]!r}")
+    cookie = next((v for k, v in headers.items() if k.lower() == "set-cookie"), "")
+    return cookie.split(";", 1)[0]
+
+
+def stream(base, question, conversation_id=None, timeout=70, cookie=None):
     """POST /api/v1/chat/stream and parse SSE frames as they arrive."""
     body = {"question": question, "clientRequestId": str(uuid.uuid4()), "conversationId": conversation_id}
+    headers = {"Content-Type": "application/json", "Accept": "text/event-stream"}
+    if cookie:
+        headers["Cookie"] = cookie
     req = urllib.request.Request(f"{base}/api/v1/chat/stream", data=json.dumps(body).encode("utf-8"),
-                                 method="POST", headers={"Content-Type": "application/json",
-                                                         "Accept": "text/event-stream"})
+                                 method="POST", headers=headers)
     started = time.monotonic()
     frames, event, data, first_frame_s = [], None, [], None
     try:
@@ -112,7 +128,7 @@ def main() -> int:
     args = parser.parse_args()
     base, c, evidence = args.base.rstrip("/"), Checks(), {}
     if args.ai_down_only:
-        check_ai_down(base, c, evidence)
+        check_ai_down(base, c, evidence, account(base, "down"))
         return finish(base, c, evidence)
 
     status, headers, raw = http("GET", f"{base}/")
@@ -123,7 +139,14 @@ def main() -> int:
     status, _, raw = http("GET", f"{base}/api/v1/health")
     c.add("AC-02", "web -> Java /api/v1/health", status == 200, f"HTTP {status} {raw[:60]!r}")
 
-    answered = stream(base, IN_SCOPE)
+    anonymous = stream(base, IN_SCOPE)
+    c.add("ADR-0006", "chat without a session -> 401 UNAUTHENTICATED",
+          anonymous.get("http") == 401 and "UNAUTHENTICATED" in anonymous.get("body", ""), f"HTTP {anonymous.get('http')}")
+    alice, bob = account(base, "a"), account(base, "b")
+    status, _, raw = http("GET", f"{base}/api/v1/auth/me", cookie=alice)
+    c.add("ADR-0006", "register sets a session cookie that /auth/me accepts", status == 200, f"HTTP {status} {raw[:80]!r}")
+
+    answered = stream(base, IN_SCOPE, cookie=alice)
     evidence["answered"] = answered
     end = terminal(answered)
     events = [f["event"] for f in answered["frames"] if f["event"] != "heartbeat"]
@@ -140,20 +163,25 @@ def main() -> int:
     conversation_id = None
     if end and end["event"] == "complete":
         conversation_id = end["data"]["conversationId"]
-        status, _, raw = http("GET", f"{base}/api/v1/conversations/{conversation_id}/messages")
+        status, _, raw = http("GET", f"{base}/api/v1/conversations/{conversation_id}/messages", cookie=alice)
         msgs = json.loads(raw) if status == 200 else []
         c.add("AC-04", "conversation persisted in PostgreSQL", status == 200 and len(msgs) == 2,
               f"HTTP {status}, {len(msgs)} messages")
+        status, _, raw = http("GET", f"{base}/api/v1/conversations/{conversation_id}/messages", cookie=bob)
+        listed = http("GET", f"{base}/api/v1/conversations", cookie=bob)
+        c.add("ADR-0006", "another account cannot read it (404) and does not list it",
+              status == 404 and listed[0] == 200 and json.loads(listed[2]) == [], f"HTTP {status}, list {listed[2][:40]!r}")
         cite = end["data"]["citations"][0]
-        status, _, raw = http("GET", f"{base}/api/v1/documents/{cite['documentId']}?articleId={cite['articleId']}")
+        status, _, raw = http("GET", f"{base}/api/v1/documents/{cite['documentId']}?articleId={cite['articleId']}",
+                              cookie=alice)
         article = json.loads(raw) if status == 200 else {}
         c.add("AC-04", "Viewer opens the cited Article", status == 200 and article.get("articleId") == cite["articleId"],
               f"HTTP {status} {cite['documentId']}/{cite['articleId']} {article.get('article', '')}")
         evidence["article"] = {"status": status, "article": article.get("article"), "chars": len(article.get("content", ""))}
-    status, _, raw = http("GET", f"{base}/api/v1/documents/khong-ton-tai?articleId=dieu-1")
+    status, _, raw = http("GET", f"{base}/api/v1/documents/khong-ton-tai?articleId=dieu-1", cookie=alice)
     c.add("AC-04", "Viewer: unknown document -> 404", status == 404, f"HTTP {status} {raw[:80]!r}")
 
-    insufficient = stream(base, OUT_OF_SCOPE)
+    insufficient = stream(base, OUT_OF_SCOPE, cookie=alice)
     evidence["out_of_scope"] = insufficient
     end = terminal(insufficient)
     c.add("AC-04", "out-of-scope question -> insufficient_context",
@@ -163,14 +191,14 @@ def main() -> int:
     if args.outage:
         print("Stopping ai service to check the error path...")
         compose("stop", "ai")
-        check_ai_down(base, c, evidence)
+        check_ai_down(base, c, evidence, alice)
         compose("start", "ai")
         print("ai service restarted; wait until `docker compose ps` shows it healthy before using the UI.")
     return finish(base, c, evidence)
 
 
-def check_ai_down(base, c, evidence):
-    down = stream(base, IN_SCOPE)
+def check_ai_down(base, c, evidence, cookie):
+    down = stream(base, IN_SCOPE, cookie=cookie)
     evidence["ai_down"] = down
     end = terminal(down)
     code = end and end["data"].get("error", {}).get("code")

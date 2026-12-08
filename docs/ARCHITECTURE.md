@@ -198,10 +198,14 @@ Cấu trúc JSON phản hồi sự cố:
 | Tình huống lỗi | HTTP Code | Public Error Code | retryable | Hành vi xử lý |
 | :--- | :---: | :--- | :---: | :--- |
 | Payload sai cấu trúc / vượt giới hạn | 400 | INVALID_REQUEST | false | Bị chặn ngay tại Controller. |
-| Hội thoại không tồn tại | 404 | CONVERSATION_NOT_FOUND | false | Không tìm thấy trong DB. |
+| Chưa đăng nhập, phiên hết hạn hoặc đã đăng xuất | 401 | UNAUTHENTICATED | false | Frontend mở lại form đăng nhập ([ADR 0006](decisions/0006-accounts-and-sessions.md)). |
+| Sai email hoặc mật khẩu (kể cả email chưa đăng ký) | 401 | INVALID_CREDENTIALS | false | Không cho biết email có tồn tại hay không. |
+| Hội thoại không tồn tại (hoặc thuộc tài khoản khác) | 404 | CONVERSATION_NOT_FOUND | false | Không tìm thấy trong DB của tài khoản đang đăng nhập. |
+| Email đã được đăng ký | 409 | EMAIL_TAKEN | false | Gợi ý người dùng đăng nhập. |
 | Không tìm thấy văn bản / Điều luật | 404 | DOCUMENT_NOT_FOUND / ARTICLE_NOT_FOUND | false | Trả về khi xem Document Viewer. |
 | Đang có request xử lý dở | 409 | REQUEST_IN_PROGRESS / CONVERSATION_BUSY | true | Frontend giữ nguyên trạng thái chờ. |
 | Xung đột UUID giữa các câu hỏi | 409 | REQUEST_ID_CONFLICT | false | Bắt buộc client đổi UUID mới. |
+| Quá số câu hỏi/phút của tài khoản hoặc quá số lần đăng nhập sai | 429 | RATE_LIMITED | true | Từ chối trước khi tạo lượt hỏi; thử lại sau. |
 | LLM trả sai cấu trúc JSON/Citation | 502 | UPSTREAM_INVALID_RESPONSE | false | AI Service chặn, không lưu completed. |
 | AI Service/Vector DB ngừng hoạt động | 503 | SERVICE_UNAVAILABLE | true | Báo hệ thống bận, cho phép thử lại. |
 | Treo xử lý quá 60 giây | 503 | PROCESSING_INTERRUPTED | true | Tự động hủy bởi background recovery. |
